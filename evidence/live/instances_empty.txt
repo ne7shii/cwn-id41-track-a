@@ -1,0 +1,6 @@
+2026-12-17T23:09:04Z
+┌─ Results Summary ──┐
+│ Total: 0 instances │
+└────────────────────┘
+No instances found.
+# destroyed instance 66490080 (label hw-41a-ycbr98) via Vast API DELETE at 2026-12-17T22:34Z; recorder final heartbeat 2026-12-17T22:33:43Z
