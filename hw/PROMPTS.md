@@ -84,3 +84,69 @@ dagplan.py export bloodcount → patchgraph.py bloodcount (แก้บรรท
 ตรวจซ้ำบนเครื่อง host: cp .env.example .env && docker compose up -d --build แล้ว scripts/smoke.py
 เขียนใน REPORT.md: บล็อกที่เบี่ยงจากแผนมากที่สุดและสาเหตุ · ประวัติทุก run ที่รันจริง
 ```
+
+## ระยะ M · Model Training (บนเครื่องเช่า Vast.ai 66490080)
+
+### M1 · setup
+
+```text
+เช่า 2 GPU ราคาต่ำกว่า $1/ชม. (เครือข่ายแรง · ประเทศเดียวกัน) · bootstrap: ตรวจ sha256 ของ recorder.py แล้วเปิด recorder ก่อนเริ่มงาน (token ผ่าน stdin เท่านั้น)
+คลาย hidden_eval ตรวจ sha256 กับ manifest · pip install ai/train/requirements.txt · train.py --prepare-only → split.json · DATA-CARD.md
+เปิด dashboard บนเครื่องเช่า + capture.py บนเครื่องเราจับ timelapse ทุก 20 วินาที
+```
+
+### M2 · train
+
+```text
+PHASE=train · python3 ai/train/train.py --epochs 60 (จำกัด 52 นาทีในสคริปต์ ต่ำกว่า 60 นาที) · ทุก step ลง train-log.csv · ทุก epoch ลง val-log.csv
+ถ้ารอบแรกล้ม ให้อ่าน traceback แก้ที่ต้นเหตุ เก็บ log ของรอบที่ล้มแยกไว้ แล้วเทรนใหม่ในช่วง train เดิม
+```
+
+### M3 · eval บน validation
+
+```text
+PHASE=eval · เปิดระบบแบบที่ 3 หลัง NGINX (2 GPU × 4 process) · NONCE=… python3 ai/eval/eval.py val (ทั้ง baseline และ trained ผ่าน NGINX) → val_predictions.jsonl · val_scores.json
+```
+
+### M4 · COMPARE.md
+
+```text
+เขียน COMPARE.md: ตาราง status_agreement · WAPE · acc_wbc ของ Baseline และโมเดลที่เทรน (คำนวณซ้ำจาก val_predictions.jsonl ได้)
+วิเคราะห์ภาพที่ผิดบน validation ตามสาเหตุ · เปิดภาพชุดลับทั้งหมดดูด้วยตา วาดกรอบที่โมเดลตอบทับ แล้วระบุ id ที่เห็นว่าโมเดลตอบผิด ≤ 10 พร้อมสาเหตุและความมั่นใจ
+บอกว่า overfit หรือไม่ โดยอ้างตัวเลขจาก train-log.csv และ val-log.csv
+```
+
+## ระยะ C · Deploy และวัดผลบน GPU จริง
+
+### C1 · E2E
+
+```text
+PHASE=serve · ssh tunnel 18080 → NGINX :8080 · เว็บบนเครื่องเรา AI_MODE=gpu VAST_INSTANCE_ID=66490080 · scene.mjs e2e: staff1 ส่ง 10 รายการแรกของ ORDER ทาง /submit → /results ครบ → admin1 เปิด /telemetry → gpu-e2e.gif
+ตรวจทุก request_id ใน nginx_access.log แล้วเขียน results/deploy/E2E.md
+```
+
+### C2 · คุณภาพบนชุดวัดผลลับ
+
+```text
+PHASE=eval · eval.py hidden --model baseline แล้ว --model trained ผ่าน NGINX → results/quality/baseline_predictions.jsonl · predictions.jsonl
+```
+
+### C3 · ความจุ 3 แบบ
+
+```text
+PHASE=load · c1 = run_group.sh 0 1 1 + nginx_c1.conf · c2 = run_group.sh 0 1 32 + nginx_c2.conf · c3 = 2 กลุ่ม × 4 process + nginx_gpu.conf
+loadgen.py --config cX ทีละแบบ · ระหว่าง c3 ให้ feeder.mjs ส่งงานผ่านเว็บ และ scene.mjs telemetry อัด gpu-load.gif
+```
+
+### C4 · Failover
+
+```text
+PHASE=failover · failover.py (N_f = floor(ความจุ c3 × 0.5) · หยุดกลุ่ม GPU1 ที่วินาที 30 · เริ่มใหม่หลัง 90) · feeder + telemetry ช่วงวินาที ~24–44 → gpu-failover.gif · summary.py
+ถ้าไม่ผ่าน: หาสาเหตุจาก loadgen_raw.jsonl + nginx_error.log แก้ config แล้วรันซ้ำด้วย --force เก็บผลรอบเดิมไว้
+```
+
+### C5 · SERVING.md
+
+```text
+เขียน SERVING.md: ความจุ 3 แบบ · c2÷c1 · c3÷c2 · ค่าที่ตั้งจริง · คอขวดอ้างตัวเลขจาก summary.json และ GPU util จาก heartbeat · ผล failover ทั้ง 2 รอบ
+```
