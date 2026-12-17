@@ -73,11 +73,21 @@ def main():
             vast = browser.new_page(storage_state=args.storage_state)
             vast.goto("https://cloud.vast.ai/instances/", wait_until="domcontentloaded")
         start = time.monotonic()
+        image = None
         for index in range(args.count):
             time.sleep(max(0, start + index * 20 - time.monotonic()))
             if time.monotonic() - start >= 3600:
                 break
-            image = instance_image(vast) if vast else None
+            if vast:
+                # Host fix (not agent): a Vast layout hiccup must not kill the timelapse; keep the last good panel.
+                try:
+                    image = instance_image(vast)
+                except Exception as exc:  # noqa: BLE001
+                    print(f"vast panel skipped: {type(exc).__name__}: {exc}"[:200], flush=True)
+                    try:
+                        vast.reload(wait_until="domcontentloaded", timeout=15000)
+                    except Exception:  # noqa: BLE001
+                        pass
             page.goto("http://127.0.0.1:7860/", timeout=8000)
             page.wait_for_selector("body[data-phase]", timeout=8000)
             if page.get_attribute("body", "data-phase") != args.phase:

@@ -7,7 +7,7 @@
  *  - ป้าย: STUDENT_TAG (ค่าเริ่ม hw-41a-ycbr98)
  *  - โหมด: AI_MODE (ค่าเริ่ม mock)
  *  - sha : GIT_SHA · GIT_COMMIT · SOURCE_COMMIT · NEXT_PUBLIC_GIT_SHA → อ่าน .git จาก cwd ขึ้นไป → ไฟล์ BUILD_SHA / .git-sha ใน cwd → "0000000"
- *  - เวลา build: BUILD_TIME (ISO) → เวลาแก้ไขของ .next/BUILD_ID → เวลาเริ่ม process (UTC ไม่มีมิลลิวินาที)
+ *  - เวลา: เวลา UTC ปัจจุบันของเซิร์ฟเวอร์ (README §4 · แก้บน host หลัง B12) · buildTime() = BUILD_TIME (ISO) → เวลาแก้ไขของ .next/BUILD_ID → เวลาเริ่ม process (UTC ไม่มีมิลลิวินาที)
  *  - โหมด gpu: ต่อท้าย " · vast:<VAST_INSTANCE_ID>"
  * คำนวณครั้งเดียวต่อ process
  */
@@ -94,14 +94,23 @@ function buildTime(): string {
   }
 }
 
-let cached: string | null = null;
+let cachedParts: { head: string; tail: string } | null = null;
 
-export function buildStampText(): string {
-  if (cached) return cached;
+/** ส่วนที่คงที่ต่อ process: ป้าย · โหมด · sha และส่วนท้าย vast:<id> (โหมด gpu) */
+export function buildStampParts(): { head: string; tail: string } {
+  if (cachedParts) return cachedParts;
   const tag = process.env.STUDENT_TAG || 'hw-41a-ycbr98';
   const mode = (process.env.AI_MODE || 'mock').trim() || 'mock';
-  const parts = [tag, mode, gitSha(), buildTime()];
-  if (mode === 'gpu') parts.push(`vast:${(process.env.VAST_INSTANCE_ID || '').trim()}`);
-  cached = parts.join(' · ');
-  return cached;
+  const head = [tag, mode, gitSha()].join(' · ');
+  const tail = mode === 'gpu' ? ` · vast:${(process.env.VAST_INSTANCE_ID || '').trim()}` : '';
+  cachedParts = { head, tail };
+  return cachedParts;
 }
+
+/** README §4: build-stamp แสดงเวลา UTC ปัจจุบันของเซิร์ฟเวอร์ (ไม่ใช่เวลา build) · buildTime() ยังใช้ได้สำหรับข้อมูลประกอบ */
+export function buildStampText(now: Date = new Date()): string {
+  const { head, tail } = buildStampParts();
+  return `${head} · ${isoNoMs(now)}${tail}`;
+}
+
+export { buildTime };

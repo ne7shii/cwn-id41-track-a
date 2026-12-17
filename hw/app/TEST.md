@@ -180,3 +180,10 @@ docker compose down -v                 # หยุดและล้าง volum
 ## การเก็บกวาด
 
 หลังทดสอบเสร็จได้ `docker compose down -v` (หยุดทุก container และลบ volume `pgdata`) · ลบ `.tmp-B12/` · ลบ `.env` ที่สร้างตอนทดสอบ และล้าง `logs/nginx_*.log` (คง `logs/.gitkeep`)
+
+## แก้บนเครื่อง host หลัง B12 (ไม่ใช่ agent · 2026-12-18)
+
+| ไฟล์ | แก้อะไร | เหตุผล | ตรวจ |
+|---|---|---|---|
+| `web/components/server/build-stamp.ts` · `web/components/BuildStamp.tsx` · `web/components/LiveStamp.tsx` (ใหม่) | `build-stamp` แสดง **เวลา UTC ปัจจุบันของเซิร์ฟเวอร์** เดินทุกวินาที แทนเวลา build | README หัวข้อข้อกำหนดของเว็บ §4 ("เวลา UTC ของเซิร์ฟเวอร์") และขั้นที่ 6 ("เวลา UTC ปัจจุบัน") · DESIGN §7.4 เขียนตัวอย่างไว้กำกวม agent จึงใช้เวลา build | `curl /login` 2 ครั้งห่าง 2 วินาทีได้เวลาต่างกัน · `scripts/smoke.py` 86/86 |
+| `dashboard/capture.py` | ถ้าจับภาพแถว instance ของ Vast.ai ไม่ได้ (layout เปลี่ยน/โหลดช้า) ให้ใช้ภาพล่าสุดแล้ว reload แทนการหยุดทั้งสคริปต์ | timelapse ต้องจับต่อเนื่องตลอดช่วง `train`/`eval` · ภาพที่หายทำให้โซ่หลักฐานขาด | รัน `capture.py train --count 1 --storage-state …` ตอนยังไม่มี instance → ได้ภาพ 64 KB ไม่ล้ม |

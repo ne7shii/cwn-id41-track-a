@@ -1,10 +1,12 @@
-/** build-stamp ทุกหน้า (B07 · DESIGN §7.4) · server component */
-import { buildStampText } from './server/build-stamp';
+/** build-stamp ทุกหน้า (B07 · DESIGN §7.4) · README §4: เวลา UTC ปัจจุบันของเซิร์ฟเวอร์ เดินทุกวินาที */
+import { buildStampParts } from './server/build-stamp';
+import LiveStamp from './LiveStamp';
 
 export default function BuildStamp() {
+  const { head, tail } = buildStampParts();
   return (
     <footer className="site-footer">
-      <span data-testid="build-stamp">{buildStampText()}</span>
+      <LiveStamp head={head} tail={tail} serverNow={Date.now()} />
     </footer>
   );
 }
