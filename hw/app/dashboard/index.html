@@ -1,0 +1,77 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>BloodCount · Live Training Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;background:#0a1422;color:#f6f8fc;width:1280px;padding:28px 36px;font:18px Arial,sans-serif;font-variant-numeric:tabular-nums}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center}
+header{height:54px;margin-bottom:20px}
+strong{font-size:31px;letter-spacing:-1px}
+em{color:#59e3ce;font-style:normal}
+small,footer{font-size:16px;color:#acbed4}
+#phase{background:#16433f;color:#74f4d7;border-radius:6px;padding:9px 18px;text-transform:uppercase}
+main{display:grid;grid-template-columns:1fr 1fr;gap:18px;grid-template-rows:248px 270px}
+section{padding:20px 24px;background:#132338;border:1px solid #2b415a;border-radius:14px;overflow:hidden}
+h2{font-size:20px;margin:0 0 16px}
+b{font-size:24px}
+footer{margin-top:22px;font-family:monospace}
+.track{height:9px;background:#30425a;border-radius:5px;margin:10px 0 14px;overflow:hidden}
+.track div{height:100%;background:#59e3ce}
+#vast{display:block;max-height:88px;max-width:100%;margin:12px auto 0}
+#vast:not([src]){display:none}
+#chart{width:100%;height:132px}
+#gpu .row{margin-top:18px}
+#eval small{display:block;margin:-4px 0 17px}
+</style>
+<header><strong><em>BloodCount</em> &nbsp; Live Training Dashboard</strong><span id="phase">Connecting</span><b id="clock"></b></header>
+<main>
+<section><h2 class="row">Vast.ai · Instances <em id="tag"></em></h2>
+<div class="row"><span id="devices"></span><span id="uptime"></span><span id="rate"></span></div>
+<div class="row" style="margin-top:12px"><small>Estimated rental cost</small><b id="cost"></b></div>
+<img id="vast" alt=""></section>
+<section><h2 class="row">GPU utilization <small>nvidia-smi</small></h2><div id="gpu"></div></section>
+<section><h2 class="row">Training history <small id="step"></small></h2>
+<div class="row" id="legend"></div><svg id="chart" viewBox="0 0 540 132"></svg>
+<small>Optimizer step → &nbsp; · &nbsp; mAP50 uses a 0–1 scale</small></section>
+<section><h2 class="row">Evaluation <small>Responses by upstream port</small></h2><div id="eval"></div></section>
+</main>
+<footer><span id="nonce"></span><span>YOLO11s &nbsp; / &nbsp; RBC · WBC · PLT</span><span id="sha"></span></footer>
+<script>
+const el=id=>document.getElementById(id), put=(id,t)=>el(id).textContent=t
+const bar=p=>'<div class="track"><div style="width:'+Math.min(100,p)+'%"></div></div>'
+let offset=0
+function tick(){put('clock',new Date(Date.now()+offset).toISOString().slice(0,19).replace('T',' ')+' UTC')}
+setInterval(tick,1000)
+function chart(train,val){
+ const last=train.at(-1), start=train[0]?.[0]??0, end=last?.[0]??1
+ put('step',last?'Epoch '+last[1]+' · Step '+end:'Waiting for training')
+ const maximum=Math.max(1,...train.concat(val).map(r=>r[2]))
+ el('chart').innerHTML=[12,66,120].map(y=>'<path stroke="#30425a" d="M0 '+y+'h540"/>').join('')
+ el('legend').innerHTML=''
+ for(const [name,rows,i,color] of [['Train',train,2,'#59e3ce'],['Val',val,2,'#ffbd73'],['mAP50',val,3,'#b8a2ff']]){
+   el('legend').innerHTML+='<span style="color:'+color+'">'+name+' '+(rows.at(-1)?.[i].toFixed(4)??'—')+'</span>'
+   const points=rows.filter(r=>r[0]>=start).map(r=>[3+534*(r[0]-start)/Math.max(1,end-start),120-108*r[i]/(i===3?1:maximum)])
+   if(points.length){
+    const [x,y]=points.at(-1)
+    el('chart').innerHTML+='<polyline fill="none" stroke="'+color+'" stroke-width="2" points="'+points.join(' ')+'"/><circle fill="'+color+'" cx="'+x+'" cy="'+y+'" r="3"/>'
+   }
+ }
+}
+async function refresh(){
+ try{
+ const d=await (await fetch('/metrics')).json()
+ offset=d.now*1000-Date.now(); tick()
+ put('tag',d.tag);put('phase',d.phase);put('nonce','Nonce '+(d.nonce??'—'));put('sha','Evidence '+(d.sha??'—'))
+ put('devices',d.gpu.filter(Boolean).length+' / 2 GPUs reporting')
+ put('uptime','Uptime '+(d.elapsed===null?'—':Math.floor(d.elapsed/3600)+'h '+Math.floor(d.elapsed/60%60)+'m'))
+ put('rate',d.rate===null?'—':'$'+d.rate.toFixed(4)+'/hr')
+ put('cost',d.elapsed===null||!d.rate?'—':'$'+(d.rate*d.elapsed/3600).toFixed(4))
+ el('gpu').innerHTML=d.gpu.map((g,i)=>'<div class="row"><b>GPU '+i+'</b><em>'+(g?g[0]+'%':'Unavailable')+'</em><span>'+(g?g[1]+' / '+g[2]+' MiB':'—')+'</span></div>'+bar(g?.[0]??0)).join('')
+ chart(d.train,d.val)
+ el('eval').innerHTML=d.evaluation.map(([n,e,ports],i)=>'<div class="row"><span>'+(i?'Trained':'Baseline')+'</span><b>'+n+' / '+(d.total??'—')+'</b><span>Errors '+e+'</span></div>'+bar(d.total?100*n/d.total:0)+'<small>'+([8101,8102,8103,8104,8201,8202,8203,8204].map(p=>p+'·'+(ports[p]??0)).join(' &nbsp; '))+'</small>').join('')
+ document.body.dataset.phase=d.phase
+ }catch{put('phase','Offline');delete document.body.dataset.phase}
+ setTimeout(refresh,2500)
+}
+refresh()
+</script>

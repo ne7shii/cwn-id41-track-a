@@ -1,0 +1,2 @@
+- 2026-12-18 02:36:19 B03 เริ่ม: อ่าน DESIGN §2 §7 แล้ว · กำลังเขียน migrations/db.ts/auth.ts/middleware
+- 2026-12-18 02:43:23 B03 เสร็จ: migrations 001/002 · lib/db.ts · lib/auth.ts · middleware.ts · api/auth/{login,logout,session} · test/b03 (auth 8/8 · db 7/7 · g12 http 5/5 ผ่าน) · เก็บกวาด container/.tmp-B03 แล้ว

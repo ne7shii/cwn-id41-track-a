@@ -1,0 +1,183 @@
+{
+ "goal": "สร้างระบบ BloodCount (โจทย์ 9 · แทร็ก A · ป้ายเครื่อง hw-41a-ycbr98) ตาม ref/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx least_conn + mock-ai-0/1) ที่ผ่าน V1–V17 · ชุด AI บนเครื่องเช่า 2 GPU: เทรน YOLO11s 3 คลาส (rbc/wbc/plt) ≤ 60 นาที พร้อม baseline.pt ที่ epoch 3 · FastAPI micro-batching พอร์ต 8101–8104/8201–8204 หลัง NGINX · eval/loadgen/failover · dashboard สดสำหรับ timelapse",
+ "defaults": {
+  "difficulty": 1,
+  "timeout": 600
+ },
+ "nodes": [
+  {
+   "id": "B01",
+   "depends_on": [],
+   "difficulty": 2,
+   "cwd": "/root/ai-accounts/plans/bloodcount/app",
+   "timeout": 600,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ BloodCount (โจทย์ 9 · แทร็ก A · ป้ายเครื่อง hw-41a-ycbr98) ตาม ref/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx least_conn + mock-ai-0/1) ที่ผ่าน V1–V17 · ชุด AI บนเครื่องเช่า 2 GPU: เทรน YOLO11s 3 คลาส (rbc/wbc/plt) ≤ 60 นาที พร้อม baseline.pt ที่ epoch 3 · FastAPI micro-batching พอร์ต 8101–8104/8201–8204 หลัง NGINX · eval/loadgen/failover · dashboard สดสำหรับ timelapse\nคุณรับผิดชอบบล็อก B01 (1 ใน 12 บล็อก): โครงโปรเจกต์: docker compose · .env.example · Next.js scaffold\nรายละเอียดงาน: อ่าน ref/docs/DESIGN.md §1 §7.1 §8 · web รอ db ด้วย healthcheck · ไม่มี service อื่นนอกจาก 5 ตัว (Dispatcher อยู่ใน web) · .env.example ใช้ STUDENT_TAG=hw-41a-ycbr98 · ห้ามใส่ค่า secret จริง\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/bloodcount/app/docker-compose.yml (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/bloodcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): docker-compose.yml มี 5 service ชื่อ web(3430)/db/nginx/mock-ai-0/mock-ai-1 · มี .env.example ตาม DESIGN §7.1 · web/package.json (Next.js 15 + TypeScript + pg + bcryptjs + sharp) · web/Dockerfile · nginx/ และ mock-ai/ มี Dockerfile เปล่าที่ build ได้ · logs/ mount ออกมา\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ docker-compose.yml\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "cyolo",
+   "type": "task",
+   "board": true
+  },
+  {
+   "id": "B02",
+   "depends_on": [],
+   "difficulty": 1,
+   "cwd": "/root/ai-accounts/plans/bloodcount/app",
+   "timeout": 600,
+   "type": "image",
+   "account": "cyolo",
+   "path": "/root/ai-accounts/plans/bloodcount/app/web/public/logo.png",
+   "prompt": "โลโก้ BloodCount (PNG). (ภาพสำหรับโปรเจกต์: สร้างระบบ BloodCount (โจทย์ 9 · แทร็ก A · ป้ายเครื่อง hw-41a-ycbr98) ตาม ref/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx least_conn + mock-ai-0/1) ที่ผ่าน V1–V17 · ชุด AI บนเครื่องเช่า 2 GPU: เทรน YOLO11s 3 คลาส (rbc/wbc/plt) ≤ 60 นาที พร้อม baseline.pt ที่ epoch 3 · FastAPI micro-batching พอร์ต 8101–8104/8201–8204 หลัง NGINX · eval/loadgen/failover · dashboard สดสำหรับ timelapse) เงื่อนไขที่ต้องครบ: PNG สี่เหลี่ยมจัตุรัส โลโก้ BloodCount: หยดเลือดกับเซลล์เม็ดเลือดใต้เลนส์ โทนแดงเข้มกับขาว flat icon พื้นหลังโปร่งหรือขาว",
+   "board": true
+  },
+  {
+   "id": "B03",
+   "depends_on": [
+    "B01"
+   ],
+   "difficulty": 3,
+   "cwd": "/root/ai-accounts/plans/bloodcount/app",
+   "timeout": 600,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ BloodCount (โจทย์ 9 · แทร็ก A · ป้ายเครื่อง hw-41a-ycbr98) ตาม ref/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx least_conn + mock-ai-0/1) ที่ผ่าน V1–V17 · ชุด AI บนเครื่องเช่า 2 GPU: เทรน YOLO11s 3 คลาส (rbc/wbc/plt) ≤ 60 นาที พร้อม baseline.pt ที่ epoch 3 · FastAPI micro-batching พอร์ต 8101–8104/8201–8204 หลัง NGINX · eval/loadgen/failover · dashboard สดสำหรับ timelapse\nคุณรับผิดชอบบล็อก B03 (1 ใน 12 บล็อก): ฐานข้อมูล: schema · migration · seed 4 บัญชี · auth/session · ตรวจสิทธิ์ G12\nรายละเอียดงาน: อ่าน ref/docs/DESIGN.md §2 §7.2 §7.4 และ ref/docs/REQUIREMENTS.md BR-G12 · ตาราง dispatcher_state มีแถว id=1 เสมอ · ดัชนี items_pick ตาม DESIGN\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/bloodcount/app/web/lib/db.ts (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/bloodcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): web/db/migrations/001_init.sql ตรงกับ ER ใน DESIGN §2 · web/lib/db.ts (pool + migrate ตอนเริ่ม) · web/lib/auth.ts (bcrypt · คุกกี้ HttpOnly ลงนาม · requireRole) · middleware.ts พาไม่มีสิทธิ์กลับ /login หรือ 403 ตาม G12 · seed staff1/U1 staff2/U2 reviewer1 admin1 รหัส Hw-test-pass\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/bloodcount/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์: docker compose · .env.example · Next.js scaffold)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/lib/db.ts\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "yolo",
+   "type": "task",
+   "board": true
+  },
+  {
+   "id": "B04",
+   "depends_on": [
+    "B01"
+   ],
+   "difficulty": 3,
+   "cwd": "/root/ai-accounts/plans/bloodcount/app",
+   "timeout": 600,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ BloodCount (โจทย์ 9 · แทร็ก A · ป้ายเครื่อง hw-41a-ycbr98) ตาม ref/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx least_conn + mock-ai-0/1) ที่ผ่าน V1–V17 · ชุด AI บนเครื่องเช่า 2 GPU: เทรน YOLO11s 3 คลาส (rbc/wbc/plt) ≤ 60 นาที พร้อม baseline.pt ที่ epoch 3 · FastAPI micro-batching พอร์ต 8101–8104/8201–8204 หลัง NGINX · eval/loadgen/failover · dashboard สดสำหรับ timelapse\nคุณรับผิดชอบบล็อก B04 (1 ใน 12 บล็อก): rules engine R1–R4 + G7 · นับ answer จาก raw.boxes · รายงาน G9–G11 · BUG_MODE\nรายละเอียดงาน: อ่าน ref/docs/TEST-DATA.md §2 §3.1 · ref/docs/BUGS-SECRET.md · ref/docs/REQUIREMENTS.md §2 · ref/problem.md §5–6 · ผู้ตรวจต้องรัน unit test เอง\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/bloodcount/app/web/lib/rules.ts (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/bloodcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): web/lib/rules.ts ตรงกับโค้ดใน BUGS-SECRET.md (อ่าน BUG_MODE ที่ไฟล์นี้เท่านั้น · URGENT_MAX) · web/lib/answer.ts นับกรอบ conf ≥ conf_threshold ตามชื่อคลาส · web/lib/report.ts คิดอัตราปกติด้วยจำนวนเต็ม floor((2000·ok+d)/(2d)) · unit test (node --test) ผ่านทุกแถวของ TEST-DATA §2 และ §3.1 ที่ BUG_MODE=0 และผิดเฉพาะ r11_w2_p1 · r5_w1_p1 ที่ BUG_MODE=1\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/bloodcount/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์: docker compose · .env.example · Next.js scaffold)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/lib/rules.ts\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "type": "review",
+   "worker": "yolo",
+   "reviewer": "cyolo",
+   "criteria": "web/lib/rules.ts ตรงกับโค้ดใน BUGS-SECRET.md (อ่าน BUG_MODE ที่ไฟล์นี้เท่านั้น · URGENT_MAX) · web/lib/answer.ts นับกรอบ conf ≥ conf_threshold ตามชื่อคลาส · web/lib/report.ts คิดอัตราปกติด้วยจำนวนเต็ม floor((2000·ok+d)/(2d)) · unit test (node --test) ผ่านทุกแถวของ TEST-DATA §2 และ §3.1 ที่ BUG_MODE=0 และผิดเฉพาะ r11_w2_p1 · r5_w1_p1 ที่ BUG_MODE=1 · ไฟล์ /root/ai-accounts/plans/bloodcount/app/web/lib/rules.ts มีอยู่จริงและตรงโจทย์ (เปิดไฟล์ตรวจเอง)",
+   "max_rounds": 2,
+   "review_difficulty": 3,
+   "account": "any",
+   "board": true
+  },
+  {
+   "id": "B08",
+   "depends_on": [
+    "B01"
+   ],
+   "difficulty": 4,
+   "cwd": "/root/ai-accounts/plans/bloodcount/app",
+   "timeout": 600,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ BloodCount (โจทย์ 9 · แทร็ก A · ป้ายเครื่อง hw-41a-ycbr98) ตาม ref/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx least_conn + mock-ai-0/1) ที่ผ่าน V1–V17 · ชุด AI บนเครื่องเช่า 2 GPU: เทรน YOLO11s 3 คลาส (rbc/wbc/plt) ≤ 60 นาที พร้อม baseline.pt ที่ epoch 3 · FastAPI micro-batching พอร์ต 8101–8104/8201–8204 หลัง NGINX · eval/loadgen/failover · dashboard สดสำหรับ timelapse\nคุณรับผิดชอบบล็อก B08 (1 ใน 12 บล็อก): สคริปต์เทรน YOLO11s (seed · baseline.pt ที่ epoch 3 · train-log/val-log · split.json · DATA-CARD)\nรายละเอียดงาน: อ่าน ref/problem.md §2–3 · ref/README-hw.md หัวข้อ 'รูปแบบของไฟล์ผล' และ 'ค่าที่ได้จาก nonce' · ROBOFLOW_API_KEY จาก env · conf_threshold เลือกจาก validation เท่านั้น (สคริปต์ ai/train/pick_conf.py) · ผลอยู่ใน ~/hw/results/train/\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/bloodcount/app/ai/train/train.py (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/bloodcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ai/train/train.py: ดาวน์โหลด Roboflow bccd-ouzjz v2 เฉพาะ train 255 / valid 73 (ไม่ใช้ test) · เขียน split.json (id+sha256) และตรวจไม่ซ้ำ manifest.csv ของ hidden_eval · seed 1785110214 · yolo11s.pt ≥10 epoch ไม่ใช้ time= · callback บันทึก train-log.csv ทุก optimizer step (tag,ts_utc,step,epoch,train_loss,lr,gpu_mem_mb) และ val-log.csv ทุก epoch · คัดลอก weights หลัง epoch 3 เป็น baseline.pt · หยุดเองก่อน 55 นาที · เขียน train-config.json model-card.json data.yaml DATA-CARD.md · รัน --smoke บน CPU 1 epoch 8 ภาพได้\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/bloodcount/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์: docker compose · .env.example · Next.js scaffold)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ ai/train/train.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "type": "review",
+   "worker": "cyolo",
+   "reviewer": "yolo",
+   "criteria": "ai/train/train.py: ดาวน์โหลด Roboflow bccd-ouzjz v2 เฉพาะ train 255 / valid 73 (ไม่ใช้ test) · เขียน split.json (id+sha256) และตรวจไม่ซ้ำ manifest.csv ของ hidden_eval · seed 1785110214 · yolo11s.pt ≥10 epoch ไม่ใช้ time= · callback บันทึก train-log.csv ทุก optimizer step (tag,ts_utc,step,epoch,train_loss,lr,gpu_mem_mb) และ val-log.csv ทุก epoch · คัดลอก weights หลัง epoch 3 เป็น baseline.pt · หยุดเองก่อน 55 นาที · เขียน train-config.json model-card.json data.yaml DATA-CARD.md · รัน --smoke บน CPU 1 epoch 8 ภาพได้ · ไฟล์ /root/ai-accounts/plans/bloodcount/app/ai/train/train.py มีอยู่จริงและตรงโจทย์ (เปิดไฟล์ตรวจเอง)",
+   "max_rounds": 2,
+   "review_difficulty": 4,
+   "account": "any",
+   "board": true
+  },
+  {
+   "id": "B09",
+   "depends_on": [
+    "B01"
+   ],
+   "difficulty": 3,
+   "cwd": "/root/ai-accounts/plans/bloodcount/app",
+   "timeout": 600,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ BloodCount (โจทย์ 9 · แทร็ก A · ป้ายเครื่อง hw-41a-ycbr98) ตาม ref/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx least_conn + mock-ai-0/1) ที่ผ่าน V1–V17 · ชุด AI บนเครื่องเช่า 2 GPU: เทรน YOLO11s 3 คลาส (rbc/wbc/plt) ≤ 60 นาที พร้อม baseline.pt ที่ epoch 3 · FastAPI micro-batching พอร์ต 8101–8104/8201–8204 หลัง NGINX · eval/loadgen/failover · dashboard สดสำหรับ timelapse\nคุณรับผิดชอบบล็อก B09 (1 ใน 12 บล็อก): GPU serving: FastAPI micro-batching + run_group.sh + nginx_gpu c1/c2/c3\nรายละเอียดงาน: อ่าน ref/docs/DESIGN.md §5 · ค่าเริ่ม 4 process ต่อ GPU · MAX_BATCH=32 · รอ 5 ms · c1 = 1 process MAX_BATCH=1 · c2 = 1 process MAX_BATCH=32\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/bloodcount/app/ai/serve/app.py (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/bloodcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ai/serve/app.py: POST /v1/detect contract เดียวกับ mock (DESIGN §5) · โหลด best.pt และ baseline.pt เลือกด้วย model · micro-batching MAX_BATCH/MAX_WAIT_MS จาก env · คืนทุกกรอบ conf ≥ 0.10 xyxy พิกเซลภาพต้นฉบับ · GET /healthz · ai/serve/run_group.sh เปิด 1–4 process ต่อ GPU (CUDA_VISIBLE_DEVICES 0→81xx 1→82xx) ด้วย setsid เพื่อ kill ทั้งกลุ่มได้ · ai/serve/nginx_gpu.conf nginx_c1.conf nginx_c2.conf ตาม DESIGN §5.5 โดย key อยู่ใน hw_key.conf ที่ไม่ commit\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/bloodcount/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์: docker compose · .env.example · Next.js scaffold)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ ai/serve/app.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "cyolo",
+   "type": "task",
+   "board": true
+  },
+  {
+   "id": "B05",
+   "depends_on": [
+    "B03",
+    "B04"
+   ],
+   "difficulty": 4,
+   "cwd": "/root/ai-accounts/plans/bloodcount/app",
+   "timeout": 2400,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ BloodCount (โจทย์ 9 · แทร็ก A · ป้ายเครื่อง hw-41a-ycbr98) ตาม ref/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx least_conn + mock-ai-0/1) ที่ผ่าน V1–V17 · ชุด AI บนเครื่องเช่า 2 GPU: เทรน YOLO11s 3 คลาส (rbc/wbc/plt) ≤ 60 นาที พร้อม baseline.pt ที่ epoch 3 · FastAPI micro-batching พอร์ต 8101–8104/8201–8204 หลัง NGINX · eval/loadgen/failover · dashboard สดสำหรับ timelapse\nคุณรับผิดชอบบล็อก B05 (1 ใน 12 บล็อก): ส่งชุด + Outbox + Dispatcher (G1–G6 · SKIP LOCKED · data-seq · ลองซ้ำ · upstream_stats · test API)\nรายละเอียดงาน: อ่าน ref/docs/DESIGN.md §3 §5 §6 ทั้งหมด · ตัวอย่าง V9 ใน §6.3 ต้องได้ลำดับ seq ตามที่เขียน · ใช้ lib/db.ts lib/auth.ts ของ B03 และ lib/rules.ts lib/answer.ts ของ B04 · ห้ามแก้ไฟล์ของบล็อกอื่น\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/bloodcount/app/web/lib/dispatcher.ts (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/bloodcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): POST /api/batches ตรวจ G1 G2(magic bytes ≤5242880) G3 G6(advisory lock · 429 + Retry-After) แล้ว INSERT ใน transaction เดียว · web/lib/dispatcher.ts หยิบตาม G4 (urgent_streak · seq เฉพาะครั้งแรก) · worker pool 8 · timeout 60s · G5 ลองซ้ำ ≤3 ส่ง attempt ใน body · บันทึก X-Request-Id X-Upstream · upstream_stats ตาม DESIGN §6.5 · POST /api/test/reset และ /api/test/dispatcher (X-Test-Key) · GET /api/health · เริ่ม Dispatcher ใน instrumentation.ts\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/bloodcount/app/web/lib/db.ts (ผลของ B03: ฐานข้อมูล: schema · migration · seed 4 บัญชี · auth/session · ตรวจสิทธิ์ G12)\n- /root/ai-accounts/plans/bloodcount/app/web/lib/rules.ts (ผลของ B04: rules engine R1–R4 + G7 · นับ answer จาก raw.boxes · รายงาน G9–G11 · BUG_MODE)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/lib/dispatcher.ts\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "type": "review",
+   "worker": "yolo",
+   "reviewer": "cyolo",
+   "criteria": "POST /api/batches ตรวจ G1 G2(magic bytes ≤5242880) G3 G6(advisory lock · 429 + Retry-After) แล้ว INSERT ใน transaction เดียว · web/lib/dispatcher.ts หยิบตาม G4 (urgent_streak · seq เฉพาะครั้งแรก) · worker pool 8 · timeout 60s · G5 ลองซ้ำ ≤3 ส่ง attempt ใน body · บันทึก X-Request-Id X-Upstream · upstream_stats ตาม DESIGN §6.5 · POST /api/test/reset และ /api/test/dispatcher (X-Test-Key) · GET /api/health · เริ่ม Dispatcher ใน instrumentation.ts · ไฟล์ /root/ai-accounts/plans/bloodcount/app/web/lib/dispatcher.ts มีอยู่จริงและตรงโจทย์ (เปิดไฟล์ตรวจเอง)",
+   "max_rounds": 2,
+   "review_difficulty": 4,
+   "account": "any",
+   "board": true
+  },
+  {
+   "id": "B06",
+   "depends_on": [
+    "B01"
+   ],
+   "difficulty": 2,
+   "cwd": "/root/ai-accounts/plans/bloodcount/app",
+   "timeout": 600,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ BloodCount (โจทย์ 9 · แทร็ก A · ป้ายเครื่อง hw-41a-ycbr98) ตาม ref/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx least_conn + mock-ai-0/1) ที่ผ่าน V1–V17 · ชุด AI บนเครื่องเช่า 2 GPU: เทรน YOLO11s 3 คลาส (rbc/wbc/plt) ≤ 60 นาที พร้อม baseline.pt ที่ epoch 3 · FastAPI micro-batching พอร์ต 8101–8104/8201–8204 หลัง NGINX · eval/loadgen/failover · dashboard สดสำหรับ timelapse\nคุณรับผิดชอบบล็อก B06 (1 ใน 12 บล็อก): mock-ai (FastAPI) + nginx โหมดจำลอง (least_conn · failover · log hw)\nรายละเอียดงาน: อ่าน ref/docs/DESIGN.md §5 §7.3 · proxy_next_upstream error timeout non_idempotent · max_fails=1 fail_timeout=10s · ไม่ลองซ้ำ http_500\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/bloodcount/app/mock-ai/main.py (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/bloodcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): mock-ai/main.py ตอบ POST /v1/detect ตาม DESIGN §5.2–5.3 §7.3 (r<rbc>_w<wbc>_p<plt> · ค่าตั้งต้น r12_w1_p1 · กรอบหลอก conf 0.12 · poison=500 · fail2=500 เมื่อ attempt≤2 · หน่วง MOCK_DELAY_MS) พอร์ตจาก env (8101/8201) · nginx/nginx.conf.template + entrypoint สร้าง hw_key.conf จาก AI_API_KEY · log_format hw ลงท้าย hw-41a-ycbr98 · ล็อกที่ /var/log/hw/nginx_access.log\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/bloodcount/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์: docker compose · .env.example · Next.js scaffold)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ mock-ai/main.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "cyolo",
+   "type": "task",
+   "board": true
+  },
+  {
+   "id": "B10",
+   "depends_on": [
+    "B04",
+    "B09"
+   ],
+   "difficulty": 4,
+   "cwd": "/root/ai-accounts/plans/bloodcount/app",
+   "timeout": 1800,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ BloodCount (โจทย์ 9 · แทร็ก A · ป้ายเครื่อง hw-41a-ycbr98) ตาม ref/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx least_conn + mock-ai-0/1) ที่ผ่าน V1–V17 · ชุด AI บนเครื่องเช่า 2 GPU: เทรน YOLO11s 3 คลาส (rbc/wbc/plt) ≤ 60 นาที พร้อม baseline.pt ที่ epoch 3 · FastAPI micro-batching พอร์ต 8101–8104/8201–8204 หลัง NGINX · eval/loadgen/failover · dashboard สดสำหรับ timelapse\nคุณรับผิดชอบบล็อก B10 (1 ใน 12 บล็อก): eval + loadgen + summary + failover (ตามนิยามของ hw_checker)\nรายละเอียดงาน: อ่าน ref/README-hw.md หัวข้อ 'การวัด Serving' 'schema ของ predictions.jsonl' 'รูปแบบของไฟล์ผล' และ ref/problem.md §6 §8 · ใช้สูตรสถานะจาก web/lib/rules.ts (พอร์ตเป็น Python ai/common/rules.py โดยไม่มี BUG_MODE)\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/bloodcount/app/ai/loadgen/loadgen.py (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/bloodcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ai/eval/eval.py ยิง 127.0.0.1:8080 ตาม ORDER เขียน val_predictions/baseline_predictions/predictions.jsonl ตาม schema (request_id/x_upstream จาก header · answer คำนวณจาก raw) และ SCORE ด้วยสูตร §6 ของโจทย์ · ai/loadgen/loadgen.py closed-loop ขั้น 1…256 warm-up 10s + 60s หยุดเมื่อพลาด SLO 2 ขั้นติด · user u คำขอ j ใช้ ORDER[(u+j)%len] · ai/loadgen/summary.py คำนวณ p95 nearest-rank/throughput/error/capacity ตรงนิยาม · ai/loadgen/failover.py 90s หยุดกลุ่ม GPU1 ที่วินาที 30 เขียน failover_timeline.json · ทดสอบกับ nginx+mock โหมดจำลองได้\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/bloodcount/app/web/lib/rules.ts (ผลของ B04: rules engine R1–R4 + G7 · นับ answer จาก raw.boxes · รายงาน G9–G11 · BUG_MODE)\n- /root/ai-accounts/plans/bloodcount/app/ai/serve/app.py (ผลของ B09: GPU serving: FastAPI micro-batching + run_group.sh + nginx_gpu c1/c2/c3)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ ai/loadgen/loadgen.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "yolo",
+   "type": "task",
+   "board": true
+  },
+  {
+   "id": "B11",
+   "depends_on": [
+    "B08"
+   ],
+   "difficulty": 2,
+   "cwd": "/root/ai-accounts/plans/bloodcount/app",
+   "timeout": 600,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ BloodCount (โจทย์ 9 · แทร็ก A · ป้ายเครื่อง hw-41a-ycbr98) ตาม ref/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx least_conn + mock-ai-0/1) ที่ผ่าน V1–V17 · ชุด AI บนเครื่องเช่า 2 GPU: เทรน YOLO11s 3 คลาส (rbc/wbc/plt) ≤ 60 นาที พร้อม baseline.pt ที่ epoch 3 · FastAPI micro-batching พอร์ต 8101–8104/8201–8204 หลัง NGINX · eval/loadgen/failover · dashboard สดสำหรับ timelapse\nคุณรับผิดชอบบล็อก B11 (1 ใน 12 บล็อก): dashboard สด + จับภาพทุก 20 วินาที + สร้าง MP4\nรายละเอียดงาน: อ่าน ref/README-hw.md หัวข้อ 'ขั้นที่ 4 · timelapse ระหว่างเทรนและวัดผล' · ห้ามแสดงอีเมล ยอดเครดิต หรือ key บนหน้า\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/bloodcount/app/dashboard/capture.py (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/bloodcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): dashboard/server.py เสิร์ฟหน้าเดียวบน 127.0.0.1:7860 แสดง tag · phase · loss ล่าสุดจาก train-log.csv · util/mem ของ 2 GPU จาก nvidia-smi · เวลา UTC · ค่าเช่าสะสม · dashboard/capture.py ใช้ Playwright จับทุก 20s กว้าง 1280 JPEG q70 ≤150KB ตั้งชื่อ <phase>_NNNN.jpg คัดลอกไป ~/evidence/evidence/live/timelapse/frames/ · dashboard/make_mp4.sh ffmpeg 1 fps\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/bloodcount/app/ai/train/train.py (ผลของ B08: สคริปต์เทรน YOLO11s (seed · baseline.pt ที่ epoch 3 · train-log/val-log · split.json · DATA-CARD))\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ dashboard/capture.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "cyolo",
+   "type": "task",
+   "board": true
+  },
+  {
+   "id": "B07",
+   "depends_on": [
+    "B02",
+    "B05"
+   ],
+   "difficulty": 3,
+   "cwd": "/root/ai-accounts/plans/bloodcount/app",
+   "timeout": 2400,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ BloodCount (โจทย์ 9 · แทร็ก A · ป้ายเครื่อง hw-41a-ycbr98) ตาม ref/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx least_conn + mock-ai-0/1) ที่ผ่าน V1–V17 · ชุด AI บนเครื่องเช่า 2 GPU: เทรน YOLO11s 3 คลาส (rbc/wbc/plt) ≤ 60 นาที พร้อม baseline.pt ที่ epoch 3 · FastAPI micro-batching พอร์ต 8101–8104/8201–8204 หลัง NGINX · eval/loadgen/failover · dashboard สดสำหรับ timelapse\nคุณรับผิดชอบบล็อก B07 (1 ใน 12 บล็อก): หน้าเว็บ: login · submit · results + override · report + CSV · telemetry · build-stamp\nรายละเอียดงาน: อ่าน ref/docs/DESIGN.md §7.4 และ ref/docs/USER-STORIES.md · ใช้ API และ lib ของ B03 B04 B05 · โลโก้ web/public/logo.png\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/bloodcount/app/web/app/results/page.tsx (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/bloodcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ทุกหน้าและทุก data-testid/แอตทริบิวต์ใน DESIGN §7.4 มีครบ · /results ไม่แบ่งหน้า ใหม่อยู่บน รีเฟรชทุก 1s แสดง rbc wbc plt · override API ตรวจ reviewer และ [...reason.trim()].length ≥ 10 · /report เปิดวันนี้ Asia/Bangkok · GET /api/report.csv คอลัมน์ G11 · /telemetry · build-stamp ทุกหน้า · next build ผ่าน\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/bloodcount/app/web/public/logo.png (ผลของ B02: โลโก้ BloodCount (PNG))\n- /root/ai-accounts/plans/bloodcount/app/web/lib/dispatcher.ts (ผลของ B05: ส่งชุด + Outbox + Dispatcher (G1–G6 · SKIP LOCKED · data-seq · ลองซ้ำ · upstream_stats · test API))\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/app/results/page.tsx\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "yolo",
+   "type": "task",
+   "board": true
+  },
+  {
+   "id": "B12",
+   "depends_on": [
+    "B06",
+    "B07",
+    "B10",
+    "B11"
+   ],
+   "difficulty": 3,
+   "cwd": "/root/ai-accounts/plans/bloodcount/app",
+   "timeout": 2700,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ BloodCount (โจทย์ 9 · แทร็ก A · ป้ายเครื่อง hw-41a-ycbr98) ตาม ref/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx least_conn + mock-ai-0/1) ที่ผ่าน V1–V17 · ชุด AI บนเครื่องเช่า 2 GPU: เทรน YOLO11s 3 คลาส (rbc/wbc/plt) ≤ 60 นาที พร้อม baseline.pt ที่ epoch 3 · FastAPI micro-batching พอร์ต 8101–8104/8201–8204 หลัง NGINX · eval/loadgen/failover · dashboard สดสำหรับ timelapse\nคุณรับผิดชอบบล็อก B12 (1 ใน 12 บล็อก): รวมระบบ + ทดสอบโหมดจำลองตาม V1–V17\nรายละเอียดงาน: แก้ไฟล์ของบล็อกอื่นได้เพื่อให้รวมกันทำงาน · บันทึกทุกการแก้ใน TEST.md\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/bloodcount/app/TEST.md (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/bloodcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): cp .env.example .env && docker compose up -d --build แล้ว /api/health = 200 ภายใน 600s · smoke ผ่าน: ล็อกอิน 4 บัญชี · ค่าขอบ R1–R4 ใน TEST-DATA §2 · G3 · G4 (ตัวอย่าง V9) · G5 (fail2/poison) · G6 (200/201) · upstream 2 ตัว · stop mock-ai-1 แล้ว 20 รายการไม่มี ERROR · BUG_MODE=1 ผิด 3 กติกา · TEST.md บันทึกผลทุกข้อ\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/bloodcount/app/mock-ai/main.py (ผลของ B06: mock-ai (FastAPI) + nginx โหมดจำลอง (least_conn · failover · log hw))\n- /root/ai-accounts/plans/bloodcount/app/web/app/results/page.tsx (ผลของ B07: หน้าเว็บ: login · submit · results + override · report + CSV · telemetry · build-stamp)\n- /root/ai-accounts/plans/bloodcount/app/ai/loadgen/loadgen.py (ผลของ B10: eval + loadgen + summary + failover (ตามนิยามของ hw_checker))\n- /root/ai-accounts/plans/bloodcount/app/dashboard/capture.py (ผลของ B11: dashboard สด + จับภาพทุก 20 วินาที + สร้าง MP4)\nบล็อกนี้เป็นบล็อกรวมระบบ/ทดสอบสุดท้าย (รันคนเดียว) แก้ไฟล์ของบล็อกอื่นได้เท่าที่จำเป็นเพื่อรวมและทดสอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "yolo",
+   "type": "task",
+   "board": true
+  }
+ ]
+}

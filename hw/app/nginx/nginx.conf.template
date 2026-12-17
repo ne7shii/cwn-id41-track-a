@@ -1,0 +1,36 @@
+worker_processes auto;
+events {
+    worker_connections 1024;
+}
+
+http {
+    log_format hw '$request_id|$msec|$upstream_addr|$upstream_response_time|$request_time|$status|$request_method|$uri|hw-41a-ycbr98';
+    include /etc/nginx/hw_key.conf;
+
+    upstream yolo {
+        zone yolo 64k;
+        least_conn;
+        server mock-ai-0:8101 max_fails=1 fail_timeout=10s;
+        server mock-ai-1:8201 max_fails=1 fail_timeout=10s;
+    }
+
+    server {
+        listen 8080;
+        access_log /var/log/hw/nginx_access.log hw;
+        error_log /var/log/hw/nginx_error.log warn;
+        add_header X-Request-Id $request_id always;
+        add_header X-Upstream $upstream_addr always;
+        client_max_body_size 32m;
+
+        location / {
+            if ($hw_auth_ok = 0) { return 401; }
+            proxy_pass http://yolo;
+            proxy_next_upstream error timeout non_idempotent;
+            proxy_next_upstream_tries 3;
+            proxy_connect_timeout 2s;
+            proxy_read_timeout 55s;
+            proxy_set_header X-Request-Id $request_id;
+            proxy_set_header Authorization "";
+        }
+    }
+}

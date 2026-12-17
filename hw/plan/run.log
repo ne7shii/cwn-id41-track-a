@@ -1,0 +1,110 @@
+▶ run bloodcount-20261218-023119 · run directory /root/ai-accounts/.agent-team/bloodcount-20261218-023119
+· บัญชีที่อนุญาต: cyolo1, yolo1
+· ใช้ผลตรวจความพร้อม (เรียกจริง) จาก cache ≤10 นาที: cyolo1=พร้อม@02:30:30, yolo1=พร้อม@02:30:27
+· แผน: B01→cyolo1, B02→cyolo1, B03→yolo1, B04→yolo/cyolo, B08→cyolo/yolo, B09→cyolo1, B05→yolo/cyolo, B06→cyolo1, B10→yolo1, B11→cyolo1, B07→yolo1, B12→yolo1
+▶ B02 → cyolo1 (gpt-6.3-astra/low)
+▶ B01 → cyolo1 (gpt-6.3-astra/medium)
+✔ B02 ← cyolo1 42.6s in=106638 out=386 
+✔ B01 ← cyolo1 208.4s in=535831 out=3745 
+▶ B06 → cyolo1 (gpt-6.3-astra/medium)
+▶ B03 → yolo1 (opus/high)
+▶ B09 → cyolo1 (gpt-6.3-astra/high)
+▶ B08#w1 → cyolo1 (gpt-6.3-astra/xhigh)
+▶ B04#w1 → yolo1 (opus/high)
+✔ B06 ← cyolo1 129.5s in=282097 out=3053 
+✔ B04#w1 ← yolo1 216.1s in=28 out=20598 
+▶ B04#r1 → cyolo1 (gpt-6.3-astra/high)
+✔ B04#r1 ← cyolo1 35.5s in=138631 out=592 
+✔ B04 APPROVED ในรอบ 1
+✔ B09 ← cyolo1 370.7s in=1486081 out=11195 
+▶ B10 → yolo1 (opus/xhigh)
+✔ B03 ← yolo1 519.6s in=68 out=42799 
+▶ B05#w1 → yolo1 (opus/xhigh)
+✔ B08#w1 ← cyolo1 555.1s in=2183714 out=18472 
+▶ B08#r1 → yolo1 (opus/xhigh)
+✔ B08#r1 ← yolo1 266.8s in=38 out=24532 
+✔ B08 APPROVED ในรอบ 1
+▶ B11 → cyolo1 (gpt-6.3-astra/medium)
+✘ B11 ← cyolo1 24.9s in=0 out=0 (limit: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), …)
+↪ ย้ายงาน B11: cyolo1 → None (cyolo1 ล้มเพราะ limit)
+✘ B11: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 3:12 AM.
+⛔ B12 ถูกบล็อกเพราะ B11
+✔ B05#w1 ← yolo1 1042.3s in=114 out=106004 
+✘ B05: ไม่มีบัญชีที่พร้อมสำหรับ cyolo (kind=review)
+⛔ B07 ถูกบล็อกเพราะ B05
+✔ B10 ← yolo1 1295.6s in=18 out=6187 
+
+## สรุป run bloodcount-20261218-023119
+run directory: /root/ai-accounts/.agent-team/bloodcount-20261218-023119
+
+| งาน | บัญชี | รุ่น/effort | เวลา s | input tokens | output tokens | สถานะ |
+|---|---|---|---|---|---|---|
+| B01 | cyolo1 | gpt-6.3-astra/medium | 208.5 | 535831 | 3745 | ok |
+| B02 | cyolo1 | gpt-6.3-astra/low | 42.6 | 106638 | 386 | ok (PNG ตรวจ signature แล้ว: /root/ai-accounts/plans/bloodcount/app/web/public/logo.png) |
+| B03 | yolo1 | opus/high | 519.7 | 68 | 42799 | ok |
+| B04 | cyolo1,yolo1 | gpt-6.3-astra/high,opus/high | 251.7 | 138659 | 21190 | ok (APPROVED รอบ 1 โดย cyolo1) |
+| B08 | cyolo1,yolo1 | gpt-6.3-astra/xhigh,opus/xhigh | 822.0 | 2183752 | 43004 | ok (APPROVED รอบ 1 โดย yolo1) |
+| B09 | cyolo1 | gpt-6.3-astra/high | 370.8 | 1486081 | 11195 | ok |
+| B05 | yolo1 | opus/xhigh | 1042.3 | 114 | 106004 | failed: ไม่มีบัญชีที่พร้อมสำหรับ cyolo (kind=review) |
+| B06 | cyolo1 | gpt-6.3-astra/medium | 129.5 | 282097 | 3053 | ok |
+| B10 | yolo1 | opus/xhigh | 1295.6 | 18 | 6187 | ok |
+| B11 | cyolo1 | gpt-6.3-astra/medium | 24.9 | 0 | 0 | failed: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/expl… |
+| B07 | yolo1 | - | 0 | 0 | 0 | blocked: งานที่ต้องรอ B05 ล้ม/ไม่ผ่าน จึงไม่รัน |
+| B12 | yolo1 | - | 0 | 0 | 0 | blocked: งานที่ต้องรอ B11 ล้ม/ไม่ผ่าน จึงไม่รัน |
+
+การย้ายงานลูกทีม:
+| งาน | จาก | ไป | เหตุผล | เวลา |
+|---|---|---|---|---|
+| B11 | cyolo1 |  | cyolo1 ล้มเพราะ limit | 02:49:01 |
+
+โควตาของบัญชีที่ใช้:
+| บัญชี | โควตาล่าสุด |
+|---|---|
+| cyolo1 | session 28% · week 42% (ข้อมูล 2026-12-18 01:43) |
+| yolo1 | week 39% (ข้อมูล 2026-12-18 02:52) |
+▶ resume bloodcount-20261218-023119: รันใหม่เฉพาะ B05, B11, B07, B12 (งานที่สำเร็จแล้วไม่รันซ้ำ)
+· ตรวจความพร้อมด้วยการเรียกจริง: cyolo1, yolo1
+▶ B11 → cyolo1 (gpt-6.3-astra/medium)
+▶ B05#w1 → yolo1 (opus/xhigh)
+✔ B05#w1 ← yolo1 201.8s in=58 out=11985 
+▶ B05#r1 → cyolo1 (gpt-6.3-astra/xhigh)
+✔ B11 ← cyolo1 225.9s in=596415 out=7752 
+✔ B05#r1 ← cyolo1 110.5s in=890589 out=2630 
+▶ B05#w2 → yolo1 (opus/xhigh)
+✔ B05#w2 ← yolo1 348.4s in=76 out=30378 
+▶ B05#r2 → cyolo1 (gpt-6.3-astra/xhigh)
+✔ B05#r2 ← cyolo1 115.7s in=952791 out=2534 
+✔ B05 APPROVED ในรอบ 2
+▶ B07 → yolo1 (opus/high)
+✔ B07 ← yolo1 646.2s in=118 out=66919 
+▶ B12 → yolo1 (opus/high)
+✔ B12 ← yolo1 753.2s in=68 out=34575 
+
+## สรุป run bloodcount-20261218-023119
+run directory: /root/ai-accounts/.agent-team/bloodcount-20261218-023119
+
+| งาน | บัญชี | รุ่น/effort | เวลา s | input tokens | output tokens | สถานะ |
+|---|---|---|---|---|---|---|
+| B01 | cyolo1 | gpt-6.3-astra/medium | 208.5 | 535831 | 3745 | ok |
+| B02 | cyolo1 | gpt-6.3-astra/low | 42.6 | 106638 | 386 | ok (PNG ตรวจ signature แล้ว: /root/ai-accounts/plans/bloodcount/app/web/public/logo.png) |
+| B03 | yolo1 | opus/high | 519.7 | 68 | 42799 | ok |
+| B04 | cyolo1,yolo1 | gpt-6.3-astra/high,opus/high | 251.7 | 138659 | 21190 | ok (APPROVED รอบ 1 โดย cyolo1) |
+| B08 | cyolo1,yolo1 | gpt-6.3-astra/xhigh,opus/xhigh | 822.0 | 2183752 | 43004 | ok (APPROVED รอบ 1 โดย yolo1) |
+| B09 | cyolo1 | gpt-6.3-astra/high | 370.8 | 1486081 | 11195 | ok |
+| B05 | cyolo1,yolo1 | gpt-6.3-astra/xhigh,opus/xhigh | 776.6 | 1843628 | 153531 | ok (APPROVED รอบ 2 โดย cyolo1) |
+| B06 | cyolo1 | gpt-6.3-astra/medium | 129.5 | 282097 | 3053 | ok |
+| B10 | yolo1 | opus/xhigh | 1295.6 | 18 | 6187 | ok |
+| B11 | cyolo1 | gpt-6.3-astra/medium | 225.9 | 596415 | 7752 | ok |
+| B07 | yolo1 | opus/high | 646.2 | 118 | 66919 | ok |
+| B12 | yolo1 | opus/high | 753.3 | 68 | 34575 | ok |
+
+การย้ายงานลูกทีม:
+| งาน | จาก | ไป | เหตุผล | เวลา |
+|---|---|---|---|---|
+| B11 | cyolo1 |  | cyolo1 ล้มเพราะ limit | 02:49:01 |
+
+โควตาของบัญชีที่ใช้:
+| บัญชี | โควตาล่าสุด |
+|---|---|
+| cyolo1 | session 28% · week 42% (ข้อมูล 2026-12-18 01:43) |
+| yolo1 | week 40% (ข้อมูล 2026-12-18 03:38) |

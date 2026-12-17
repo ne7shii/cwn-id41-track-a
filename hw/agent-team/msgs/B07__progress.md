@@ -1,0 +1,2 @@
+- 03:28:58 B07 started: read docs/libs, writing pages + API
+- 03:38:17 B07 done: pages+API written; next build OK; 8/8 HTTP tests + browser check passed (temp copy with B05's matcher fix); cleaned up

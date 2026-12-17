@@ -1,0 +1,8 @@
+- 2026-12-18 02:46:06 B05 เริ่ม: อ่าน DESIGN §3 §5 §6 · lib ของ B03/B04 แล้ว · กำลังเขียน dispatcher.ts + API
+- 2026-12-18 02:52:10 B05: เขียน dispatcher.ts · api/batches · api/test/{reset,dispatcher} · api/health · instrumentation.ts แล้ว · unit 9/9 ผ่าน · กำลังทดสอบกับ Postgres (container b05-pg)
+- 2026-12-18 02:54:43 B05: DB test 16/16 ผ่าน (V9 · TD-G4-1..3 · G5 · G6 · upstream_stats · pool 8 · reclaim) · กำลังทดสอบ e2e: next build + nginx + mock-ai จริง
+- 2026-12-18 03:00:36 B05 เสร็จ: unit 9/9 · DB 16/16 · HTTP e2e (next build + nginx + mock-ai จริง) 10/10 · failover 20/20 OK · B03 g12 5/5 · B04 unit 55/55 · tsc ผ่าน · ลบ container/.tmp-B05 แล้ว · พบบั๊ก Next 15.5 + middleware กับ multipart stream → แนะนำ B12 ตัด api/batches ออกจาก matcher
+- 2026-12-18 03:15:34 B05 (รอบ 2): ตรวจโค้ดเดิมเทียบ DESIGN §3 §5 §6 + lib B03/B04 (ไม่เปลี่ยน) แล้ว · กำลังรันทดสอบซ้ำ unit + DB
+- 2026-12-18 03:18:03 B05 (รอบ 2) เสร็จ: unit 9/9 · DB 16/16 · HTTP e2e 10/10 (next build + nginx + mock-ai) · failover 30/30 ไม่มี ERROR · tsc ผ่าน · ไม่ต้องแก้โค้ด · ลบ container/.tmp-B05 แล้ว
+- 2026-12-18 03:20:42 B05 (รอบแก้ 2): อ่าน review แล้ว · แก้ fetch ใน callDetect ให้ redirect:'manual' + เพิ่มทดสอบ HTTP 307 (unit + DB)
+- 2026-12-18 03:25:41 B05 (รอบแก้ 2) เสร็จ: fetch redirect:'manual' · unit 11/11 (ใหม่: callDetect 200/401/3xx) · DB 17/17 (ใหม่: 307 ผ่าน loop) · HTTP e2e 10/10 · 307/308 ใน next start จริงผ่าน · B04 unit 55/55 · tsc ผ่าน · ลบ container/image/.tmp-B05 แล้ว

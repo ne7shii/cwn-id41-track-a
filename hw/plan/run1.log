@@ -1,0 +1,76 @@
+▶ run bloodcount-20261218-014831 · run directory /root/ai-accounts/.agent-team/bloodcount-20261218-014831
+· บัญชีที่อนุญาต: cyolo1, yolo1
+· ใช้ผลตรวจความพร้อม (เรียกจริง) จาก cache ≤10 นาที: cyolo1=พร้อม@01:44:47, yolo1=พร้อม@01:44:46
+· แผน: B01→cyolo1, B02→cyolo1, B03→yolo1, B04→yolo/cyolo, B08→cyolo/yolo, B09→cyolo1, B05→yolo/cyolo, B06→cyolo1, B10→yolo1, B11→cyolo1, B07→yolo1, B12→yolo1
+▶ B01 → cyolo1 (gpt-6.3-astra/medium)
+▶ B02 → cyolo1 (gpt-6.3-astra/low)
+✔ B01 ← cyolo1 32.6s in=121017 out=948 
+▶ B09 → cyolo1 (gpt-6.3-astra/high)
+▶ B03 → yolo1 (opus/high)
+▶ B06 → cyolo1 (gpt-6.3-astra/medium)
+▶ B04#w1 → yolo1 (opus/high)
+✔ B02 ← cyolo1 42.6s in=105352 out=412 
+▶ B08#w1 → cyolo1 (gpt-6.3-astra/xhigh)
+✔ B06 ← cyolo1 83.2s in=198243 out=1857 
+✔ B04#w1 ← yolo1 98.5s in=24 out=11463 
+▶ B04#r1 → cyolo1 (gpt-6.3-astra/high)
+✔ B04#r1 ← cyolo1 40.2s in=136947 out=1183 
+▶ B04#w2 → yolo1 (opus/high)
+✔ B03 ← yolo1 144.5s in=24 out=11430 
+✔ B04#w2 ← yolo1 78.8s in=14 out=8932 
+▶ B04#r2 → cyolo1 (gpt-6.3-astra/high)
+✔ B09 ← cyolo1 234.2s in=711312 out=7844 
+✔ B04#r2 ← cyolo1 25.0s in=107586 out=474 
+✔ B04 APPROVED ในรอบ 2
+▶ B05#w1 → yolo1 (opus/xhigh)
+▶ B10 → yolo1 (opus/xhigh)
+✔ B08#w1 ← cyolo1 513.9s in=2794501 out=17488 
+▶ B08#r1 → yolo1 (opus/xhigh)
+✔ B08#r1 ← yolo1 313.2s in=50 out=26381 
+✔ B08 APPROVED ในรอบ 1
+▶ B11 → cyolo1 (gpt-6.3-astra/medium)
+✘ B05#w1 ← yolo1 600.5s in=84 out=419 (timeout: timeout after 600s)
+✘ B05: timeout after 600s
+✘ B10 ← yolo1 600.6s in=62 out=273 (timeout: timeout after 600s)
+✘ B10: timeout after 600s
+⛔ B12 ถูกบล็อกเพราะ B10
+⛔ B07 ถูกบล็อกเพราะ B05
+✔ B11 ← cyolo1 211.2s in=579266 out=6014 
+
+## สรุป run bloodcount-20261218-014831
+run directory: /root/ai-accounts/.agent-team/bloodcount-20261218-014831
+
+| งาน | บัญชี | รุ่น/effort | เวลา s | input tokens | output tokens | สถานะ |
+|---|---|---|---|---|---|---|
+| B01 | cyolo1 | gpt-6.3-astra/medium | 32.7 | 121017 | 948 | ok |
+| B02 | cyolo1 | gpt-6.3-astra/low | 42.6 | 105352 | 412 | ok (PNG ตรวจ signature แล้ว: /root/ai-accounts/plans/bloodcount/app/web/public/logo.png) |
+| B03 | yolo1 | opus/high | 144.6 | 24 | 11430 | ok |
+| B04 | cyolo1,yolo1 | gpt-6.3-astra/high,opus/high | 242.7 | 244571 | 22052 | ok (APPROVED รอบ 2 โดย cyolo1) |
+| B08 | cyolo1,yolo1 | gpt-6.3-astra/xhigh,opus/xhigh | 837.2 | 2794551 | 43869 | ok (APPROVED รอบ 1 โดย yolo1) |
+| B09 | cyolo1 | gpt-6.3-astra/high | 234.3 | 711312 | 7844 | ok |
+| B05 | yolo1 | opus/xhigh | 600.5 | 84 | 419 | failed: timeout after 600s |
+| B06 | cyolo1 | gpt-6.3-astra/medium | 83.3 | 198243 | 1857 | ok |
+| B10 | yolo1 | opus/xhigh | 600.6 | 62 | 273 | failed: timeout after 600s |
+| B11 | cyolo1 | gpt-6.3-astra/medium | 211.2 | 579266 | 6014 | ok |
+| B07 | yolo1 | - | 0 | 0 | 0 | blocked: งานที่ต้องรอ B05 ล้ม/ไม่ผ่าน จึงไม่รัน |
+| B12 | yolo1 | - | 0 | 0 | 0 | blocked: งานที่ต้องรอ B10 ล้ม/ไม่ผ่าน จึงไม่รัน |
+
+โควตาของบัญชีที่ใช้:
+| บัญชี | โควตาล่าสุด |
+|---|---|
+| cyolo1 | session 28% · week 42% (ข้อมูล 2026-12-18 01:43) |
+| yolo1 | week 37% (ข้อมูล 2026-12-18 02:02) |
+▶ resume bloodcount-20261218-014831: รันใหม่เฉพาะ B05, B10, B07, B12 (งานที่สำเร็จแล้วไม่รันซ้ำ)
+· ตรวจความพร้อมด้วยการเรียกจริง: cyolo1, yolo1
+▶ B10 → yolo1 (opus/xhigh)
+▶ B05#w1 → yolo1 (opus/xhigh)
+✔ B05#w1 ← yolo1 333.4s in=46 out=18372 
+▶ B05#r1 → cyolo1 (gpt-6.3-astra/xhigh)
+✔ B05#r1 ← cyolo1 83.2s in=321156 out=2385 
+▶ B05#w2 → yolo1 (opus/xhigh)
+✔ B05#w2 ← yolo1 634.5s in=82 out=54721 
+▶ B05#r2 → cyolo1 (gpt-6.3-astra/xhigh)
+✔ B05#r2 ← cyolo1 58.9s in=244764 out=1855 
+✘ B05: ไม่ได้ APPROVED ภายใน max_rounds=2
+⛔ B07 ถูกบล็อกเพราะ B05
+⛔ B12 ถูกบล็อกเพราะ B07

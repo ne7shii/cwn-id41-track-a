@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+*.tsbuildinfo
+logs/*
+!logs/.gitkeep
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.pt
+hw_key.conf
+.tmp-*/
