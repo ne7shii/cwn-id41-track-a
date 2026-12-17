@@ -1,0 +1,21 @@
+{
+  "baseline": {
+    "n": 73,
+    "status_agreement": 63.0,
+    "wape_rbc": 152.6,
+    "wape_wbc": 29.2,
+    "wape_plt": 34.2,
+    "acc_wbc": 74.0,
+    "null_answers": 0
+  },
+  "trained": {
+    "n": 73,
+    "status_agreement": 89.0,
+    "wape_rbc": 51.2,
+    "wape_wbc": 2.8,
+    "wape_plt": 34.2,
+    "acc_wbc": 97.3,
+    "null_answers": 0
+  },
+  "delta_status_agreement": 26.0
+}

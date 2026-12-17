@@ -169,7 +169,7 @@ def train(args, start: float) -> None:
             data=str(out / "data.yaml"), device=device, project=run, name="fit",
             epochs=args.epochs, batch=args.batch, nbs=args.batch, imgsz=args.imgsz,
             seed=SEED, deterministic=True, optimizer="AdamW", lr0=LR, warmup_bias_lr=0.0,
-            workers=0 if smoke else 4, amp=not smoke, val=True, save=True,
+            workers=0 if smoke else 4, amp=False, val=True, save=True,  # host fix: AMP gave non-finite val loss at epoch 1 on RTX 3090
             plots=False, patience=0, close_mosaic=min(10, args.epochs // 5),
             cache=False, verbose=False,
         )

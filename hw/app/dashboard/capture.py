@@ -100,8 +100,14 @@ def main():
             data = page.screenshot(type="jpeg", quality=70)
             if args.ssh:
                 program = inspect.getsource(store) + f"\nimport sys\nstore('{args.phase}',sys.stdin.buffer.read())"
-                subprocess.run(["ssh", "-oBatchMode=yes", "--", args.ssh, "python3 -c " + shlex.quote(program)],
-                               input=data, check=True, timeout=15)
+                # Host fix: one slow ssh round-trip must not end the timelapse; retry once, then skip the frame.
+                for attempt in (1, 2):
+                    try:
+                        subprocess.run(["ssh", "-oBatchMode=yes", "-oConnectTimeout=10", "--", args.ssh,
+                                        "python3 -c " + shlex.quote(program)], input=data, check=True, timeout=30)
+                        break
+                    except (subprocess.TimeoutExpired, subprocess.CalledProcessError) as exc:
+                        print(f"upload attempt {attempt} failed: {type(exc).__name__}", flush=True)
             else:
                 store(args.phase, data)
         browser.close()

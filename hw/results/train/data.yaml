@@ -1,0 +1,8 @@
+path: /root/hw/data/bccd-ouzjz-2
+train: train/images
+val: valid/images
+nc: 3
+names:
+- Platelets
+- RBC
+- WBC

@@ -1,0 +1,51 @@
+GPU 1 PGID=10712 workers=4 MAX_BATCH=32 MAX_WAIT_MS=5
+INFO:     Started server process [10719]
+INFO:     Waiting for application startup.
+INFO:     Started server process [10720]
+INFO:     Waiting for application startup.
+INFO:     Started server process [10717]
+INFO:     Waiting for application startup.
+INFO:     Started server process [10718]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8203 (Press CTRL+C to quit)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8201 (Press CTRL+C to quit)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8204 (Press CTRL+C to quit)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8202 (Press CTRL+C to quit)
+INFO:     Shutting down
+INFO:     Shutting down
+INFO:     Shutting down
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [10718]
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [10719]
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [10717]
+INFO:     Waiting for connections to close. (CTRL+C to force quit)
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [10720]
+GPU 1 PGID=11207 workers=4 MAX_BATCH=32 MAX_WAIT_MS=5
+INFO:     Started server process [11212]
+INFO:     Waiting for application startup.
+INFO:     Started server process [11215]
+INFO:     Waiting for application startup.
+INFO:     Started server process [11213]
+INFO:     Waiting for application startup.
+INFO:     Started server process [11214]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8203 (Press CTRL+C to quit)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8201 (Press CTRL+C to quit)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8204 (Press CTRL+C to quit)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8202 (Press CTRL+C to quit)

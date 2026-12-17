@@ -1,0 +1,19 @@
+{
+  "tag": "hw-41a-ycbr98",
+  "base_model": "yolo11s.pt",
+  "best_epoch": 47,
+  "train_seconds": 220.177,
+  "files": [
+    {
+      "name": "best.pt",
+      "sha256": "af05a18ed4716ee2cef5398fb9a895e0d6a36698690686955e3e0a425ea21a06",
+      "bytes": 19165843
+    },
+    {
+      "name": "baseline.pt",
+      "sha256": "001a547fe7878a3f12b09a72ea49739b919d7a1725a7773e2d45b57771a9a843",
+      "bytes": 57126996
+    }
+  ],
+  "smoke": false
+}

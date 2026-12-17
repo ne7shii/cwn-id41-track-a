@@ -1,0 +1,6 @@
+{
+  "conf_threshold": 0.46,
+  "val_images": 73,
+  "status_agreement": 89.0,
+  "absolute_count_error": 447
+}

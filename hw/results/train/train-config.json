@@ -1,0 +1,16 @@
+{
+  "tag": "hw-41a-ycbr98",
+  "base_model": "yolo11s.pt",
+  "method": "finetune",
+  "seed": 1785110214,
+  "epochs": 60,
+  "batch_size": 16,
+  "learning_rate": 0.001,
+  "image_size": 640,
+  "gpus": 1,
+  "optimizer": "AdamW",
+  "conf_threshold": 0.46,
+  "selected_checkpoint": "best.pt",
+  "selection_metric": "validation mAP50-95",
+  "smoke": false
+}
