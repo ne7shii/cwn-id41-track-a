@@ -11,7 +11,8 @@
       "difficulty": 2,
       "output": "docker-compose.yml",
       "done": "docker-compose.yml มี 5 service ชื่อ web(3430)/db/nginx/mock-ai-0/mock-ai-1 · มี .env.example ตาม DESIGN §7.1 · web/package.json (Next.js 15 + TypeScript + pg + bcryptjs + sharp) · web/Dockerfile · nginx/ และ mock-ai/ มี Dockerfile เปล่าที่ build ได้ · logs/ mount ออกมา",
-      "detail": "อ่าน ref/docs/DESIGN.md §1 §7.1 §8 · web รอ db ด้วย healthcheck · ไม่มี service อื่นนอกจาก 5 ตัว (Dispatcher อยู่ใน web) · .env.example ใช้ STUDENT_TAG=hw-41a-ycbr98 · ห้ามใส่ค่า secret จริง"
+      "detail": "อ่าน ref/docs/DESIGN.md §1 §7.1 §8 · web รอ db ด้วย healthcheck · ไม่มี service อื่นนอกจาก 5 ตัว (Dispatcher อยู่ใน web) · .env.example ใช้ STUDENT_TAG=hw-41a-ycbr98 · ห้ามใส่ค่า secret จริง · ไฟล์ของบล็อกนี้ (เขียน/สร้างได้ทุกไฟล์ในรายการนี้ และต้องสร้างให้ครบตามเกณฑ์เสร็จ · ** = ทุกไฟล์ใต้โฟลเดอร์): docker-compose.yml, .env.example, .gitignore, README.md, logs/.gitkeep, web/package.json, web/package-lock.json, web/tsconfig.json, web/next.config.mjs, web/next-env.d.ts, web/Dockerfile, web/.dockerignore, nginx/Dockerfile, mock-ai/Dockerfile, mock-ai/requirements.txt · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้ · ไฟล์ทดสอบชั่วคราว/ไลบรารีที่ติดตั้งเพื่อทดสอบให้อยู่ใน .tmp-B01/ แล้วลบทิ้งก่อนจบ · หยุดทุก container/process ที่เปิดเพื่อทดสอบก่อนจบ · ถ้าต้องใช้แพ็กเกจที่ไม่อยู่ใน web/package.json ให้ระบุในคำตอบ (B12 เพิ่มให้) · web/package.json ต้องมีแพ็กเกจที่ทุกบล็อกใช้: next@15 react react-dom typescript @types/node @types/react pg @types/pg bcryptjs @types/bcryptjs tsx · สร้าง package-lock.json ด้วย npm install --package-lock-only",
+      "timeout": 1200
     },
     {
       "id": "B02",
@@ -21,121 +22,159 @@
       "skill": "image",
       "difficulty": 1,
       "output": "web/public/logo.png",
-      "done": "PNG สี่เหลี่ยมจัตุรัส โลโก้ BloodCount: หยดเลือดกับเซลล์เม็ดเลือดใต้เลนส์ โทนแดงเข้มกับขาว flat icon พื้นหลังโปร่งหรือขาว"
+      "done": "PNG สี่เหลี่ยมจัตุรัส โลโก้ BloodCount: หยดเลือดกับเซลล์เม็ดเลือดใต้เลนส์ โทนแดงเข้มกับขาว flat icon พื้นหลังโปร่งหรือขาว",
+      "detail": " · ไฟล์ของบล็อกนี้ (เขียน/สร้างได้ทุกไฟล์ในรายการนี้ และต้องสร้างให้ครบตามเกณฑ์เสร็จ · ** = ทุกไฟล์ใต้โฟลเดอร์): web/public/logo.png · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้ · ไฟล์ทดสอบชั่วคราว/ไลบรารีที่ติดตั้งเพื่อทดสอบให้อยู่ใน .tmp-B02/ แล้วลบทิ้งก่อนจบ · หยุดทุก container/process ที่เปิดเพื่อทดสอบก่อนจบ · ถ้าต้องใช้แพ็กเกจที่ไม่อยู่ใน web/package.json ให้ระบุในคำตอบ (B12 เพิ่มให้)",
+      "timeout": 600
     },
     {
       "id": "B03",
       "title": "ฐานข้อมูล: schema · migration · seed 4 บัญชี · auth/session · ตรวจสิทธิ์ G12",
       "size": "M",
-      "depends_on": ["B01"],
+      "depends_on": [
+        "B01"
+      ],
       "skill": "yolo",
       "difficulty": 3,
       "output": "web/lib/db.ts",
       "done": "web/db/migrations/001_init.sql ตรงกับ ER ใน DESIGN §2 · web/lib/db.ts (pool + migrate ตอนเริ่ม) · web/lib/auth.ts (bcrypt · คุกกี้ HttpOnly ลงนาม · requireRole) · middleware.ts พาไม่มีสิทธิ์กลับ /login หรือ 403 ตาม G12 · seed staff1/U1 staff2/U2 reviewer1 admin1 รหัส Hw-test-pass",
-      "detail": "อ่าน ref/docs/DESIGN.md §2 §7.2 §7.4 และ ref/docs/REQUIREMENTS.md BR-G12 · ตาราง dispatcher_state มีแถว id=1 เสมอ · ดัชนี items_pick ตาม DESIGN"
+      "detail": "อ่าน ref/docs/DESIGN.md §2 §7.2 §7.4 และ ref/docs/REQUIREMENTS.md BR-G12 · ตาราง dispatcher_state มีแถว id=1 เสมอ · ดัชนี items_pick ตาม DESIGN · ไฟล์ของบล็อกนี้ (เขียน/สร้างได้ทุกไฟล์ในรายการนี้ และต้องสร้างให้ครบตามเกณฑ์เสร็จ · ** = ทุกไฟล์ใต้โฟลเดอร์): web/db/migrations/**, web/lib/db.ts, web/lib/auth.ts, web/middleware.ts, web/app/api/auth/**, web/test/b03/** · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้ · ไฟล์ทดสอบชั่วคราว/ไลบรารีที่ติดตั้งเพื่อทดสอบให้อยู่ใน .tmp-B03/ แล้วลบทิ้งก่อนจบ · หยุดทุก container/process ที่เปิดเพื่อทดสอบก่อนจบ · ถ้าต้องใช้แพ็กเกจที่ไม่อยู่ใน web/package.json ให้ระบุในคำตอบ (B12 เพิ่มให้)",
+      "timeout": 1800
     },
     {
       "id": "B04",
       "title": "rules engine R1–R4 + G7 · นับ answer จาก raw.boxes · รายงาน G9–G11 · BUG_MODE",
       "size": "M",
-      "depends_on": ["B01"],
+      "depends_on": [
+        "B01"
+      ],
       "skill": "review",
       "worker": "yolo",
       "difficulty": 3,
       "output": "web/lib/rules.ts",
       "done": "web/lib/rules.ts ตรงกับโค้ดใน BUGS-SECRET.md (อ่าน BUG_MODE ที่ไฟล์นี้เท่านั้น · URGENT_MAX) · web/lib/answer.ts นับกรอบ conf ≥ conf_threshold ตามชื่อคลาส · web/lib/report.ts คิดอัตราปกติด้วยจำนวนเต็ม floor((2000·ok+d)/(2d)) · unit test (node --test) ผ่านทุกแถวของ TEST-DATA §2 และ §3.1 ที่ BUG_MODE=0 และผิดเฉพาะ r11_w2_p1 · r5_w1_p1 ที่ BUG_MODE=1",
-      "detail": "อ่าน ref/docs/TEST-DATA.md §2 §3.1 · ref/docs/BUGS-SECRET.md · ref/docs/REQUIREMENTS.md §2 · ref/problem.md §5–6 · ผู้ตรวจต้องรัน unit test เอง"
+      "detail": "อ่าน ref/docs/TEST-DATA.md §2 §3.1 · ref/docs/BUGS-SECRET.md · ref/docs/REQUIREMENTS.md §2 · ref/problem.md §5–6 · ผู้ตรวจต้องรัน unit test เอง · ไฟล์ของบล็อกนี้ (เขียน/สร้างได้ทุกไฟล์ในรายการนี้ และต้องสร้างให้ครบตามเกณฑ์เสร็จ · ** = ทุกไฟล์ใต้โฟลเดอร์): web/lib/rules.ts, web/lib/answer.ts, web/lib/report.ts, web/test/unit/** · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้ · ไฟล์ทดสอบชั่วคราว/ไลบรารีที่ติดตั้งเพื่อทดสอบให้อยู่ใน .tmp-B04/ แล้วลบทิ้งก่อนจบ · หยุดทุก container/process ที่เปิดเพื่อทดสอบก่อนจบ · ถ้าต้องใช้แพ็กเกจที่ไม่อยู่ใน web/package.json ให้ระบุในคำตอบ (B12 เพิ่มให้)",
+      "timeout": 1800
     },
     {
       "id": "B05",
       "title": "ส่งชุด + Outbox + Dispatcher (G1–G6 · SKIP LOCKED · data-seq · ลองซ้ำ · upstream_stats · test API)",
       "size": "L",
-      "depends_on": ["B03", "B04"],
+      "depends_on": [
+        "B03",
+        "B04"
+      ],
       "skill": "review",
       "worker": "yolo",
       "difficulty": 4,
       "output": "web/lib/dispatcher.ts",
       "done": "POST /api/batches ตรวจ G1 G2(magic bytes ≤5242880) G3 G6(advisory lock · 429 + Retry-After) แล้ว INSERT ใน transaction เดียว · web/lib/dispatcher.ts หยิบตาม G4 (urgent_streak · seq เฉพาะครั้งแรก) · worker pool 8 · timeout 60s · G5 ลองซ้ำ ≤3 ส่ง attempt ใน body · บันทึก X-Request-Id X-Upstream · upstream_stats ตาม DESIGN §6.5 · POST /api/test/reset และ /api/test/dispatcher (X-Test-Key) · GET /api/health · เริ่ม Dispatcher ใน instrumentation.ts",
-      "detail": "อ่าน ref/docs/DESIGN.md §3 §5 §6 ทั้งหมด · ตัวอย่าง V9 ใน §6.3 ต้องได้ลำดับ seq ตามที่เขียน · ใช้ lib/db.ts lib/auth.ts ของ B03 และ lib/rules.ts lib/answer.ts ของ B04 · ห้ามแก้ไฟล์ของบล็อกอื่น"
+      "detail": "อ่าน ref/docs/DESIGN.md §3 §5 §6 ทั้งหมด · ตัวอย่าง V9 ใน §6.3 ต้องได้ลำดับ seq ตามที่เขียน · ใช้ lib/db.ts lib/auth.ts ของ B03 และ lib/rules.ts lib/answer.ts ของ B04 · ห้ามแก้ไฟล์ของบล็อกอื่น · ไฟล์ของบล็อกนี้ (เขียน/สร้างได้ทุกไฟล์ในรายการนี้ และต้องสร้างให้ครบตามเกณฑ์เสร็จ · ** = ทุกไฟล์ใต้โฟลเดอร์): web/lib/dispatcher.ts, web/instrumentation.ts, web/app/api/batches/**, web/app/api/test/**, web/app/api/health/**, web/test/b05/** · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้ · ไฟล์ทดสอบชั่วคราว/ไลบรารีที่ติดตั้งเพื่อทดสอบให้อยู่ใน .tmp-B05/ แล้วลบทิ้งก่อนจบ · หยุดทุก container/process ที่เปิดเพื่อทดสอบก่อนจบ · ถ้าต้องใช้แพ็กเกจที่ไม่อยู่ใน web/package.json ให้ระบุในคำตอบ (B12 เพิ่มให้)",
+      "timeout": 2400
     },
     {
       "id": "B06",
       "title": "mock-ai (FastAPI) + nginx โหมดจำลอง (least_conn · failover · log hw)",
       "size": "S",
-      "depends_on": ["B01"],
+      "depends_on": [
+        "B01"
+      ],
       "skill": "cyolo",
       "difficulty": 2,
       "output": "mock-ai/main.py",
       "done": "mock-ai/main.py ตอบ POST /v1/detect ตาม DESIGN §5.2–5.3 §7.3 (r<rbc>_w<wbc>_p<plt> · ค่าตั้งต้น r12_w1_p1 · กรอบหลอก conf 0.12 · poison=500 · fail2=500 เมื่อ attempt≤2 · หน่วง MOCK_DELAY_MS) พอร์ตจาก env (8101/8201) · nginx/nginx.conf.template + entrypoint สร้าง hw_key.conf จาก AI_API_KEY · log_format hw ลงท้าย hw-41a-ycbr98 · ล็อกที่ /var/log/hw/nginx_access.log",
-      "detail": "อ่าน ref/docs/DESIGN.md §5 §7.3 · proxy_next_upstream error timeout non_idempotent · max_fails=1 fail_timeout=10s · ไม่ลองซ้ำ http_500"
+      "detail": "อ่าน ref/docs/DESIGN.md §5 §7.3 · proxy_next_upstream error timeout non_idempotent · max_fails=1 fail_timeout=10s · ไม่ลองซ้ำ http_500 · ไฟล์ของบล็อกนี้ (เขียน/สร้างได้ทุกไฟล์ในรายการนี้ และต้องสร้างให้ครบตามเกณฑ์เสร็จ · ** = ทุกไฟล์ใต้โฟลเดอร์): mock-ai/main.py, mock-ai/test_*.py, nginx/nginx.conf.template, nginx/entrypoint.sh · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้ · ไฟล์ทดสอบชั่วคราว/ไลบรารีที่ติดตั้งเพื่อทดสอบให้อยู่ใน .tmp-B06/ แล้วลบทิ้งก่อนจบ · หยุดทุก container/process ที่เปิดเพื่อทดสอบก่อนจบ · ถ้าต้องใช้แพ็กเกจที่ไม่อยู่ใน web/package.json ให้ระบุในคำตอบ (B12 เพิ่มให้)",
+      "timeout": 1800
     },
     {
       "id": "B07",
       "title": "หน้าเว็บ: login · submit · results + override · report + CSV · telemetry · build-stamp",
       "size": "L",
-      "depends_on": ["B02", "B05"],
+      "depends_on": [
+        "B02",
+        "B05"
+      ],
       "skill": "yolo",
       "difficulty": 3,
       "output": "web/app/results/page.tsx",
       "done": "ทุกหน้าและทุก data-testid/แอตทริบิวต์ใน DESIGN §7.4 มีครบ · /results ไม่แบ่งหน้า ใหม่อยู่บน รีเฟรชทุก 1s แสดง rbc wbc plt · override API ตรวจ reviewer และ [...reason.trim()].length ≥ 10 · /report เปิดวันนี้ Asia/Bangkok · GET /api/report.csv คอลัมน์ G11 · /telemetry · build-stamp ทุกหน้า · next build ผ่าน",
-      "detail": "อ่าน ref/docs/DESIGN.md §7.4 และ ref/docs/USER-STORIES.md · ใช้ API และ lib ของ B03 B04 B05 · โลโก้ web/public/logo.png"
+      "detail": "อ่าน ref/docs/DESIGN.md §7.4 และ ref/docs/USER-STORIES.md · ใช้ API และ lib ของ B03 B04 B05 · โลโก้ web/public/logo.png · ไฟล์ของบล็อกนี้ (เขียน/สร้างได้ทุกไฟล์ในรายการนี้ และต้องสร้างให้ครบตามเกณฑ์เสร็จ · ** = ทุกไฟล์ใต้โฟลเดอร์): web/app/layout.tsx, web/app/page.tsx, web/app/globals.css, web/app/login/**, web/app/submit/**, web/app/results/**, web/app/report/**, web/app/telemetry/**, web/app/forbidden/**, web/components/**, web/app/api/items/**, web/app/api/override/**, web/app/api/results/**, web/app/api/report/**, web/app/api/report.csv/**, web/app/api/telemetry/**, web/app/api/me/**, web/test/b07/** · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้ · ไฟล์ทดสอบชั่วคราว/ไลบรารีที่ติดตั้งเพื่อทดสอบให้อยู่ใน .tmp-B07/ แล้วลบทิ้งก่อนจบ · หยุดทุก container/process ที่เปิดเพื่อทดสอบก่อนจบ · ถ้าต้องใช้แพ็กเกจที่ไม่อยู่ใน web/package.json ให้ระบุในคำตอบ (B12 เพิ่มให้)",
+      "timeout": 2400
     },
     {
       "id": "B08",
       "title": "สคริปต์เทรน YOLO11s (seed · baseline.pt ที่ epoch 3 · train-log/val-log · split.json · DATA-CARD)",
       "size": "M",
-      "depends_on": ["B01"],
+      "depends_on": [
+        "B01"
+      ],
       "skill": "review",
       "worker": "cyolo",
       "difficulty": 4,
       "output": "ai/train/train.py",
       "done": "ai/train/train.py: ดาวน์โหลด Roboflow bccd-ouzjz v2 เฉพาะ train 255 / valid 73 (ไม่ใช้ test) · เขียน split.json (id+sha256) และตรวจไม่ซ้ำ manifest.csv ของ hidden_eval · seed 1785110214 · yolo11s.pt ≥10 epoch ไม่ใช้ time= · callback บันทึก train-log.csv ทุก optimizer step (tag,ts_utc,step,epoch,train_loss,lr,gpu_mem_mb) และ val-log.csv ทุก epoch · คัดลอก weights หลัง epoch 3 เป็น baseline.pt · หยุดเองก่อน 55 นาที · เขียน train-config.json model-card.json data.yaml DATA-CARD.md · รัน --smoke บน CPU 1 epoch 8 ภาพได้",
-      "detail": "อ่าน ref/problem.md §2–3 · ref/README-hw.md หัวข้อ 'รูปแบบของไฟล์ผล' และ 'ค่าที่ได้จาก nonce' · ROBOFLOW_API_KEY จาก env · conf_threshold เลือกจาก validation เท่านั้น (สคริปต์ ai/train/pick_conf.py) · ผลอยู่ใน ~/hw/results/train/"
+      "detail": "อ่าน ref/problem.md §2–3 · ref/README-hw.md หัวข้อ 'รูปแบบของไฟล์ผล' และ 'ค่าที่ได้จาก nonce' · ROBOFLOW_API_KEY จาก env · conf_threshold เลือกจาก validation เท่านั้น (สคริปต์ ai/train/pick_conf.py) · ผลอยู่ใน ~/hw/results/train/ · ไฟล์ของบล็อกนี้ (เขียน/สร้างได้ทุกไฟล์ในรายการนี้ และต้องสร้างให้ครบตามเกณฑ์เสร็จ · ** = ทุกไฟล์ใต้โฟลเดอร์): ai/train/**, ai/requirements-train.txt · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้ · ไฟล์ทดสอบชั่วคราว/ไลบรารีที่ติดตั้งเพื่อทดสอบให้อยู่ใน .tmp-B08/ แล้วลบทิ้งก่อนจบ · หยุดทุก container/process ที่เปิดเพื่อทดสอบก่อนจบ · ถ้าต้องใช้แพ็กเกจที่ไม่อยู่ใน web/package.json ให้ระบุในคำตอบ (B12 เพิ่มให้)",
+      "timeout": 2400
     },
     {
       "id": "B09",
       "title": "GPU serving: FastAPI micro-batching + run_group.sh + nginx_gpu c1/c2/c3",
       "size": "M",
-      "depends_on": ["B01"],
+      "depends_on": [
+        "B01"
+      ],
       "skill": "cyolo",
       "difficulty": 3,
       "output": "ai/serve/app.py",
       "done": "ai/serve/app.py: POST /v1/detect contract เดียวกับ mock (DESIGN §5) · โหลด best.pt และ baseline.pt เลือกด้วย model · micro-batching MAX_BATCH/MAX_WAIT_MS จาก env · คืนทุกกรอบ conf ≥ 0.10 xyxy พิกเซลภาพต้นฉบับ · GET /healthz · ai/serve/run_group.sh เปิด 1–4 process ต่อ GPU (CUDA_VISIBLE_DEVICES 0→81xx 1→82xx) ด้วย setsid เพื่อ kill ทั้งกลุ่มได้ · ai/serve/nginx_gpu.conf nginx_c1.conf nginx_c2.conf ตาม DESIGN §5.5 โดย key อยู่ใน hw_key.conf ที่ไม่ commit",
-      "detail": "อ่าน ref/docs/DESIGN.md §5 · ค่าเริ่ม 4 process ต่อ GPU · MAX_BATCH=32 · รอ 5 ms · c1 = 1 process MAX_BATCH=1 · c2 = 1 process MAX_BATCH=32"
+      "detail": "อ่าน ref/docs/DESIGN.md §5 · ค่าเริ่ม 4 process ต่อ GPU · MAX_BATCH=32 · รอ 5 ms · c1 = 1 process MAX_BATCH=1 · c2 = 1 process MAX_BATCH=32 · ไฟล์ของบล็อกนี้ (เขียน/สร้างได้ทุกไฟล์ในรายการนี้ และต้องสร้างให้ครบตามเกณฑ์เสร็จ · ** = ทุกไฟล์ใต้โฟลเดอร์): ai/serve/**, ai/requirements-serve.txt · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้ · ไฟล์ทดสอบชั่วคราว/ไลบรารีที่ติดตั้งเพื่อทดสอบให้อยู่ใน .tmp-B09/ แล้วลบทิ้งก่อนจบ · หยุดทุก container/process ที่เปิดเพื่อทดสอบก่อนจบ · ถ้าต้องใช้แพ็กเกจที่ไม่อยู่ใน web/package.json ให้ระบุในคำตอบ (B12 เพิ่มให้)",
+      "timeout": 1800
     },
     {
       "id": "B10",
       "title": "eval + loadgen + summary + failover (ตามนิยามของ hw_checker)",
       "size": "M",
-      "depends_on": ["B04", "B09"],
+      "depends_on": [
+        "B04",
+        "B09"
+      ],
       "skill": "yolo",
       "difficulty": 4,
       "output": "ai/loadgen/loadgen.py",
       "done": "ai/eval/eval.py ยิง 127.0.0.1:8080 ตาม ORDER เขียน val_predictions/baseline_predictions/predictions.jsonl ตาม schema (request_id/x_upstream จาก header · answer คำนวณจาก raw) และ SCORE ด้วยสูตร §6 ของโจทย์ · ai/loadgen/loadgen.py closed-loop ขั้น 1…256 warm-up 10s + 60s หยุดเมื่อพลาด SLO 2 ขั้นติด · user u คำขอ j ใช้ ORDER[(u+j)%len] · ai/loadgen/summary.py คำนวณ p95 nearest-rank/throughput/error/capacity ตรงนิยาม · ai/loadgen/failover.py 90s หยุดกลุ่ม GPU1 ที่วินาที 30 เขียน failover_timeline.json · ทดสอบกับ nginx+mock โหมดจำลองได้",
-      "detail": "อ่าน ref/README-hw.md หัวข้อ 'การวัด Serving' 'schema ของ predictions.jsonl' 'รูปแบบของไฟล์ผล' และ ref/problem.md §6 §8 · ใช้สูตรสถานะจาก web/lib/rules.ts (พอร์ตเป็น Python ai/common/rules.py โดยไม่มี BUG_MODE)"
+      "detail": "อ่าน ref/README-hw.md หัวข้อ 'การวัด Serving' 'schema ของ predictions.jsonl' 'รูปแบบของไฟล์ผล' และ ref/problem.md §6 §8 · ใช้สูตรสถานะจาก web/lib/rules.ts (พอร์ตเป็น Python ai/common/rules.py โดยไม่มี BUG_MODE) · ไฟล์ของบล็อกนี้ (เขียน/สร้างได้ทุกไฟล์ในรายการนี้ และต้องสร้างให้ครบตามเกณฑ์เสร็จ · ** = ทุกไฟล์ใต้โฟลเดอร์): ai/eval/**, ai/loadgen/**, ai/requirements-eval.txt · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้ · ไฟล์ทดสอบชั่วคราว/ไลบรารีที่ติดตั้งเพื่อทดสอบให้อยู่ใน .tmp-B10/ แล้วลบทิ้งก่อนจบ · หยุดทุก container/process ที่เปิดเพื่อทดสอบก่อนจบ · ถ้าต้องใช้แพ็กเกจที่ไม่อยู่ใน web/package.json ให้ระบุในคำตอบ (B12 เพิ่มให้)",
+      "timeout": 2400
     },
     {
       "id": "B11",
       "title": "dashboard สด + จับภาพทุก 20 วินาที + สร้าง MP4",
       "size": "S",
-      "depends_on": ["B08"],
+      "depends_on": [
+        "B08"
+      ],
       "skill": "cyolo",
       "difficulty": 2,
       "output": "dashboard/capture.py",
       "done": "dashboard/server.py เสิร์ฟหน้าเดียวบน 127.0.0.1:7860 แสดง tag · phase · loss ล่าสุดจาก train-log.csv · util/mem ของ 2 GPU จาก nvidia-smi · เวลา UTC · ค่าเช่าสะสม · dashboard/capture.py ใช้ Playwright จับทุก 20s กว้าง 1280 JPEG q70 ≤150KB ตั้งชื่อ <phase>_NNNN.jpg คัดลอกไป ~/evidence/evidence/live/timelapse/frames/ · dashboard/make_mp4.sh ffmpeg 1 fps",
-      "detail": "อ่าน ref/README-hw.md หัวข้อ 'ขั้นที่ 4 · timelapse ระหว่างเทรนและวัดผล' · ห้ามแสดงอีเมล ยอดเครดิต หรือ key บนหน้า"
+      "detail": "อ่าน ref/README-hw.md หัวข้อ 'ขั้นที่ 4 · timelapse ระหว่างเทรนและวัดผล' · ห้ามแสดงอีเมล ยอดเครดิต หรือ key บนหน้า · ไฟล์ของบล็อกนี้ (เขียน/สร้างได้ทุกไฟล์ในรายการนี้ และต้องสร้างให้ครบตามเกณฑ์เสร็จ · ** = ทุกไฟล์ใต้โฟลเดอร์): dashboard/** · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้ · ไฟล์ทดสอบชั่วคราว/ไลบรารีที่ติดตั้งเพื่อทดสอบให้อยู่ใน .tmp-B11/ แล้วลบทิ้งก่อนจบ · หยุดทุก container/process ที่เปิดเพื่อทดสอบก่อนจบ · ถ้าต้องใช้แพ็กเกจที่ไม่อยู่ใน web/package.json ให้ระบุในคำตอบ (B12 เพิ่มให้)",
+      "timeout": 1200
     },
     {
       "id": "B12",
       "title": "รวมระบบ + ทดสอบโหมดจำลองตาม V1–V17",
       "size": "M",
-      "depends_on": ["B06", "B07", "B10", "B11"],
+      "depends_on": [
+        "B06",
+        "B07",
+        "B10",
+        "B11"
+      ],
       "skill": "yolo",
       "difficulty": 3,
       "output": "TEST.md",
       "done": "cp .env.example .env && docker compose up -d --build แล้ว /api/health = 200 ภายใน 600s · smoke ผ่าน: ล็อกอิน 4 บัญชี · ค่าขอบ R1–R4 ใน TEST-DATA §2 · G3 · G4 (ตัวอย่าง V9) · G5 (fail2/poison) · G6 (200/201) · upstream 2 ตัว · stop mock-ai-1 แล้ว 20 รายการไม่มี ERROR · BUG_MODE=1 ผิด 3 กติกา · TEST.md บันทึกผลทุกข้อ",
       "exclusive": true,
-      "detail": "แก้ไฟล์ของบล็อกอื่นได้เพื่อให้รวมกันทำงาน · บันทึกทุกการแก้ใน TEST.md"
+      "detail": "แก้ไฟล์ของบล็อกอื่นได้เพื่อให้รวมกันทำงาน · บันทึกทุกการแก้ใน TEST.md · ไฟล์ของบล็อกนี้ (เขียน/สร้างได้ทุกไฟล์ในรายการนี้ และต้องสร้างให้ครบตามเกณฑ์เสร็จ · ** = ทุกไฟล์ใต้โฟลเดอร์): TEST.md, scripts/** · บล็อกนี้ exclusive แก้ไฟล์ของทุกบล็อกได้เพื่อให้รวมกันทำงาน (บันทึกทุกการแก้ใน TEST.md) · ไฟล์ทดสอบชั่วคราว/ไลบรารีที่ติดตั้งเพื่อทดสอบให้อยู่ใน .tmp-B12/ แล้วลบทิ้งก่อนจบ · หยุดทุก container/process ที่เปิดเพื่อทดสอบก่อนจบ · ถ้าต้องใช้แพ็กเกจที่ไม่อยู่ใน web/package.json ให้ระบุในคำตอบ (B12 เพิ่มให้)",
+      "timeout": 3000
     }
   ]
 }
