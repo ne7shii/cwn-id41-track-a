@@ -1,0 +1,306 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/root/ai-accounts/plans/bloodcount-d/app/test/e2e/node_modules/.bin/playwright",
+      "test",
+      "-g",
+      "TC-GPU"
+    ],
+    "configFile": "/root/ai-accounts/plans/bloodcount-d/app/test/e2e/playwright.config.ts",
+    "rootDir": "/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/support/global-setup.ts",
+    "globalTeardown": "/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/support/global-teardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/root/ai-accounts/plans/bloodcount-d/app/.tmp-D05/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts$/"
+        ],
+        "timeout": 240000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/root/ai-accounts/plans/bloodcount-d/app/.tmp-D05/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests",
+        "snapshotDir": "/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 240000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3431",
+          "channel": "chrome",
+          "headless": true,
+          "launchOptions": {
+            "chromiumSandbox": false
+          },
+          "viewport": {
+            "width": 960,
+            "height": 600
+          },
+          "locale": "th-TH",
+          "timezoneId": "Asia/Bangkok",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "off"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/root/ai-accounts/plans/bloodcount-d/app/test/evidence/run/results-gpu.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "11-gpu.spec.ts",
+      "file": "11-gpu.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-GPU-1 ล็อกการเทรน (train-config · train-log · val-log · model-card)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4010,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T02:55:35.853Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "checks.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJsYWJlbCI6ICLguYTguJ/guKXguYwgdHJhaW4vdHJhaW4tY29uZmlnLmpzb24gKOC4q+C4o+C4t+C4rSAuZ3opIiwKICAiZXhwZWN0ZWQiOiAi4Lih4Li1IiwKICAiYWN0dWFsIjogIuC4oeC4tSIsCiAgInBhc3MiOiB0cnVlCiB9LAogewogICJsYWJlbCI6ICLguYTguJ/guKXguYwgdHJhaW4vdHJhaW4tbG9nLmNzdiAo4Lir4Lij4Li34LitIC5neikiLAogICJleHBlY3RlZCI6ICLguKHguLUiLAogICJhY3R1YWwiOiAi4Lih4Li1IiwKICAicGFzcyI6IHRydWUKIH0sCiB7CiAgImxhYmVsIjogIuC5hOC4n+C4peC5jCB0cmFpbi92YWwtbG9nLmNzdiAo4Lir4Lij4Li34LitIC5neikiLAogICJleHBlY3RlZCI6ICLguKHguLUiLAogICJhY3R1YWwiOiAi4Lih4Li1IiwKICAicGFzcyI6IHRydWUKIH0sCiB7CiAgImxhYmVsIjogIuC5hOC4n+C4peC5jCB0cmFpbi9tb2RlbC1jYXJkLmpzb24gKOC4q+C4o+C4t+C4rSAuZ3opIiwKICAiZXhwZWN0ZWQiOiAi4Lih4Li1IiwKICAiYWN0dWFsIjogIuC4oeC4tSIsCiAgInBhc3MiOiB0cnVlCiB9LAogewogICJsYWJlbCI6ICJzZWVkIiwKICAiZXhwZWN0ZWQiOiAiMTc4NTExMDIxNCIsCiAgImFjdHVhbCI6ICIxNzg1MTEwMjE0IiwKICAicGFzcyI6IHRydWUKIH0sCiB7CiAgImxhYmVsIjogImJhc2VfbW9kZWwg4Lih4Li1IHlvbG8xMXMiLAogICJleHBlY3RlZCI6ICJ5b2xvMTFzIiwKICAiYWN0dWFsIjogInlvbG8xMXMucHQiLAogICJwYXNzIjogdHJ1ZQogfSwKIHsKICAibGFiZWwiOiAiZXBvY2hzIOKJpSAxMCIsCiAgImV4cGVjdGVkIjogIuKJpSAxMCIsCiAgImFjdHVhbCI6ICI2MCIsCiAgInBhc3MiOiB0cnVlCiB9LAogewogICJsYWJlbCI6ICLguKvguLHguKcgdHJhaW4tbG9nLmNzdiIsCiAgImV4cGVjdGVkIjogInRhZyx0c191dGMsc3RlcCxlcG9jaCx0cmFpbl9sb3NzLGxyLGdwdV9tZW1fbWIiLAogICJhY3R1YWwiOiAidGFnLHRzX3V0YyxzdGVwLGVwb2NoLHRyYWluX2xvc3MsbHIsZ3B1X21lbV9tYiIsCiAgInBhc3MiOiB0cnVlCiB9LAogewogICJsYWJlbCI6ICJzdGVwIOC5gOC4nuC4tOC5iOC4oeC4l+C4teC4peC4sCAxIiwKICAiZXhwZWN0ZWQiOiAi4LiX4Li14Lil4LiwIDEiLAogICJhY3R1YWwiOiAiMeKApjk2MCIsCiAgInBhc3MiOiB0cnVlCiB9LAogewogICJsYWJlbCI6ICLguKvguLHguKcgdmFsLWxvZy5jc3YiLAogICJleHBlY3RlZCI6ICJ0YWcsdHNfdXRjLGVwb2NoLHN0ZXAsdmFsX2xvc3MsdmFsX21ldHJpYyIsCiAgImFjdHVhbCI6ICJ0YWcsdHNfdXRjLGVwb2NoLHN0ZXAsdmFsX2xvc3MsdmFsX21ldHJpYyIsCiAgInBhc3MiOiB0cnVlCiB9LAogewogICJsYWJlbCI6ICJ2YWwtbG9nIOKJpSAxMCDguYHguJbguKcgZXBvY2giLAogICJleHBlY3RlZCI6ICLiiaUgMTAiLAogICJhY3R1YWwiOiAiNjAiLAogICJwYXNzIjogdHJ1ZQogfSwKIHsKICAibGFiZWwiOiAi4LiX4Li44LiB4LmB4LiW4LinIHRhZyA9IGh3LTQxYS15Y2JyOTgiLAogICJleHBlY3RlZCI6ICJody00MWEteWNicjk4IiwKICAiYWN0dWFsIjogIuC4leC4o+C4p+C4iOC4l+C4uOC4geC5geC4luC4pyIsCiAgInBhc3MiOiB0cnVlCiB9LAogewogICJsYWJlbCI6ICJtb2RlbC1jYXJkLmpzb24g4Lih4Li1IGJhc2VsaW5lLnB0IiwKICAiZXhwZWN0ZWQiOiAiYmFzZWxpbmUucHQiLAogICJhY3R1YWwiOiAibW9kZWwtY2FyZC5qc29uIiwKICAicGFzcyI6IHRydWUKIH0sCiB7CiAgImxhYmVsIjogIuC5gOC4p+C4peC4siB0cmFpbiDiiaQgMyw2MDAgcyAoTkZSLTEwKSIsCiAgImV4cGVjdGVkIjogIuKJpCAzNjAwIiwKICAiYWN0dWFsIjogIjIwNS45MzQiLAogICJwYXNzIjogdHJ1ZQogfQpd"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "01cbac2028ccee67c768-aaccbd06e7f508d4c83a",
+          "file": "11-gpu.spec.ts",
+          "line": 43,
+          "column": 1
+        },
+        {
+          "title": "TC-GPU-2 บริการโมเดลและพอร์ต (serving/nginx.conf · nginx_access.log)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4043,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T02:55:40.129Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "checks.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJsYWJlbCI6ICLguYTguJ/guKXguYwgc2VydmluZy9uZ2lueC5jb25mICjguKvguKPguLfguK0gLmd6KSIsCiAgImV4cGVjdGVkIjogIuC4oeC4tSIsCiAgImFjdHVhbCI6ICLguKHguLUiLAogICJwYXNzIjogdHJ1ZQogfSwKIHsKICAibGFiZWwiOiAi4LmE4Lif4Lil4LmMIHNlcnZpbmcvbmdpbnhfYWNjZXNzLmxvZyAo4Lir4Lij4Li34LitIC5neikiLAogICJleHBlY3RlZCI6ICLguKHguLUiLAogICJhY3R1YWwiOiAi4Lih4Li1IiwKICAicGFzcyI6IHRydWUKIH0sCiB7CiAgImxhYmVsIjogInVwc3RyZWFtIOC4oeC4teC5gOC4ieC4nuC4suC4sCAxMjcuMC4wLjE6ODEwMeKAkzgxMDQgLyA4MjAx4oCTODIwNCIsCiAgImV4cGVjdGVkIjogIuC5gOC4ieC4nuC4suC4sOC4iuC4uOC4lOC4nuC4reC4o+C5jOC4lSIsCiAgImFjdHVhbCI6ICJbXCIxMjcuMC4wLjE6ODEwMVwiLFwiMTI3LjAuMC4xOjgxMDJcIixcIjEyNy4wLjAuMTo4MTAzXCIsXCIxMjcuMC4wLjE6ODEwNFwiLFwiMTI3LjAuMC4xOjgyMDFcIixcIjEyNy4wLjAuMTo4MjAyXCIsXCIxMjcuMC4wLjE6ODIwM1wiLFwiMTI3LjAuMC4xOjgyMDRcIl0iLAogICJwYXNzIjogdHJ1ZQogfSwKIHsKICAibGFiZWwiOiAi4LiX4Li44LiB4Lia4Lij4Lij4LiX4Lix4LiU4Lil4LmH4Lit4LiBICR1cHN0cmVhbV9hZGRyIOC5gOC4m+C5h+C4mSAxMjcuMC4wLjEg4LmD4LiZ4LiK4Li44LiU4Lie4Lit4Lij4LmM4LiVICjguJrguKPguKPguJfguLHguJTguJzguLTguJQpIiwKICAiZXhwZWN0ZWQiOiAiMCIsCiAgImFjdHVhbCI6ICIwIiwKICAicGFzcyI6IHRydWUKIH0KXQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "01cbac2028ccee67c768-a736b88ae204cc3ea9f2",
+          "file": "11-gpu.spec.ts",
+          "line": 66,
+          "column": 1
+        },
+        {
+          "title": "TC-GPU-3 ไฟล์ predictions (ลับ 2 ไฟล์ · validation · manifest · request_id)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "note",
+                  "description": "NFR-03/04: ไม่มีเฉลยลับ → ตรวจ schema/จำนวนได้ แต่ไม่ตัดสินคะแนน"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4230,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T02:55:44.180Z",
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "NFR-03/04: ไม่มีเฉลยลับ → ตรวจ schema/จำนวนได้ แต่ไม่ตัดสินคะแนน"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "checks.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJsYWJlbCI6ICLguYTguJ/guKXguYwgcXVhbGl0eS9wcmVkaWN0aW9ucy5qc29ubCAo4Lir4Lij4Li34LitIC5neikiLAogICJleHBlY3RlZCI6ICLguKHguLUiLAogICJhY3R1YWwiOiAi4Lih4Li1IiwKICAicGFzcyI6IHRydWUKIH0sCiB7CiAgImxhYmVsIjogIuC5hOC4n+C4peC5jCBxdWFsaXR5L2Jhc2VsaW5lX3ByZWRpY3Rpb25zLmpzb25sICjguKvguKPguLfguK0gLmd6KSIsCiAgImV4cGVjdGVkIjogIuC4oeC4tSIsCiAgImFjdHVhbCI6ICLguKHguLUiLAogICJwYXNzIjogdHJ1ZQogfSwKIHsKICAibGFiZWwiOiAi4LmE4Lif4Lil4LmMIHF1YWxpdHkvbWFuaWZlc3QuY3N2ICjguKvguKPguLfguK0gLmd6KSIsCiAgImV4cGVjdGVkIjogIuC4oeC4tSIsCiAgImFjdHVhbCI6ICLguKHguLUiLAogICJwYXNzIjogdHJ1ZQogfSwKIHsKICAibGFiZWwiOiAi4LmE4Lif4Lil4LmMIHRyYWluL3ZhbF9wcmVkaWN0aW9ucy5qc29ubCAo4Lir4Lij4Li34LitIC5neikiLAogICJleHBlY3RlZCI6ICLguKHguLUiLAogICJhY3R1YWwiOiAi4Lih4Li1IiwKICAicGFzcyI6IHRydWUKIH0sCiB7CiAgImxhYmVsIjogIuC5hOC4n+C4peC5jCB0cmFpbi9zcGxpdC5qc29uICjguKvguKPguLfguK0gLmd6KSIsCiAgImV4cGVjdGVkIjogIuC4oeC4tSIsCiAgImFjdHVhbCI6ICLguKHguLUiLAogICJwYXNzIjogdHJ1ZQogfSwKIHsKICAibGFiZWwiOiAi4LmE4Lif4Lil4LmMIHNlcnZpbmcvbmdpbnhfYWNjZXNzLmxvZyAo4Lir4Lij4Li34LitIC5neikiLAogICJleHBlY3RlZCI6ICLguKHguLUiLAogICJhY3R1YWwiOiAi4Lih4Li1IiwKICAicGFzcyI6IHRydWUKIH0sCiB7CiAgImxhYmVsIjogInF1YWxpdHkvcHJlZGljdGlvbnMuanNvbmw6IGlkIOC5hOC4oeC5iOC4i+C5ieC4syDguJXguKPguIcgbWFuaWZlc3QgKDM2KSIsCiAgImV4cGVjdGVkIjogIltcIjA4ZDY4Y2EyXCIsXCIwZjczN2FhOVwiLFwiMTQ3Y2YyZjNcIixcIjE2YzcwOTFhXCIsXCIxN2YxYWE4MFwiLFwiMWYxMzAxZWVcIixcIjI3NjMwMGVkXCIsXCIyODUxMmZmN1wiLFwiMmM4NzcyYjZcIixcIjMyZWYxNjdhXCIsXCIzYTFjNjVkN1wiLFwiM2JhMjgxZDdcIixcIjNkYzM2ZmI4XCIsXCIzZjhmNjJkOFwiLFwiNDI2MDNhNWRcIixcIjQ3N2UwMGUxXCIsXCI0N2MxOWEzMlwiLFwiNDdlYzc5NDlcIixcIjRhNzViMmY5XCIsXCI0Y2NkYzI2ZVwiLFwiNjE5ZTQyYzZcIixcIjZmMjJiMTc5XCIsXCI3YTkxMGEyNlwiLFwiN2RkYThlNTdcIixcIjdlMTgwNzI4XCIsXCI4ZDJmNzFlZVwiLFwiOThjNmRmZTdcIixcImIxMDY1MmRiXCIsXCJiZjA2NjA5YlwiLFwiYzA3NjlkMWJcIixcImMxNzNhN2ZkXCIsXCJjNTNkZDU3NVwiLFwiY2UwODIxODlcIixcImRiY2M1ZjU2XCIsXCJlYWJjM2M5OVwiLFwiZjkyYmQ2YTRcIl0iLAogICJhY3R1YWwiOiAiW1wiMDhkNjhjYTJcIixcIjBmNzM3YWE5XCIsXCIxNDdjZjJmM1wiLFwiMTZjNzA5MWFcIixcIjE3ZjFhYTgwXCIsXCIxZjEzMDFlZVwiLFwiMjc2MzAwZWRcIixcIjI4NTEyZmY3XCIsXCIyYzg3NzJiNlwiLFwiMzJlZjE2N2FcIixcIjNhMWM2NWQ3XCIsXCIzYmEyODFkN1wiLFwiM2RjMzZmYjhcIixcIjNmOGY2MmQ4XCIsXCI0MjYwM2E1ZFwiLFwiNDc3ZTAwZTFcIixcIjQ3YzE5YTMyXCIsXCI0N2VjNzk0OVwiLFwiNGE3NWIyZjlcIixcIjRjY2RjMjZlXCIsXCI2MTllNDJjNlwiLFwiNmYyMmIxNzlcIixcIjdhOTEwYTI2XCIsXCI3ZGRhOGU1N1wiLFwiN2UxODA3MjhcIixcIjhkMmY3MWVlXCIsXCI5OGM2ZGZlN1wiLFwiYjEwNjUyZGJcIixcImJmMDY2MDliXCIsXCJjMDc2OWQxYlwiLFwiYzE3M2E3ZmRcIixcImM1M2RkNTc1XCIsXCJjZTA4MjE4OVwiLFwiZGJjYzVmNTZcIixcImVhYmMzYzk5XCIsXCJmOTJiZDZhNFwiXSIsCiAgInBhc3MiOiB0cnVlCiB9LAogewogICJsYWJlbCI6ICJxdWFsaXR5L3ByZWRpY3Rpb25zLmpzb25sOiBhbnN3ZXIg4LiE4Liz4LiZ4Lin4LiT4LiL4LmJ4Liz4LiI4Liy4LiBIHJhdy5ib3hlcyDguJXguKPguIcgKOC5geC4luC4p+C4l+C4teC5iOC5hOC4oeC5iOC4leC4o+C4hykiLAogICJleHBlY3RlZCI6ICIwIiwKICAiYWN0dWFsIjogIjAiLAogICJwYXNzIjogdHJ1ZQogfSwKIHsKICAibGFiZWwiOiAicXVhbGl0eS9wcmVkaWN0aW9ucy5qc29ubDog4LmB4LiW4LinIGVycm9yIOC4oeC4tSBlcnJvciDguYHguKXguLAgYW5zd2VyPW51bGwgKOC5geC4luC4p+C4nOC4tOC4lCkiLAogICJleHBlY3RlZCI6ICIwIiwKICAiYWN0dWFsIjogIjAiLAogICJwYXNzIjogdHJ1ZQogfSwKIHsKICAibGFiZWwiOiAicXVhbGl0eS9wcmVkaWN0aW9ucy5qc29ubDogcmVxdWVzdF9pZCDguK3guKLguLnguYjguYPguJkgbmdpbnhfYWNjZXNzLmxvZyAo4LmE4Lih4LmI4Lie4LiaKSIsCiAgImV4cGVjdGVkIjogIjAiLAogICJhY3R1YWwiOiAiMCIsCiAgInBhc3MiOiB0cnVlCiB9LAogewogICJsYWJlbCI6ICJxdWFsaXR5L3ByZWRpY3Rpb25zLmpzb25sOiDguYDguKPguLXguKLguIfguJXguLLguKHguYDguKfguKXguLLguKrguYjguIciLAogICJleHBlY3RlZCI6ICLguYTguKHguYjguKXguJTguKXguIciLAogICJhY3R1YWwiOiAi4LiV4Lij4Lin4LiIIHRfc2VuZCIsCiAgInBhc3MiOiB0cnVlCiB9LAogewogICJsYWJlbCI6ICJxdWFsaXR5L2Jhc2VsaW5lX3ByZWRpY3Rpb25zLmpzb25sOiBpZCDguYTguKHguYjguIvguYnguLMg4LiV4Lij4LiHIG1hbmlmZXN0ICgzNikiLAogICJleHBlY3RlZCI6ICJbXCIwOGQ2OGNhMlwiLFwiMGY3MzdhYTlcIixcIjE0N2NmMmYzXCIsXCIxNmM3MDkxYVwiLFwiMTdmMWFhODBcIixcIjFmMTMwMWVlXCIsXCIyNzYzMDBlZFwiLFwiMjg1MTJmZjdcIixcIjJjODc3MmI2XCIsXCIzMmVmMTY3YVwiLFwiM2ExYzY1ZDdcIixcIjNiYTI4MWQ3XCIsXCIzZGMzNmZiOFwiLFwiM2Y4ZjYyZDhcIixcIjQyNjAzYTVkXCIsXCI0NzdlMDBlMVwiLFwiNDdjMTlhMzJcIixcIjQ3ZWM3OTQ5XCIsXCI0YTc1YjJmOVwiLFwiNGNjZGMyNmVcIixcIjYxOWU0MmM2XCIsXCI2ZjIyYjE3OVwiLFwiN2E5MTBhMjZcIixcIjdkZGE4ZTU3XCIsXCI3ZTE4MDcyOFwiLFwiOGQyZjcxZWVcIixcIjk4YzZkZmU3XCIsXCJiMTA2NTJkYlwiLFwiYmYwNjYwOWJcIixcImMwNzY5ZDFiXCIsXCJjMTczYTdmZFwiLFwiYzUzZGQ1NzVcIixcImNlMDgyMTg5XCIsXCJkYmNjNWY1NlwiLFwiZWFiYzNjOTlcIixcImY5MmJkNmE0XCJdIiwKICAiYWN0dWFsIjogIltcIjA4ZDY4Y2EyXCIsXCIwZjczN2FhOVwiLFwiMTQ3Y2YyZjNcIixcIjE2YzcwOTFhXCIsXCIxN2YxYWE4MFwiLFwiMWYxMzAxZWVcIixcIjI3NjMwMGVkXCIsXCIyODUxMmZmN1wiLFwiMmM4NzcyYjZcIixcIjMyZWYxNjdhXCIsXCIzYTFjNjVkN1wiLFwiM2JhMjgxZDdcIixcIjNkYzM2ZmI4XCIsXCIzZjhmNjJkOFwiLFwiNDI2MDNhNWRcIixcIjQ3N2UwMGUxXCIsXCI0N2MxOWEzMlwiLFwiNDdlYzc5NDlcIixcIjRhNzViMmY5XCIsXCI0Y2NkYzI2ZVwiLFwiNjE5ZTQyYzZcIixcIjZmMjJiMTc5XCIsXCI3YTkxMGEyNlwiLFwiN2RkYThlNTdcIixcIjdlMTgwNzI4XCIsXCI4ZDJmNzFlZVwiLFwiOThjNmRmZTdcIixcImIxMDY1MmRiXCIsXCJiZjA2NjA5YlwiLFwiYzA3NjlkMWJcIixcImMxNzNhN2ZkXCIsXCJjNTNkZDU3NVwiLFwiY2UwODIxODlcIixcImRiY2M1ZjU2XCIsXCJlYWJjM2M5OVwiLFwiZjkyYmQ2YTRcIl0iLAogICJwYXNzIjogdHJ1ZQogfSwKIHsKICAibGFiZWwiOiAicXVhbGl0eS9iYXNlbGluZV9wcmVkaWN0aW9ucy5qc29ubDogYW5zd2VyIOC4hOC4s+C4meC4p+C4k+C4i+C5ieC4s+C4iOC4suC4gSByYXcuYm94ZXMg4LiV4Lij4LiHICjguYHguJbguKfguJfguLXguYjguYTguKHguYjguJXguKPguIcpIiwKICAiZXhwZWN0ZWQiOiAiMCIsCiAgImFjdHVhbCI6ICIwIiwKICAicGFzcyI6IHRydWUKIH0sCiB7CiAgImxhYmVsIjogInF1YWxpdHkvYmFzZWxpbmVfcHJlZGljdGlvbnMuanNvbmw6IOC5geC4luC4pyBlcnJvciDguKHguLUgZXJyb3Ig4LmB4Lil4LiwIGFuc3dlcj1udWxsICjguYHguJbguKfguJzguLTguJQpIiwKICAiZXhwZWN0ZWQiOiAiMCIsCiAgImFjdHVhbCI6ICIwIiwKICAicGFzcyI6IHRydWUKIH0sCiB7CiAgImxhYmVsIjogInF1YWxpdHkvYmFzZWxpbmVfcHJlZGljdGlvbnMuanNvbmw6IHJlcXVlc3RfaWQg4Lit4Lii4Li54LmI4LmD4LiZIG5naW54X2FjY2Vzcy5sb2cgKOC5hOC4oeC5iOC4nuC4mikiLAogICJleHBlY3RlZCI6ICIwIiwKICAiYWN0dWFsIjogIjAiLAogICJwYXNzIjogdHJ1ZQogfSwKIHsKICAibGFiZWwiOiAicXVhbGl0eS9iYXNlbGluZV9wcmVkaWN0aW9ucy5qc29ubDog4LmA4Lij4Li14Lii4LiH4LiV4Liy4Lih4LmA4Lin4Lil4Liy4Liq4LmI4LiHIiwKICAiZXhwZWN0ZWQiOiAi4LmE4Lih4LmI4Lil4LiU4Lil4LiHIiwKICAiYWN0dWFsIjogIuC4leC4o+C4p+C4iCB0X3NlbmQiLAogICJwYXNzIjogdHJ1ZQogfSwKIHsKICAibGFiZWwiOiAidmFsaWRhdGlvbiB0cmFpbmVkOiBpZCDguITguKPguJrguJXguLLguKEgc3BsaXQudmFsICg3MykiLAogICJleHBlY3RlZCI6ICJ0cnVlIiwKICAiYWN0dWFsIjogInRydWUiLAogICJwYXNzIjogdHJ1ZQogfSwKIHsKICAibGFiZWwiOiAidmFsaWRhdGlvbiBiYXNlbGluZTogaWQg4LiE4Lij4Lia4LiV4Liy4LihIHNwbGl0LnZhbCAoNzMpIiwKICAiZXhwZWN0ZWQiOiAidHJ1ZSIsCiAgImFjdHVhbCI6ICJ0cnVlIiwKICAicGFzcyI6IHRydWUKIH0sCiB7CiAgImxhYmVsIjogInZhbGlkYXRpb24g4Lih4Li1IHRydXRoIOC4l+C4uOC4geC5geC4luC4pyIsCiAgImV4cGVjdGVkIjogIuC4oeC4tSB0cnV0aCIsCiAgImFjdHVhbCI6ICIwIiwKICAicGFzcyI6IHRydWUKIH0sCiB7CiAgImxhYmVsIjogIk5GUi0wMy8wNCIsCiAgImV4cGVjdGVkIjogIijguJrguLHguJnguJfguLbguIEpIiwKICAiYWN0dWFsIjogIuC5hOC4oeC5iOC4oeC4teC5gOC4ieC4peC4ouC4peC4seC4miDihpIg4LiV4Lij4Lin4LiIIHNjaGVtYS/guIjguLPguJnguKfguJnguYTguJTguYkg4LmB4LiV4LmI4LmE4Lih4LmI4LiV4Lix4LiU4Liq4Li04LiZ4LiE4Liw4LmB4LiZ4LiZIiwKICAicGFzcyI6IG51bGwKIH0KXQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "01cbac2028ccee67c768-416204dcdcda0ee246ed",
+          "file": "11-gpu.spec.ts",
+          "line": 80,
+          "column": 1
+        },
+        {
+          "title": "TC-GPU-4 loadgen และ summary (นิยาม hw_checker)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "note",
+                  "description": "ข้อจำกัด: ชื่อช่องของ loadgen_raw ตาม README-hw · ตรวจได้เมื่อมีไฟล์จริง"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4481,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T02:55:48.417Z",
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "ข้อจำกัด: ชื่อช่องของ loadgen_raw ตาม README-hw · ตรวจได้เมื่อมีไฟล์จริง"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "checks.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJsYWJlbCI6ICLguYTguJ/guKXguYwgc2VydmluZy9sb2FkZ2VuX3Jhdy5qc29ubCAo4Lir4Lij4Li34LitIC5neikiLAogICJleHBlY3RlZCI6ICLguKHguLUiLAogICJhY3R1YWwiOiAi4Lih4Li1IiwKICAicGFzcyI6IHRydWUKIH0sCiB7CiAgImxhYmVsIjogIuC5hOC4n+C4peC5jCBzZXJ2aW5nL3N1bW1hcnkuanNvbiAo4Lir4Lij4Li34LitIC5neikiLAogICJleHBlY3RlZCI6ICLguKHguLUiLAogICJhY3R1YWwiOiAi4Lih4Li1IiwKICAicGFzcyI6IHRydWUKIH0sCiB7CiAgImxhYmVsIjogImNvbmZpZyDguITguKPguJogYzEgYzIgYzMgZmFpbG92ZXIiLAogICJleHBlY3RlZCI6ICJjMSxjMixjMyxmYWlsb3ZlciIsCiAgImFjdHVhbCI6ICJbXCJjMVwiLFwiYzJcIixcImMzXCIsXCJmYWlsb3ZlclwiXSIsCiAgInBhc3MiOiB0cnVlCiB9LAogewogICJsYWJlbCI6ICJjMTog4LiE4Lin4Liy4Lih4LiI4Li4ICjguITguLPguJnguKfguJMgPSBzdW1tYXJ5KSIsCiAgImV4cGVjdGVkIjogIjE2IiwKICAiYWN0dWFsIjogIjE2IiwKICAicGFzcyI6IHRydWUKIH0sCiB7CiAgImxhYmVsIjogImMyOiDguITguKfguLLguKHguIjguLggKOC4hOC4s+C4meC4p+C4kyA9IHN1bW1hcnkpIiwKICAiZXhwZWN0ZWQiOiAiMTYiLAogICJhY3R1YWwiOiAiMTYiLAogICJwYXNzIjogdHJ1ZQogfSwKIHsKICAibGFiZWwiOiAiYzM6IOC4hOC4p+C4suC4oeC4iOC4uCAo4LiE4Liz4LiZ4Lin4LiTID0gc3VtbWFyeSkiLAogICJleHBlY3RlZCI6ICI0OCIsCiAgImFjdHVhbCI6ICI0OCIsCiAgInBhc3MiOiB0cnVlCiB9LAogewogICJsYWJlbCI6ICJmYWlsb3Zlci5lcnJvcnNfNDBfOTAiLAogICJleHBlY3RlZCI6ICIwIiwKICAiYWN0dWFsIjogIjAiLAogICJwYXNzIjogdHJ1ZQogfSwKIHsKICAibGFiZWwiOiAi4LiC4LmJ4Lit4LiI4Liz4LiB4Lix4LiUIiwKICAiZXhwZWN0ZWQiOiAiKOC4muC4seC4meC4l+C4tuC4gSkiLAogICJhY3R1YWwiOiAi4LiK4Li34LmI4Lit4LiK4LmI4Lit4LiH4LiC4Lit4LiHIGxvYWRnZW5fcmF3IOC4leC4suC4oSBSRUFETUUtaHcgwrcg4LiV4Lij4Lin4LiI4LmE4LiU4LmJ4LmA4Lih4Li34LmI4Lit4Lih4Li14LmE4Lif4Lil4LmM4LiI4Lij4Li04LiHIiwKICAicGFzcyI6IG51bGwKIH0KXQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "01cbac2028ccee67c768-47e11693d49fd12c8657",
+          "file": "11-gpu.spec.ts",
+          "line": 116,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T02:55:33.835Z",
+    "duration": 21718.534,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

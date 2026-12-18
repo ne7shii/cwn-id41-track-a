@@ -1,0 +1,5 @@
+urgent n=5 → {"ok":true,"batchId":158,"count":5,"urgent":true,"message":"รับแล้ว 5 รายการ","items":[{"id":2224,"filename":"u_n5_1.jpg"},{"id":2225,"filename":"u_n5_2.jpg"},{"id":2226,"fil
+urgent n=6 → {"ok":true,"batchId":159,"count":6,"urgent":true,"message":"รับแล้ว 6 รายการ","items":[{"id":2229,"filename":"u_n6_1.jpg"},{"id":2230,"filename":"u_n6_2.jpg"},{"id":2231,"fil
+urgent n=7 → {"ok":false,"rule":"G3","error":"ชุดด่วนส่งได้ไม่เกิน 5 ภาพ"} HTTP=400
+urgent n=8 → {"ok":false,"rule":"G3","error":"ชุดด่วนส่งได้ไม่เกิน 5 ภาพ"} HTTP=400
+urgent n=10 → {"ok":false,"rule":"G3","error":"ชุดด่วนส่งได้ไม่เกิน 5 ภาพ"} HTTP=400

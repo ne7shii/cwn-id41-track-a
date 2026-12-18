@@ -1,0 +1,32 @@
+- generic [active] [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - link "BloodCount หน้าแรก" [ref=f1e3] [cursor=pointer]:
+      - /url: /
+      - img "BloodCount" [ref=f1e4]
+      - generic [ref=f1e5]: BloodCount
+    - navigation "เมนูหลัก" [ref=f1e6]:
+      - link "ส่งงาน" [ref=f1e7] [cursor=pointer]:
+        - /url: /submit
+      - link "ผล" [ref=f1e8] [cursor=pointer]:
+        - /url: /results
+    - generic [ref=f1e9]:
+      - generic [ref=f1e10]: staff1 · ผู้ส่งงาน · หน่วย U1
+      - button "ออกจากระบบ" [ref=f1e12] [cursor=pointer]
+  - main [ref=f1e13]:
+    - generic [ref=f1e14]:
+      - heading "ส่งภาพสเมียร์เลือด" [level=1] [ref=f1e15]
+      - paragraph [ref=f1e16]:
+        - text: หน่วย
+        - strong [ref=f1e17]: U1
+        - text: · ส่งได้ครั้งละ 1–30 ภาพ (JPG/PNG ไม่เกิน 5 MB ต่อไฟล์) · ชุดด่วนไม่เกิน 5 ภาพ · ถ้ามีไฟล์ใดผิด ระบบจะไม่รับทั้งชุด
+      - generic [ref=f1e18]:
+        - generic [ref=f1e19]:
+          - text: เลือกภาพ
+          - button "เลือกภาพ" [ref=f1e20]
+        - generic [ref=f1e21]:
+          - checkbox "ชุดด่วน (ห้องฉุกเฉิน)" [ref=f1e22]
+          - text: ชุดด่วน (ห้องฉุกเฉิน)
+        - button "ส่งทั้งชุด" [ref=f1e23] [cursor=pointer]
+        - alert [ref=f1e26]: ส่งได้ชุดละไม่เกิน 30 ภาพ (เลือกมา 31 ภาพ)
+  - contentinfo [ref=f1e24]: hw-41a-ycbr98 · mock · 0000000 · 2026-12-17T23:56:20Z
+  - alert [ref=f1e25]

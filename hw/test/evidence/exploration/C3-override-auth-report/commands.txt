@@ -1,0 +1,166 @@
+playwright-cli -s=C3-override-auth-report open http://127.0.0.1:3431/login
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/login
+playwright-cli -s=C3-override-auth-report fill \[data-testid=login-username\] staff1
+playwright-cli -s=C3-override-auth-report fill \[data-testid=login-password\] wrong-pass
+playwright-cli -s=C3-override-auth-report click \[data-testid=login-submit\]
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ location.pathname+\'\ err=\[\'+\(document.querySelector\(\'\[data-testid=login-error\]\'\)\|\|\{\}\).innerText+\'\]\' --raw
+playwright-cli -s=C3-override-auth-report screenshot --filename=test/evidence/exploration/C3-override-auth-report/01-login-wrong-pass.png
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/login
+playwright-cli -s=C3-override-auth-report fill \[data-testid=login-username\] staff1
+playwright-cli -s=C3-override-auth-report fill \[data-testid=login-password\] Hw-test-pass
+playwright-cli -s=C3-override-auth-report click \[data-testid=login-submit\]
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/submit
+playwright-cli -s=C3-override-auth-report click \[data-testid=submit-files\]
+playwright-cli -s=C3-override-auth-report upload .tmp-D01/a/r11_w1_p1_01.jpg .tmp-D01/a/r11_w1_p1_02.jpg .tmp-D01/a/r11_w1_p1_03.jpg .tmp-D01/a/r11_w1_p1_04.jpg .tmp-D01/a/r11_w1_p1_05.jpg .tmp-D01/a/r11_w1_p1_06.jpg .tmp-D01/a/r11_w1_p1_07.jpg .tmp-D01/a/r11_w3_p1_01.jpg .tmp-D01/a/r11_w3_p1_02.jpg .tmp-D01/a/r11_w3_p1_03.jpg
+playwright-cli -s=C3-override-auth-report click \[data-testid=submit-send\]
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C3-override-auth-report screenshot --filename=test/evidence/exploration/C3-override-auth-report/02-staff1-batch10.png
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/submit
+playwright-cli -s=C3-override-auth-report click \[data-testid=submit-files\]
+playwright-cli -s=C3-override-auth-report upload .tmp-D01/b/poison_x_01.jpg .tmp-D01/b/poison_x_02.jpg .tmp-D01/b/r0_w0_p0_01.jpg .tmp-D01/b/r0_w0_p0_02.jpg .tmp-D01/b/r0_w0_p0_03.jpg .tmp-D01/b/r0_w0_p0_04.jpg .tmp-D01/b/r0_w0_p0_05.jpg
+playwright-cli -s=C3-override-auth-report click \[data-testid=submit-send\]
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C3-override-auth-report screenshot --filename=test/evidence/exploration/C3-override-auth-report/03-staff1-batch7-invalid-poison.png
+playwright-cli -s=C3-override-auth-report cookie-get bc_session
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/results
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>\[r.dataset.item\,r.dataset.unit\,\'urg=\'+r.dataset.urgent\,r.dataset.status\,\'orig=\'+r.dataset.originalStatus\,\'seq=\'+r.dataset.seq\,\'att=\'+r.dataset.attempts\,r.dataset.upstream\].join\(\'\ \'\)\) --raw
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ document.querySelectorAll\(\'\[data-testid=override-open\]\'\).length --raw
+playwright-cli -s=C3-override-auth-report screenshot --full-page --filename=test/evidence/exploration/C3-override-auth-report/04-staff1-results-17.png
+playwright-cli -s=C3-override-auth-report cookie-clear
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/login
+playwright-cli -s=C3-override-auth-report fill \[data-testid=login-username\] reviewer1
+playwright-cli -s=C3-override-auth-report fill \[data-testid=login-password\] Hw-test-pass
+playwright-cli -s=C3-override-auth-report click \[data-testid=login-submit\]
+playwright-cli -s=C3-override-auth-report cookie-get bc_session
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/report
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ \'date=\'+document.querySelector\(\'\[data-testid=report-date\]\'\).value+\'\ \|\ \'+\[...document.querySelectorAll\(\'\[data-testid=report-row\]\'\)\].map\(r=\>\{const\ d=r.dataset\;return\ \[d.unit\,\'total=\'+d.total\,\'ok=\'+d.nOk\,\'warn=\'+d.nWarn\,\'alert=\'+d.nAlert\,\'inv=\'+d.nInvalid\,\'err=\'+d.nError\,\'rate=\'+d.okRate\,\'alert=\'+d.alert\].join\(\'\ \'\)\}\).join\(\'\ \;\ \'\) --raw
+playwright-cli -s=C3-override-auth-report screenshot --full-page --filename=test/evidence/exploration/C3-override-auth-report/05-report-G9-1.png
+playwright-cli -s=C3-override-auth-report click \[data-testid=report-export-csv\]
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/results
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ \{\ const\ rows=\[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\]\;\ return\ rows.map\(r=\>r.dataset.item+\'\ \'+r.dataset.status+\'\ open=\'+\!\!r.querySelector\(\'\[data-testid=override-open\]\'\)\).join\(\'\\n\'\)\ \} --raw
+playwright-cli -s=C3-override-auth-report click \[data-item=\"r11_w1_p1_01.jpg\"\]\ \[data-testid=override-open\]
+playwright-cli -s=C3-override-auth-report snapshot
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid=override-status\]\ option\'\)\].map\(o=\>o.value+\(o.selected\?\'\*\':\'\'\)\).join\(\'\,\'\) --raw
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/results
+playwright-cli -s=C3-override-auth-report click \[data-item=\"r11_w1_p1_01.jpg\"\]\ \[data-testid=override-open\]
+playwright-cli -s=C3-override-auth-report select \[data-testid=override-status\] WARN
+playwright-cli -s=C3-override-auth-report fill \[data-testid=override-reason\] blurry-09
+playwright-cli -s=C3-override-auth-report click \[data-testid=override-submit\]
+playwright-cli -s=C3-override-auth-report screenshot --filename=test/evidence/exploration/C3-override-auth-report/07-g8-1-reason9.png
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=override-error\]\'\)\;\ const\ r=document.querySelector\(\'\[data-item=\"r11_w1_p1_01.jpg\"\]\'\)\;\ return\ \'err=\[\'+\(e\&\&e.offsetParent\!==null\?e.innerText:\'\'\)+\'\]\ status=\'+r.dataset.status+\'\ orig=\'+r.dataset.originalStatus\ \} --raw
+playwright-cli -s=C3-override-auth-report press Escape
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/results
+playwright-cli -s=C3-override-auth-report click \[data-item=\"r11_w1_p1_01.jpg\"\]\ \[data-testid=override-open\]
+playwright-cli -s=C3-override-auth-report select \[data-testid=override-status\] WARN
+playwright-cli -s=C3-override-auth-report fill \[data-testid=override-reason\] \ \ abcdefghi\ \ 
+playwright-cli -s=C3-override-auth-report click \[data-testid=override-submit\]
+playwright-cli -s=C3-override-auth-report screenshot --filename=test/evidence/exploration/C3-override-auth-report/08-g8-5-trim9.png
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=override-error\]\'\)\;\ const\ r=document.querySelector\(\'\[data-item=\"r11_w1_p1_01.jpg\"\]\'\)\;\ return\ \'err=\[\'+\(e\&\&e.offsetParent\!==null\?e.innerText:\'\'\)+\'\]\ status=\'+r.dataset.status+\'\ orig=\'+r.dataset.originalStatus\ \} --raw
+playwright-cli -s=C3-override-auth-report press Escape
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/results
+playwright-cli -s=C3-override-auth-report click \[data-item=\"r11_w1_p1_01.jpg\"\]\ \[data-testid=override-open\]
+playwright-cli -s=C3-override-auth-report select \[data-testid=override-status\] WARN
+playwright-cli -s=C3-override-auth-report fill \[data-testid=override-reason\] blurry-010
+playwright-cli -s=C3-override-auth-report click \[data-testid=override-submit\]
+playwright-cli -s=C3-override-auth-report screenshot --filename=test/evidence/exploration/C3-override-auth-report/09-g8-2-reason10.png
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=override-error\]\'\)\;\ const\ r=document.querySelector\(\'\[data-item=\"r11_w1_p1_01.jpg\"\]\'\)\;\ return\ \'err=\[\'+\(e\&\&e.offsetParent\!==null\?e.innerText:\'\'\)+\'\]\ status=\'+r.dataset.status+\'\ orig=\'+r.dataset.originalStatus\ \} --raw
+playwright-cli -s=C3-override-auth-report press Escape
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/results
+playwright-cli -s=C3-override-auth-report click \[data-item=\"r11_w1_p1_02.jpg\"\]\ \[data-testid=override-open\]
+playwright-cli -s=C3-override-auth-report select \[data-testid=override-status\] ALERT
+playwright-cli -s=C3-override-auth-report fill \[data-testid=override-reason\] blurry-0011
+playwright-cli -s=C3-override-auth-report click \[data-testid=override-submit\]
+playwright-cli -s=C3-override-auth-report screenshot --filename=test/evidence/exploration/C3-override-auth-report/10-g8-3-reason11.png
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=override-error\]\'\)\;\ const\ r=document.querySelector\(\'\[data-item=\"r11_w1_p1_02.jpg\"\]\'\)\;\ return\ \'err=\[\'+\(e\&\&e.offsetParent\!==null\?e.innerText:\'\'\)+\'\]\ status=\'+r.dataset.status+\'\ orig=\'+r.dataset.originalStatus\ \} --raw
+playwright-cli -s=C3-override-auth-report press Escape
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/results
+playwright-cli -s=C3-override-auth-report click \[data-item=\"r0_w0_p0_01.jpg\"\]\ \[data-testid=override-open\]
+playwright-cli -s=C3-override-auth-report select \[data-testid=override-status\] ALERT
+playwright-cli -s=C3-override-auth-report fill \[data-testid=override-reason\] ภาพเบลอมาก
+playwright-cli -s=C3-override-auth-report click \[data-testid=override-submit\]
+playwright-cli -s=C3-override-auth-report screenshot --filename=test/evidence/exploration/C3-override-auth-report/11-g8-4-thai10.png
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=override-error\]\'\)\;\ const\ r=document.querySelector\(\'\[data-item=\"r0_w0_p0_01.jpg\"\]\'\)\;\ return\ \'err=\[\'+\(e\&\&e.offsetParent\!==null\?e.innerText:\'\'\)+\'\]\ status=\'+r.dataset.status+\'\ orig=\'+r.dataset.originalStatus\ \} --raw
+playwright-cli -s=C3-override-auth-report press Escape
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/results
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].filter\(r=\>r.dataset.status\!==r.dataset.originalStatus\).map\(r=\>r.dataset.item+\'\ \'+r.dataset.originalStatus+\'-\>\'+r.dataset.status+\'\ \|\ \'+r.querySelectorAll\(\'td\'\)\[13\].innerText.replace\(/\\s+/g\,\'\ \'\)\) --raw
+playwright-cli -s=C3-override-auth-report screenshot --full-page --filename=test/evidence/exploration/C3-override-auth-report/12-results-after-overrides.png
+playwright-cli -s=C3-override-auth-report requests
+playwright-cli -s=C3-override-auth-report requests
+playwright-cli -s=C3-override-auth-report request-body
+playwright-cli -s=C3-override-auth-report response-body
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ document.querySelector\(\'\[data-item=\"r11_w1_p1_03.jpg\"\]\'\).dataset.id --raw
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ document.querySelector\(\'\[data-item=\"poison_x_01.jpg\"\]\'\).dataset.id --raw
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/report
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ \'date=\'+document.querySelector\(\'\[data-testid=report-date\]\'\).value+\'\ \|\ \'+\[...document.querySelectorAll\(\'\[data-testid=report-row\]\'\)\].map\(r=\>\{const\ d=r.dataset\;return\ \[d.unit\,\'total=\'+d.total\,\'ok=\'+d.nOk\,\'warn=\'+d.nWarn\,\'alert=\'+d.nAlert\,\'inv=\'+d.nInvalid\,\'err=\'+d.nError\,\'rate=\'+d.okRate\,\'alert=\'+d.alert\].join\(\'\ \'\)\}\).join\(\'\ \;\ \'\) --raw
+playwright-cli -s=C3-override-auth-report screenshot --full-page --filename=test/evidence/exploration/C3-override-auth-report/13-report-after-overrides-red.png
+playwright-cli -s=C3-override-auth-report fill \[data-testid=report-date\] 2026-12-17
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ \'date=\'+document.querySelector\(\'\[data-testid=report-date\]\'\).value+\'\ \|\ \'+\[...document.querySelectorAll\(\'\[data-testid=report-row\]\'\)\].map\(r=\>\{const\ d=r.dataset\;return\ \[d.unit\,\'total=\'+d.total\,\'ok=\'+d.nOk\,\'warn=\'+d.nWarn\,\'alert=\'+d.nAlert\,\'inv=\'+d.nInvalid\,\'err=\'+d.nError\,\'rate=\'+d.okRate\,\'alert=\'+d.alert\].join\(\'\ \'\)\}\).join\(\'\ \;\ \'\) --raw
+playwright-cli -s=C3-override-auth-report screenshot --full-page --filename=test/evidence/exploration/C3-override-auth-report/14-report-yesterday.png
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/report
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid=report-row\]\'\)\].map\(r=\>\{const\ d=r.dataset\;return\ \[d.unit\,\'total=\'+d.total\,\'ok=\'+d.nOk\,\'warn=\'+d.nWarn\,\'alert=\'+d.nAlert\,\'rate=\'+d.okRate\,\'alert=\'+d.alert\].join\(\'\ \'\)\}\).join\(\'\ \;\ \'\) --raw
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ 0 --raw
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/results
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ document.querySelector\(\'\[data-item=\"r11_w3_p1_01.jpg\"\]\'\).dataset.id --raw
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/report
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid=report-row\]\'\)\].map\(r=\>\{const\ d=r.dataset\;return\ \[d.unit\,\'total=\'+d.total\,\'ok=\'+d.nOk\,\'warn=\'+d.nWarn\,\'alert=\'+d.nAlert\,\'rate=\'+d.okRate\,\'alert=\'+d.alert\].join\(\'\ \'\)\}\).join\(\'\ \;\ \'\) --raw
+playwright-cli -s=C3-override-auth-report screenshot --full-page --filename=test/evidence/exploration/C3-override-auth-report/15-report-G9-4-80.png
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/report
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid=report-row\]\'\)\].map\(r=\>\{const\ d=r.dataset\;return\ \[d.unit\,\'total=\'+d.total\,\'ok=\'+d.nOk\,\'warn=\'+d.nWarn\,\'alert=\'+d.nAlert\,\'rate=\'+d.okRate\,\'alert=\'+d.alert\].join\(\'\ \'\)\}\).join\(\'\ \;\ \'\) --raw
+playwright-cli -s=C3-override-auth-report screenshot --full-page --filename=test/evidence/exploration/C3-override-auth-report/16-report-G9-3-43.8.png
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/report
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid=report-row\]\'\)\].map\(r=\>\{const\ d=r.dataset\;return\ \[d.unit\,\'total=\'+d.total\,\'ok=\'+d.nOk\,\'warn=\'+d.nWarn\,\'alert=\'+d.nAlert\,\'rate=\'+d.okRate\,\'alert=\'+d.alert\].join\(\'\ \'\)\}\).join\(\'\ \;\ \'\) --raw
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/report
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid=report-row\]\'\)\].map\(r=\>\{const\ d=r.dataset\;return\ \[d.unit\,\'total=\'+d.total\,\'ok=\'+d.nOk\,\'warn=\'+d.nWarn\,\'alert=\'+d.nAlert\,\'rate=\'+d.okRate\,\'alert=\'+d.alert\].join\(\'\ \'\)\}\).join\(\'\ \;\ \'\) --raw
+playwright-cli -s=C3-override-auth-report screenshot --full-page --filename=test/evidence/exploration/C3-override-auth-report/17-report-G10-1-69.9.png
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/report
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid=report-row\]\'\)\].map\(r=\>\{const\ d=r.dataset\;return\ \[d.unit\,\'total=\'+d.total\,\'ok=\'+d.nOk\,\'warn=\'+d.nWarn\,\'alert=\'+d.nAlert\,\'rate=\'+d.okRate\,\'alert=\'+d.alert\].join\(\'\ \'\)\}\).join\(\'\ \;\ \'\) --raw
+playwright-cli -s=C3-override-auth-report screenshot --full-page --filename=test/evidence/exploration/C3-override-auth-report/18-report-G10-3-70.1.png
+playwright-cli -s=C3-override-auth-report cookie-clear
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/login
+playwright-cli -s=C3-override-auth-report fill \[data-testid=login-username\] staff2
+playwright-cli -s=C3-override-auth-report fill \[data-testid=login-password\] Hw-test-pass
+playwright-cli -s=C3-override-auth-report click \[data-testid=login-submit\]
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/submit
+playwright-cli -s=C3-override-auth-report click \[data-testid=submit-files\]
+playwright-cli -s=C3-override-auth-report upload .tmp-D01/u2/r11_w2_p1.jpg
+playwright-cli -s=C3-override-auth-report click \[data-testid=submit-send\]
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C3-override-auth-report screenshot --filename=test/evidence/exploration/C3-override-auth-report/19-staff2-submit-1.png
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/results
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ \{\ const\ r=\[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\]\;\ const\ c=\{\}\;\ r.forEach\(x=\>c\[x.dataset.unit\]=\(c\[x.dataset.unit\]\|\|0\)+1\)\;\ return\ JSON.stringify\(c\)+\'\ override-open=\'+document.querySelectorAll\(\'\[data-testid=override-open\]\'\).length\ \} --raw
+playwright-cli -s=C3-override-auth-report screenshot --full-page --filename=test/evidence/exploration/C3-override-auth-report/20-staff2-results-U2-only.png
+playwright-cli -s=C3-override-auth-report cookie-clear
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/login
+playwright-cli -s=C3-override-auth-report fill \[data-testid=login-username\] staff1
+playwright-cli -s=C3-override-auth-report fill \[data-testid=login-password\] Hw-test-pass
+playwright-cli -s=C3-override-auth-report click \[data-testid=login-submit\]
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/results
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ \{\ const\ r=\[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\]\;\ const\ c=\{\}\;\ r.forEach\(x=\>c\[x.dataset.unit\]=\(c\[x.dataset.unit\]\|\|0\)+1\)\;\ return\ JSON.stringify\(c\)+\'\ override-open=\'+document.querySelectorAll\(\'\[data-testid=override-open\]\'\).length\ \} --raw
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/telemetry
+playwright-cli -s=C3-override-auth-report screenshot --filename=test/evidence/exploration/C3-override-auth-report/21-staff1-telemetry-redirect.png
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/report
+playwright-cli -s=C3-override-auth-report cookie-clear
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/login
+playwright-cli -s=C3-override-auth-report fill \[data-testid=login-username\] admin1
+playwright-cli -s=C3-override-auth-report fill \[data-testid=login-password\] Hw-test-pass
+playwright-cli -s=C3-override-auth-report click \[data-testid=login-submit\]
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/submit
+playwright-cli -s=C3-override-auth-report screenshot --filename=test/evidence/exploration/C3-override-auth-report/22-admin1-submit-redirect.png
+playwright-cli -s=C3-override-auth-report cookie-clear
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/login
+playwright-cli -s=C3-override-auth-report fill \[data-testid=login-username\] reviewer1
+playwright-cli -s=C3-override-auth-report fill \[data-testid=login-password\] Hw-test-pass
+playwright-cli -s=C3-override-auth-report click \[data-testid=login-submit\]
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/results
+playwright-cli -s=C3-override-auth-report eval \(\)\ =\>\ \{\ const\ r=\[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\]\;\ const\ c=\{\}\;\ r.forEach\(x=\>c\[x.dataset.unit\]=\(c\[x.dataset.unit\]\|\|0\)+1\)\;\ return\ JSON.stringify\(c\)+\'\ override-open=\'+document.querySelectorAll\(\'\[data-testid=override-open\]\'\).length\ \} --raw
+playwright-cli -s=C3-override-auth-report screenshot --full-page --filename=test/evidence/exploration/C3-override-auth-report/23-reviewer-results-U1-U2.png
+playwright-cli -s=C3-override-auth-report click \[data-testid=logout\]
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/results
+playwright-cli -s=C3-override-auth-report close
+playwright-cli -s=C3-override-auth-report open http://127.0.0.1:3431/login
+playwright-cli -s=C3-override-auth-report fill \[data-testid=login-username\] reviewer1
+playwright-cli -s=C3-override-auth-report fill \[data-testid=login-password\] Hw-test-pass
+playwright-cli -s=C3-override-auth-report click \[data-testid=login-submit\]
+playwright-cli -s=C3-override-auth-report goto http://127.0.0.1:3431/report
+playwright-cli -s=C3-override-auth-report snapshot --filename=test/evidence/exploration/C3-override-auth-report/24-report-snapshot.yml
+playwright-cli -s=C3-override-auth-report close

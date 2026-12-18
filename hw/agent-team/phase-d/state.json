@@ -1,0 +1,279 @@
+{
+ "run_id": "bloodcount-d-20261218-063527",
+ "mode": "run",
+ "goal": "ระยะ D (Verification · โหมดจำลอง) ของ BloodCount (โจทย์ 9 · แทร็ก A · hw-41a-ycbr98): Test Charter + สำรวจด้วย playwright-cli · Test Plan ≥ 30 TC · ให้ Codex ตรวจไขว้ · Playwright ทุก TC พร้อม GIF · ล่าบั๊กกับ BUG_MODE=1 โดยไม่รู้เฉลย · ทดสอบแบบ black-box จากเอกสารใน ref/ เท่านั้น",
+ "created": "2026-12-18T06:35:27+07:00",
+ "done": true,
+ "options": {
+  "per_account": 3,
+  "max_total": 8,
+  "timeout": 900,
+  "threshold": 80,
+  "gate_timeout": 1800,
+  "worker_budget": {},
+  "simulate_limit": []
+ },
+ "nodes": {
+  "D01": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "D01",
+    "depends_on": [],
+    "difficulty": 3,
+    "cwd": "/root/ai-accounts/plans/bloodcount-d/app",
+    "timeout": 2400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D (Verification · โหมดจำลอง) ของ BloodCount (โจทย์ 9 · แทร็ก A · hw-41a-ycbr98): Test Charter + สำรวจด้วย playwright-cli · Test Plan ≥ 30 TC · ให้ Codex ตรวจไขว้ · Playwright ทุก TC พร้อม GIF · ล่าบั๊กกับ BUG_MODE=1 โดยไม่รู้เฉลย · ทดสอบแบบ black-box จากเอกสารใน ref/ เท่านั้น\nคุณรับผิดชอบบล็อก D01 (1 ใน 6 บล็อก): Test Charter ≥ 4 ใบ + สำรวจเว็บด้วย playwright-cli (D1)\nรายละเอียดงาน: ทดสอบแบบ black-box: อ่านเฉพาะ ref/README-hw.md ref/problem.md ref/docs/*.md · ห้ามเปิดอ่านซอร์สใน web/ mock-ai/ nginx/ · เปิดระบบ: cp .env.example .env (BUG_MODE=0) แล้ว docker compose -p bcd -f docker-compose.yml -f test/compose.d.yml up -d --build · เว็บอยู่ที่ http://host.docker.internal:3431 (พอร์ตในคอนเทนเนอร์ยังเป็น 3430 · ห้ามใช้พอร์ต 3430 ของเครื่อง เพราะงานอื่นใช้อยู่) · ล้างข้อมูลด้วย POST /api/test/reset (X-Test-Key: hw-test-key) · ภาพทดสอบสร้างเองตามรูปแบบชื่อไฟล์ใน TEST-DATA.md · สำรวจด้วย playwright-cli -s=<ชื่อ charter> (config อยู่ที่ .playwright/cli.config.json แล้ว) · จบงาน docker compose -p bcd -f docker-compose.yml -f test/compose.d.yml down -v · ไฟล์ของบล็อกนี้: test/CHARTERS.md, test/EXPLORATION.md, test/evidence/exploration/** · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้ · ไฟล์ชั่วคราวใน .tmp-D01/ แล้วลบเมื่อจบ\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/bloodcount-d/app/test/EXPLORATION.md (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/bloodcount-d/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): test/CHARTERS.md มี Charter ≥ 4 ใบ (Explore … With … To discover … · เวลา · ผู้ใช้ · ข้อมูล) ครอบคลุม: ส่งชุดและสถานะ R1–R4/G7 · ลำดับคิวและ urgent (G3–G6) · แก้ผล/สิทธิ์/รายงาน · telemetry/upstream/ความล้มเหลว · test/EXPLORATION.md มีสิ่งที่พบของทุก Charter โดยทุกข้อเขียน 'ผลที่คาด' (อ้าง REQUIREMENTS/DESIGN/TEST-DATA) ก่อน 'ผลที่พบ' และบอกว่าตรงหรือไม่ · มีคำสั่ง playwright-cli ที่ใช้จริงและภาพ/snapshot ใน test/evidence/exploration/\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนได้เฉพาะไฟล์ของบล็อกนี้: test/EXPLORATION.md (ต้องสร้างทุกไฟล์ที่เกณฑ์เสร็จต้องการ · ไฟล์หลักที่บล็อกถัดไปอ่าน = test/EXPLORATION.md)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "yolo1",
+   "started": "2026-12-18T06:35:33+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "I wrote `test/CHARTERS.md`, `test/EXPLORATION.md` and the evidence in `test/evidence/exploration/C1…C4/` (screenshots, snapshot `.yml` files, CSV, NGINX logs, and a `commands.txt` of the `playwright-cli` commands I actually ran). The block meets the completion criteria: 4 charters covering the four required areas, and 93 checks, each with the expected result (citing REQUIREMENTS/DESIGN/TEST-DATA) written before the observed result. All 93 matched with `BUG_MODE=0`; 5 of them match but carry a note (spec questions X-1…X-9 in `EXPLORATION.md`). I shut the stack down with `down -v` and deleted `.tmp-D01/`.",
+   "error": "",
+   "out": "/root/ai-accounts/.agent-team/bloodcount-d-20261218-063527/out/D01.md",
+   "ended": "2026-12-18T06:59:25+07:00",
+   "duration_s": 1432.1,
+   "review": null
+  },
+  "D02": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "D02",
+    "depends_on": [
+     "D01"
+    ],
+    "difficulty": 3,
+    "cwd": "/root/ai-accounts/plans/bloodcount-d/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D (Verification · โหมดจำลอง) ของ BloodCount (โจทย์ 9 · แทร็ก A · hw-41a-ycbr98): Test Charter + สำรวจด้วย playwright-cli · Test Plan ≥ 30 TC · ให้ Codex ตรวจไขว้ · Playwright ทุก TC พร้อม GIF · ล่าบั๊กกับ BUG_MODE=1 โดยไม่รู้เฉลย · ทดสอบแบบ black-box จากเอกสารใน ref/ เท่านั้น\nคุณรับผิดชอบบล็อก D02 (1 ใน 6 บล็อก): Test Plan ≥ 30 Test Case + Traceability + Exit Criteria (D2)\nรายละเอียดงาน: black-box: อ่าน ref/ และ test/CHARTERS.md test/EXPLORATION.md · ห้ามเปิดอ่านซอร์สใน web/ mock-ai/ nginx/ · ทุก TC ต้องรันอัตโนมัติด้วย Playwright ได้ (บล็อก D05 จะเขียนสคริปต์ตามแผนนี้ และทำ GIF ≤ 20 วินาทีต่อ TC) · ไฟล์ของบล็อกนี้: test/TEST-PLAN.md · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/bloodcount-d/app/test/TEST-PLAN.md (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/bloodcount-d/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): test/TEST-PLAN.md มี ≥ 30 Test Case รหัส TC-… แต่ละข้อมี ขั้นตอน · ข้อมูล · ผลที่คาด · อ้าง FR/BR · มี Test Case ขั้นต่ำของไฟล์โจทย์หัวข้อ 9 ครบทั้ง 20 ข้อด้วยรหัสเดิม (TC-R1-1..4 · TC-R2-1..3 · TC-R3-1..6 · TC-R4-1..5 · TC-PRI-1 · TC-MOCK-1) และ Test Case ของกติกากลาง G1–G12 ใน ref/README-hw.md · ตาราง Traceability: ทุก FR และทุก BR ใน REQUIREMENTS.md มี TC ≥ 1 (ระบุรายการที่ครอบคลุมครบ) · Exit Criteria เป็นเงื่อนไขตัวเลข ≥ 2 ข้อ (เช่น ผ่าน ≥ 95 % ของ TC · TC ขั้นต่ำผ่าน 100 % · ไม่มีบั๊กรุนแรงสูงค้าง) · ใช้สิ่งที่พบจาก test/EXPLORATION.md\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/bloodcount-d/app/test/EXPLORATION.md (ผลของ D01: Test Charter ≥ 4 ใบ + สำรวจเว็บด้วย playwright-cli (D1))\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนได้เฉพาะไฟล์ของบล็อกนี้: test/TEST-PLAN.md (ต้องสร้างทุกไฟล์ที่เกณฑ์เสร็จต้องการ · ไฟล์หลักที่บล็อกถัดไปอ่าน = test/TEST-PLAN.md)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "D01"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-18T06:59:26+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "I wrote `/root/ai-accounts/plans/bloodcount-d/app/test/TEST-PLAN.md`, and it meets every completion criterion. It has 95 TCs, each with steps, data, expected result and its FR/BR reference. All 20 minimum TCs from problem §9 are there under their original codes, plus 53 TCs for the shared rules G1–G12. The traceability table covers all 22 FRs and all 16 BRs. Exit Criteria EC-1 to EC-9 are numeric (for example 100 % pass on the 20 minimum TCs, ≥ 95 % pass overall, and 0 Critical/High bugs open).\n\nThe four TCs for FR-19–22 (TC-GPU-1…4) check GPU result files, which don't exist in mock mode. They will be skipped and reported as `N/A-GPU`, so the 95 % pass rate is counted over the 91 TCs that can actually run.",
+   "error": "",
+   "out": "/root/ai-accounts/.agent-team/bloodcount-d-20261218-063527/out/D02.md",
+   "ended": "2026-12-18T07:06:48+07:00",
+   "duration_s": 442.1,
+   "review": null
+  },
+  "D03": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "D03",
+    "depends_on": [
+     "D02"
+    ],
+    "difficulty": 3,
+    "cwd": "/root/ai-accounts/plans/bloodcount-d/app",
+    "timeout": 1200,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D (Verification · โหมดจำลอง) ของ BloodCount (โจทย์ 9 · แทร็ก A · hw-41a-ycbr98): Test Charter + สำรวจด้วย playwright-cli · Test Plan ≥ 30 TC · ให้ Codex ตรวจไขว้ · Playwright ทุก TC พร้อม GIF · ล่าบั๊กกับ BUG_MODE=1 โดยไม่รู้เฉลย · ทดสอบแบบ black-box จากเอกสารใน ref/ เท่านั้น\nคุณรับผิดชอบบล็อก D03 (1 ใน 6 บล็อก): Codex ตรวจไขว้ Test Plan (D3 · ผู้ตรวจต่างค่าย)\nรายละเอียดงาน: อ่าน test/TEST-PLAN.md เทียบกับ ref/problem.md ref/README-hw.md ref/docs/REQUIREMENTS.md ref/docs/TEST-DATA.md · ห้ามแก้ test/TEST-PLAN.md เอง · ห้ามเปิดอ่านซอร์สใน web/ · ไฟล์ของบล็อกนี้: test/PLAN-REVIEW.md · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/bloodcount-d/app/test/PLAN-REVIEW.md (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/bloodcount-d/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): test/PLAN-REVIEW.md: หัวไฟล์ระบุ ผู้เขียน Test Plan = บัญชี yolo1 (Claude Code CLI · บล็อก D02) และผู้ตรวจ = บัญชี cyolo1 (Codex CLI · บล็อก D03) · ตารางข้อค้นพบ รหัส PR-1.. · ความรุนแรง (สูง/กลาง/ต่ำ) · TC หรือหัวข้อที่เกี่ยวข้อง · ปัญหา · ข้อเสนอแก้ · ตรวจอย่างน้อย: TC ขั้นต่ำ 20 ข้อครบและผลที่คาดตรงกับไฟล์โจทย์ · ค่าขอบ 3 จุดของทุกกติกาที่มีตัวเลข · Traceability ครบทุก FR/BR · Exit Criteria เป็นตัวเลข · TC ที่รันอัตโนมัติไม่ได้ · มีคอลัมน์ 'ผลการแก้' เว้นว่างไว้ให้บล็อก D04\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/bloodcount-d/app/test/TEST-PLAN.md (ผลของ D02: Test Plan ≥ 30 Test Case + Traceability + Exit Criteria (D2))\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนได้เฉพาะไฟล์ของบล็อกนี้: test/PLAN-REVIEW.md (ต้องสร้างทุกไฟล์ที่เกณฑ์เสร็จต้องการ · ไฟล์หลักที่บล็อกถัดไปอ่าน = test/PLAN-REVIEW.md)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "D02"
+   ],
+   "planned": "cyolo1",
+   "started": "2026-12-18T08:19:15+07:00",
+   "value": "เขียน `test/PLAN-REVIEW.md` แล้ว ผ่านเกณฑ์ D03 ครบทุกข้อ พบ 16 ข้อค้นพบ และเว้นช่องผลการแก้ให้ D04 แล้ว",
+   "error": "",
+   "out": "/root/ai-accounts/.agent-team/bloodcount-d-20261218-063527/out/D03.md",
+   "ended": "2026-12-18T08:22:37+07:00",
+   "duration_s": 201.6,
+   "review": null,
+   "account": "cyolo1",
+   "model": "gpt-6.3-astra",
+   "effort": "high"
+  },
+  "D04": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "D04",
+    "depends_on": [
+     "D03"
+    ],
+    "difficulty": 2,
+    "cwd": "/root/ai-accounts/plans/bloodcount-d/app",
+    "timeout": 1200,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D (Verification · โหมดจำลอง) ของ BloodCount (โจทย์ 9 · แทร็ก A · hw-41a-ycbr98): Test Charter + สำรวจด้วย playwright-cli · Test Plan ≥ 30 TC · ให้ Codex ตรวจไขว้ · Playwright ทุก TC พร้อม GIF · ล่าบั๊กกับ BUG_MODE=1 โดยไม่รู้เฉลย · ทดสอบแบบ black-box จากเอกสารใน ref/ เท่านั้น\nคุณรับผิดชอบบล็อก D04 (1 ใน 6 บล็อก): แก้ Test Plan ตามผลตรวจ (ข้อรุนแรงสูงทุกข้อ)\nรายละเอียดงาน: แก้ได้เฉพาะ test/TEST-PLAN.md และเติมคอลัมน์ 'ผลการแก้' ใน test/PLAN-REVIEW.md (ห้ามแก้ข้อความข้อค้นพบของผู้ตรวจ) · ห้ามเปิดอ่านซอร์สใน web/ · ไฟล์ของบล็อกนี้: test/TEST-PLAN.md, test/PLAN-REVIEW.md · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/bloodcount-d/app/test/TEST-PLAN.md (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/bloodcount-d/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ทุกข้อที่รุนแรงสูงใน test/PLAN-REVIEW.md มีผลการแก้ (แก้แล้ว + อ้างตำแหน่งใน TEST-PLAN.md หรือ ไม่แก้ + เหตุผล) · ข้อกลาง/ต่ำ ระบุแก้หรือไม่แก้พร้อมเหตุผล · TEST-PLAN.md หลังแก้ยังมี ≥ 30 TC และ TC ขั้นต่ำครบ\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/bloodcount-d/app/test/PLAN-REVIEW.md (ผลของ D03: Codex ตรวจไขว้ Test Plan (D3 · ผู้ตรวจต่างค่าย))\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนได้เฉพาะไฟล์ของบล็อกนี้: test/TEST-PLAN.md (ต้องสร้างทุกไฟล์ที่เกณฑ์เสร็จต้องการ · ไฟล์หลักที่บล็อกถัดไปอ่าน = test/TEST-PLAN.md)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "D03"
+   ],
+   "planned": "yolo1",
+   "error": "",
+   "ended": "2026-12-18T08:26:22+07:00",
+   "value": "แก้เสร็จแล้ว: `/root/ai-accounts/plans/bloodcount-d/app/test/TEST-PLAN.md` เป็นฉบับ v2 และเติมคอลัมน์ \"ผลการแก้\" ครบ PR-1…PR-16 ใน `test/PLAN-REVIEW.md` (ไม่ได้แตะข้อความของผู้ตรวจ). ผ่านเกณฑ์เสร็จ ตรวจโดยนับรหัสและจำนวนคอลัมน์ในไฟล์ ยังไม่ได้รันเทสต์.\n\n- **ข้อรุนแรงสูง:** PR-1, PR-2 และ PR-3 แก้แล้ว โดยอ้างตำแหน่งในแผนไว้ทุกข้อ.\n- **ข้อกลางและต่ำ:** แก้ครบทุกข้อ. ส่วนที่ทำแบบ black-box ไม่ได้ ได้แก่ เวลา G5 ที่ 59/60/61 วินาทีและการคร่อมเที่ยงคืนของ G9 ซึ่งบันทึกเป็นข้อจำกัด (L-1, L-2, OPEN-1, L-10) ไม่ได้อ้างว่าวัดแล้ว.\n- **จำนวน TC:** เพิ่มเป็น 100 รหัสไม่ซ้ำ (เดิม 95) โดยเพิ่ม TC-G6-5, TC-G8-7, TC-G8-8, TC-G10-5 และ TC-API-3. TC ขั้นต่ำ 20 ข้อยังครบ.\n- **หลักฐานที่ยังต้องจัดหา:** TC-GPU-1…4 ไม่ใช้ skip แล้ว ถ้าไม่มีไฟล์ผลจะรายงานเป็น `รอตรวจ-GPU` นับเป็นไม่ผ่าน และห้ามประกาศว่า D4 ปิดสมบูรณ์จนกว่าจะรันกับไฟล์จริง.",
+   "started": "2026-12-18T08:22:37+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "medium",
+   "out": "/root/ai-accounts/.agent-team/bloodcount-d-20261218-063527/out/D04.md",
+   "duration_s": 225.1,
+   "review": null
+  },
+  "D05": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 4,
+   "spec_node": {
+    "id": "D05",
+    "depends_on": [
+     "D04"
+    ],
+    "difficulty": 4,
+    "cwd": "/root/ai-accounts/plans/bloodcount-d/app",
+    "timeout": 4800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D (Verification · โหมดจำลอง) ของ BloodCount (โจทย์ 9 · แทร็ก A · hw-41a-ycbr98): Test Charter + สำรวจด้วย playwright-cli · Test Plan ≥ 30 TC · ให้ Codex ตรวจไขว้ · Playwright ทุก TC พร้อม GIF · ล่าบั๊กกับ BUG_MODE=1 โดยไม่รู้เฉลย · ทดสอบแบบ black-box จากเอกสารใน ref/ เท่านั้น\nคุณรับผิดชอบบล็อก D05 (1 ใน 6 บล็อก): Playwright ทุก Test Case + GIF + TEST-REPORT (D4)\nรายละเอียดงาน: black-box: ห้ามเปิดอ่านซอร์สใน web/ mock-ai/ nginx/ · เปิดระบบ BUG_MODE=0 ด้วย docker compose -p bcd -f docker-compose.yml -f test/compose.d.yml up -d --build · ล้างข้อมูลก่อนแต่ละ TC ด้วย /api/test/reset · npm install ใน test/e2e/ ได้ (browser chrome ติดตั้งในเครื่องแล้ว: ใช้ channel 'chrome' และ launchOptions chromiumSandbox:false) · สคริปต์ห้ามแก้ผลให้ผ่าน: ถ้าเว็บทำผิดจากเอกสาร ให้รายงานเป็นเว็บผิด · ถ้า GIF ใหญ่เกินให้ลด fps/ความยาว ไม่ใช่ข้าม · จบงาน down -v · ไฟล์ของบล็อกนี้: test/e2e/**, test/TEST-REPORT.md, test/evidence/run/**, evidence/gif/** · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้ · ไฟล์ชั่วคราวใน .tmp-D05/ แล้วลบ (ไม่ commit node_modules)\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/bloodcount-d/app/test/TEST-REPORT.md (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/bloodcount-d/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): test/e2e/ มีโปรเจกต์ @playwright/test (package.json · playwright.config · spec) ที่มี test ชื่อขึ้นต้นด้วยรหัส TC ครบทุก TC ใน TEST-PLAN.md · BASE_URL จาก env (ค่าตั้งต้น http://host.docker.internal:3431) · อัดวิดีโอทุก TC แล้วแปลงเป็น evidence/gif/TC-<รหัส>.gif ด้วย ffmpeg (GIF 10 fps · กว้าง 960 px · ≤ 20 วินาที · ≤ 3 MB ต่อไฟล์ · รวมทุก GIF ≤ 60 MB) · test/TEST-REPORT.md: ตารางผลรายข้อของทุก TC (ผ่าน/ไม่ผ่าน · เวลา · ชื่อไฟล์ GIF) · ทุกข้อที่ไม่ผ่านจัดเป็น เว็บผิด / แผนผิด / สคริปต์ผิด พร้อมหลักฐาน · สรุปเทียบ Exit Criteria · คำสั่งรันซ้ำ · ผลรันดิบใน test/evidence/run/ (JSON reporter)\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/bloodcount-d/app/test/TEST-PLAN.md (ผลของ D04: แก้ Test Plan ตามผลตรวจ (ข้อรุนแรงสูงทุกข้อ))\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนได้เฉพาะไฟล์ของบล็อกนี้: test/TEST-REPORT.md (ต้องสร้างทุกไฟล์ที่เกณฑ์เสร็จต้องการ · ไฟล์หลักที่บล็อกถัดไปอ่าน = test/TEST-REPORT.md)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "D04"
+   ],
+   "planned": "yolo1",
+   "error": "",
+   "ended": "2026-12-18T09:30:03+07:00",
+   "value": "I wrote `test/TEST-REPORT.md`, the Playwright project in `test/e2e/`, the raw results in `test/evidence/run/` and 100 GIFs in `evidence/gif/`. Everything required to finish is met, but D4 is not fully closed: 96/100 tests pass, and the 4 GPU tests (TC-GPU-1…4) fail as `รอตรวจ-GPU` because the GPU result folder (`../results`) doesn't exist. They cannot pass until real GPU result files are supplied, and the GPU check code has never run against real files.\n\n- **Results:** all 96 mock-mode tests pass, including the 20 minimum cases, the 57 G1–G12 rule cases and all 83 P1 cases. No web bugs were found at `BUG_MODE=0`. A second full run agreed 100/100, and nothing passed only on retry.\n- **GIFs:** every test has one, all at 10 fps, 960 px wide and at most 19.5 s, with the largest 914 KB and the total 34.13 MB. Two longer recordings (TC-FO-2 and TC-G6-5) were sped up to fit 20 s rather than cut.\n- **Script fix:** one script error (a wrong regex in TC-G11-2) appeared in the first debug run. I fixed it and it passes in the main run.\n- **Where I departed from the plan:**\n  - `fresh-up.sh` lives in `test/e2e/scripts/` and writes `test/evidence/run/boot.json`, because the paths in the plan are outside this block's files.\n  - The boot measurement (health 200 after 2.5 s) used cached images, so a cold build is still unmeasured.\n  - TC-FO-2's step \"wait until `:8201` is `up` before sending\" can never happen, because the design only updates upstream state when it gets a response. The script sends the 30 requests first, then requires `up`. D04 should fix that wording.\n- **Teardown:** the stack is down (`down -v`) and `.tmp-D05` is deleted; `node_modules` is kept and git-ignored.",
+   "started": "2026-12-18T08:26:22+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "xhigh",
+   "out": "/root/ai-accounts/.agent-team/bloodcount-d-20261218-063527/out/D05.md",
+   "duration_s": 3820.1,
+   "review": null
+  },
+  "D06": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "D06",
+    "depends_on": [
+     "D05"
+    ],
+    "difficulty": 3,
+    "cwd": "/root/ai-accounts/plans/bloodcount-d/app",
+    "timeout": 2400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D (Verification · โหมดจำลอง) ของ BloodCount (โจทย์ 9 · แทร็ก A · hw-41a-ycbr98): Test Charter + สำรวจด้วย playwright-cli · Test Plan ≥ 30 TC · ให้ Codex ตรวจไขว้ · Playwright ทุก TC พร้อม GIF · ล่าบั๊กกับ BUG_MODE=1 โดยไม่รู้เฉลย · ทดสอบแบบ black-box จากเอกสารใน ref/ เท่านั้น\nคุณรับผิดชอบบล็อก D06 (1 ใน 6 บล็อก): ล่าบั๊กกับ BUG_MODE=1 (D5 · ไม่เปิดดูเฉลย)\nรายละเอียดงาน: ห้ามเปิดหรือค้น BUGS-SECRET.md และห้ามอ่านซอร์สใน web/ mock-ai/ nginx/ (ต้องหาบั๊กจากพฤติกรรมของเว็บเท่านั้น) · ห้ามแก้ test/e2e/ (ใช้ชุดเดิมของ D05 · ถ้าจำเป็นต้องมี TC เพิ่มให้เขียนเป็นข้อเสนอใน BUG-HUNT.md) · เปิดระบบ: แก้ .env เป็น BUG_MODE=1 แล้ว docker compose -p bcd -f docker-compose.yml -f test/compose.d.yml up -d --build --force-recreate · ตรวจด้วย docker compose -p bcd exec web printenv BUG_MODE · จบงานคืน BUG_MODE=0 แล้ว down -v · ไฟล์ของบล็อกนี้: test/BUG-HUNT.md, test/evidence/bughunt/** · ไฟล์นอกรายการเป็นของบล็อกอื่น ห้ามแก้\nไฟล์ผลที่ต้องเขียน: /root/ai-accounts/plans/bloodcount-d/app/test/BUG-HUNT.md (โฟลเดอร์ทำงานร่วมของทีม = /root/ai-accounts/plans/bloodcount-d/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): เปิดระบบด้วย BUG_MODE=1 แล้วรันชุดทดสอบ test/e2e/ ทั้งชุด · ผลรันดิบและ GIF ของข้อที่ไม่ผ่านใน test/evidence/bughunt/ · test/BUG-HUNT.md: ตาราง TC ที่ผ่านใน BUG_MODE=0 แต่ไม่ผ่านใน BUG_MODE=1 · จัดกลุ่มเป็นบั๊กของกติกา (รหัส R/G) · สรุป 'จับได้ N ข้อจาก 3' พร้อมรหัส TC ที่จับได้ ตัวเลขตรงกับผลรันใน test/evidence/bughunt/ · ถ้าจับได้ไม่ครบ 3 ให้บอกสาเหตุที่น่าจะพลาดและ TC ที่ควรเพิ่ม\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /root/ai-accounts/plans/bloodcount-d/app/test/TEST-REPORT.md (ผลของ D05: Playwright ทุก Test Case + GIF + TEST-REPORT (D4))\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนได้เฉพาะไฟล์ของบล็อกนี้: test/BUG-HUNT.md (ต้องสร้างทุกไฟล์ที่เกณฑ์เสร็จต้องการ · ไฟล์หลักที่บล็อกถัดไปอ่าน = test/BUG-HUNT.md)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "D05"
+   ],
+   "planned": "yolo1",
+   "error": "",
+   "ended": "2026-12-18T09:49:27+07:00",
+   "value": "I wrote `/root/ai-accounts/plans/bloodcount-d/app/test/BUG-HUNT.md`, and the evidence is in `test/evidence/bughunt/`: raw results (`results-bug1.json`), GIFs for all 100 TCs, the BUG_MODE=0 vs BUG_MODE=1 comparison (`compare-bug0-bug1.json`), and the G3 probe. It meets every done criterion: caught 3 of 3 (R1 via TC-R1-2, R3 via TC-R3-2, G3 via TC-G3-3). The first full run passed 81/100, and 13 TCs passed with BUG_MODE=0 but failed with BUG_MODE=1. I put `.env` back to BUG_MODE=0 and ran `down -v`.\n\nThe \"3 of 3\" comes from behaviour only. I did not compare against BUGS-SECRET.md, which this phase forbids. TC-NGX-1 and TC-API-3 also failed in the full run, but both passed when rerun on their own, so they don't count as bugs.",
+   "started": "2026-12-18T09:30:03+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "out": "/root/ai-accounts/.agent-team/bloodcount-d-20261218-063527/out/D06.md",
+   "duration_s": 1164.0,
+   "review": null
+  }
+ },
+ "accounts": {
+  "yolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 3.7s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo1",
+    "as_of": "2026-12-18T08:19:09+07:00",
+    "source": "/usage",
+    "week_pct": 44,
+    "week_resets": "Dec 24, 1am (Asia/Bangkok)",
+    "week_other": {
+     "Fable": 11
+    },
+    "note": "/usage ไม่มีบรรทัด Current session (ยังไม่มี session ที่เปิดอยู่)"
+   },
+   "unusable": null,
+   "stop_reason": null
+  },
+  "cyolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 8.1s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "cyolo1",
+    "source": "sessions rollout",
+    "as_of": "2026-12-18T01:43:03+07:00",
+    "primary": {
+     "used_percent": 28.0,
+     "window_minutes": 300,
+     "resets": "2026-12-18 03:12"
+    },
+    "secondary": {
+     "used_percent": 42.0,
+     "window_minutes": 10080,
+     "resets": "2026-12-24 01:14"
+    },
+    "session_pct": 28,
+    "week_pct": 42,
+    "plan": "plus"
+   }
+  }
+ },
+ "running": [],
+ "switches": [],
+ "lead_history": [],
+ "events": [],
+ "leader": {},
+ "final": null,
+ "pool": [
+  "yolo1",
+  "cyolo1"
+ ]
+}

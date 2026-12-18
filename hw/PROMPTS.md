@@ -150,3 +150,52 @@ PHASE=failover · failover.py (N_f = floor(ความจุ c3 × 0.5) · ห�
 ```text
 เขียน SERVING.md: ความจุ 3 แบบ · c2÷c1 · c3÷c2 · ค่าที่ตั้งจริง · คอขวดอ้างตัวเลขจาก summary.json และ GPU util จาก heartbeat · ผล failover ทั้ง 2 รอบ
 ```
+
+## ระยะ D · Verification (โหมดจำลอง · agent-team run `bloodcount-d-20261218-063527`)
+
+ทุกบล็อกทำแบบ black-box: อ่านเฉพาะ `ref/` (README-hw · problem · DESIGN · REQUIREMENTS · TEST-DATA · **ไม่มี** `BUGS-SECRET.md`) ห้ามเปิดซอร์ส `web/` · ระบบทดสอบรันด้วย `docker compose -p bcd -f docker-compose.yml -f test/compose.d.yml` (พอร์ต 3431) · ล็อกของทีมอยู่ที่ [`agent-team/phase-d/`](agent-team/phase-d/)
+
+### D1 · Charter และสำรวจ (D01 · yolo1 · Claude)
+
+```text
+เขียน test/CHARTERS.md ≥ 4 ใบ (เป้าหมาย · ขอบเขต · ความเสี่ยง · เวลา) แล้วสำรวจเว็บจริงด้วย playwright-cli ทีละ Charter
+บันทึก test/EXPLORATION.md: ทุกสิ่งที่พบเขียน "ผลที่คาด" ก่อน "ผลที่พบ" · หลักฐานภาพ/ล็อกใน test/evidence/exploration/
+```
+
+### D2 · Test Plan (D02 · yolo1 · Claude)
+
+```text
+เขียน test/TEST-PLAN.md ≥ 30 TC (รหัส TC-…) · TC ขั้นต่ำของ problem.md หัวข้อ 9 ครบ · ค่าขอบ 3 จุดของทุกกติกาที่มีตัวเลข
+ตาราง Traceability FR/BR → TC ครบทุกข้อ · Entry / Suspension / Exit Criteria เป็นตัวเลข
+```
+
+### D3 · ตรวจไขว้ต่างค่าย (D03 · cyolo1 · Codex)
+
+```text
+อ่าน TEST-PLAN.md เทียบ ref/ · ห้ามแก้แผนเอง · เขียน test/PLAN-REVIEW.md: หัวไฟล์ระบุผู้เขียน = yolo1 (Claude Code CLI) ผู้ตรวจ = cyolo1 (Codex CLI)
+ตารางข้อค้นพบ PR-1.. ความรุนแรง สูง/กลาง/ต่ำ · ข้อเสนอแก้ · คอลัมน์ 'ผลการแก้' เว้นให้ D04
+```
+
+### D3b · แก้ตามผลตรวจ (D04 · yolo1 · Claude)
+
+```text
+แก้ TEST-PLAN.md ทุกข้อรุนแรงสูง (และกลางที่ทำได้) แล้วกรอก 'ผลการแก้' ใน PLAN-REVIEW.md ทุกแถว
+```
+
+### D4 · Playwright ทุก TC + GIF (D05 · yolo1 · Claude)
+
+```text
+เขียน test/e2e/ (Playwright) ให้ชื่อ test ขึ้นต้นด้วยรหัส TC ครบทุกข้อในแผน · ห้าม test.skip · บันทึกวิดีโอแล้วแปลงเป็น evidence/gif/TC-*.gif (10 fps · 960 px · ≤ 20 s · ≤ 3 MB)
+รันรอบเก็บผลหลัก BUG_MODE=0 · เขียน test/TEST-REPORT.md ผลรายข้อ + จัดสาเหตุข้อที่ไม่ผ่าน เว็บผิด/แผนผิด/สคริปต์ผิด
+```
+
+โฮสต์ (หลังทีมจบ): นำ `results/` จริงจากระยะ M/C มาวางเป็น `RESULTS_DIR` แล้วรัน `npx playwright test -g "TC-GPU"` · รอบแรกไม่ผ่าน 3 ข้อเพราะสคริปต์ตีความรูปแบบไฟล์ผลผิด → แก้ `11-gpu.spec.ts` ตาม README-hw §รูปแบบของไฟล์ผล → 4/4 ผ่าน (รวม 100/100) · บันทึกใน TEST-REPORT §รอบเติม TC-GPU
+
+### D5 · ล่าบั๊ก BUG_MODE=1 (D06 · yolo1 · Claude)
+
+```text
+เปิด BUG_MODE=1 แล้วรันชุดทดสอบเดิมทั้งหมดโดยไม่แก้สคริปต์ · ห้ามเปิดหรือค้น BUGS-SECRET.md · ห้ามอ่านซอร์ส
+เทียบผลกับรอบ BUG_MODE=0 → TC ที่ผ่านใน 0 แต่ไม่ผ่านใน 1 · สรุปใน test/BUG-HUNT.md ว่าจับได้กี่ข้อจาก 3 พร้อมรหัส TC · ผลดิบใน test/evidence/bughunt/ · คืน .env เป็น BUG_MODE=0
+```
+
+ผล: จับได้ **3/3** (R1 · R3 · G3) · ผู้เขียนบั๊ก (ระยะ A) ตรวจเทียบกับ `docs/BUGS-SECRET.md` หลังทีมจบแล้วเท่านั้น ตรงทั้ง 3 ข้อ

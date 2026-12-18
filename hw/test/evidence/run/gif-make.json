@@ -1,0 +1,802 @@
+[
+ {
+  "tc": "TC-ANS-1",
+  "srcSeconds": 5.84,
+  "bytes": 304089,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-API-1",
+  "srcSeconds": 5.08,
+  "bytes": 29147,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-API-2",
+  "srcSeconds": 9.44,
+  "bytes": 406390,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-API-3",
+  "srcSeconds": 12.36,
+  "bytes": 390381,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-AUTH-1",
+  "srcSeconds": 8.04,
+  "bytes": 531858,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-AUTH-2",
+  "srcSeconds": 5.72,
+  "bytes": 216570,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-BOOT-1",
+  "srcSeconds": 3.52,
+  "bytes": 173901,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-FO-1",
+  "srcSeconds": 11.36,
+  "bytes": 651188,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-FO-2",
+  "srcSeconds": 22.52,
+  "bytes": 936429,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1.155
+ },
+ {
+  "tc": "TC-G1-1",
+  "srcSeconds": 6.92,
+  "bytes": 443032,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G1-2",
+  "srcSeconds": 6.8,
+  "bytes": 296853,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G1-3",
+  "srcSeconds": 6.12,
+  "bytes": 288122,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G1-4",
+  "srcSeconds": 7.08,
+  "bytes": 320428,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G1-5",
+  "srcSeconds": 7.08,
+  "bytes": 438666,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G10-1",
+  "srcSeconds": 5.28,
+  "bytes": 249731,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G10-2",
+  "srcSeconds": 5.24,
+  "bytes": 317767,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G10-3",
+  "srcSeconds": 5.52,
+  "bytes": 313845,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G10-4",
+  "srcSeconds": 8.64,
+  "bytes": 841659,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G10-5",
+  "srcSeconds": 5.36,
+  "bytes": 291119,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G11-1",
+  "srcSeconds": 5.04,
+  "bytes": 385624,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G11-2",
+  "srcSeconds": 7.44,
+  "bytes": 467196,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G12-1",
+  "srcSeconds": 8.24,
+  "bytes": 421729,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G12-2",
+  "srcSeconds": 8.8,
+  "bytes": 355287,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G12-3",
+  "srcSeconds": 6.12,
+  "bytes": 233823,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G12-4",
+  "srcSeconds": 7.76,
+  "bytes": 317778,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G12-5",
+  "srcSeconds": 6.32,
+  "bytes": 195728,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G2-1",
+  "srcSeconds": 7.72,
+  "bytes": 297403,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G2-2",
+  "srcSeconds": 7.8,
+  "bytes": 304590,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G2-3",
+  "srcSeconds": 7.84,
+  "bytes": 292307,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G2-4",
+  "srcSeconds": 6.8,
+  "bytes": 301256,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G2-5",
+  "srcSeconds": 6.76,
+  "bytes": 304887,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G3-1",
+  "srcSeconds": 5.36,
+  "bytes": 298562,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G3-2",
+  "srcSeconds": 5.32,
+  "bytes": 311249,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G3-3",
+  "srcSeconds": 7.04,
+  "bytes": 332727,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G3-4",
+  "srcSeconds": 5.08,
+  "bytes": 287692,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G4-1",
+  "srcSeconds": 10.88,
+  "bytes": 677804,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G4-2",
+  "srcSeconds": 8.08,
+  "bytes": 547542,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G4-3",
+  "srcSeconds": 7.84,
+  "bytes": 511955,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G5-1",
+  "srcSeconds": 7.8,
+  "bytes": 364955,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G5-2",
+  "srcSeconds": 14.68,
+  "bytes": 674552,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G5-3",
+  "srcSeconds": 11.08,
+  "bytes": 525268,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G6-1",
+  "srcSeconds": 6.92,
+  "bytes": 401554,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G6-2",
+  "srcSeconds": 6.84,
+  "bytes": 394033,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G6-3",
+  "srcSeconds": 7.68,
+  "bytes": 442721,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G6-4",
+  "srcSeconds": 3.88,
+  "bytes": 73410,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G6-5",
+  "srcSeconds": 25.52,
+  "bytes": 778138,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1.309
+ },
+ {
+  "tc": "TC-G7-1",
+  "srcSeconds": 5.52,
+  "bytes": 276268,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G7-2",
+  "srcSeconds": 5.28,
+  "bytes": 238218,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G7-3",
+  "srcSeconds": 5.48,
+  "bytes": 272608,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G7-4",
+  "srcSeconds": 5.24,
+  "bytes": 242611,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G8-1",
+  "srcSeconds": 7.92,
+  "bytes": 594723,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G8-2",
+  "srcSeconds": 8.68,
+  "bytes": 466801,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G8-3",
+  "srcSeconds": 8.4,
+  "bytes": 396974,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G8-4",
+  "srcSeconds": 8.4,
+  "bytes": 392204,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G8-5",
+  "srcSeconds": 7.96,
+  "bytes": 606843,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G8-6",
+  "srcSeconds": 7.16,
+  "bytes": 468915,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G8-7",
+  "srcSeconds": 11.2,
+  "bytes": 794498,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G8-8",
+  "srcSeconds": 11.08,
+  "bytes": 754836,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G9-1",
+  "srcSeconds": 5.2,
+  "bytes": 311851,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G9-2",
+  "srcSeconds": 5.12,
+  "bytes": 260504,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G9-3",
+  "srcSeconds": 5.32,
+  "bytes": 274075,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G9-4",
+  "srcSeconds": 7.28,
+  "bytes": 505571,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G9-5",
+  "srcSeconds": 5.28,
+  "bytes": 291033,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G9-6",
+  "srcSeconds": 6.88,
+  "bytes": 369779,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-G9-7",
+  "srcSeconds": 7.04,
+  "bytes": 332531,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-GPU-1",
+  "srcSeconds": 3.44,
+  "bytes": 88066,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-GPU-2",
+  "srcSeconds": 3.4,
+  "bytes": 53439,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-GPU-3",
+  "srcSeconds": 3.36,
+  "bytes": 150612,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-GPU-4",
+  "srcSeconds": 3.36,
+  "bytes": 52680,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-LB-1",
+  "srcSeconds": 10.96,
+  "bytes": 661703,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-MOCK-1",
+  "srcSeconds": 5.28,
+  "bytes": 224721,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-MOCK-2",
+  "srcSeconds": 5.32,
+  "bytes": 242429,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-MOCK-3",
+  "srcSeconds": 5.32,
+  "bytes": 257370,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-NGX-1",
+  "srcSeconds": 4,
+  "bytes": 166565,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-PRI-1",
+  "srcSeconds": 5.48,
+  "bytes": 276925,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-R1-1",
+  "srcSeconds": 5.48,
+  "bytes": 266285,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-R1-2",
+  "srcSeconds": 5.48,
+  "bytes": 277509,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-R1-3",
+  "srcSeconds": 6.76,
+  "bytes": 283187,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-R1-4",
+  "srcSeconds": 5.32,
+  "bytes": 241834,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-R2-1",
+  "srcSeconds": 5.44,
+  "bytes": 274428,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-R2-2",
+  "srcSeconds": 5.36,
+  "bytes": 254641,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-R2-3",
+  "srcSeconds": 5.28,
+  "bytes": 258157,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-R3-1",
+  "srcSeconds": 5.36,
+  "bytes": 246693,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-R3-2",
+  "srcSeconds": 5.32,
+  "bytes": 252128,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-R3-3",
+  "srcSeconds": 5.28,
+  "bytes": 240669,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-R3-4",
+  "srcSeconds": 5.32,
+  "bytes": 241771,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-R3-5",
+  "srcSeconds": 5.28,
+  "bytes": 238492,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-R3-6",
+  "srcSeconds": 5.24,
+  "bytes": 257708,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-R4-1",
+  "srcSeconds": 5.52,
+  "bytes": 272583,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-R4-2",
+  "srcSeconds": 5.48,
+  "bytes": 275741,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-R4-3",
+  "srcSeconds": 5.4,
+  "bytes": 286695,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-R4-4",
+  "srcSeconds": 5.44,
+  "bytes": 294975,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-R4-5",
+  "srcSeconds": 5.32,
+  "bytes": 230194,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-R4-6",
+  "srcSeconds": 5.36,
+  "bytes": 240909,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-RES-1",
+  "srcSeconds": 7.64,
+  "bytes": 392964,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-RES-2",
+  "srcSeconds": 6.92,
+  "bytes": 600504,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-STAMP-1",
+  "srcSeconds": 7.88,
+  "bytes": 485183,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-SUB-1",
+  "srcSeconds": 9.96,
+  "bytes": 554523,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-SWEEP-1",
+  "srcSeconds": 8.32,
+  "bytes": 523192,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-TEL-1",
+  "srcSeconds": 9.12,
+  "bytes": 370986,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ }
+]

@@ -1,0 +1,18 @@
+[
+ {
+  "tc": "TC-API-3",
+  "srcSeconds": 10.28,
+  "bytes": 372985,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ },
+ {
+  "tc": "TC-NGX-1",
+  "srcSeconds": 3.96,
+  "bytes": 86901,
+  "colors": 64,
+  "dither": "none",
+  "speed": 1
+ }
+]

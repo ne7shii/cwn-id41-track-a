@@ -1,0 +1,894 @@
+npm notice run bloodcount-e2e@1.0.0 npx
+npm notice run 'playwright' test
+[preflight] {"at":"2026-12-18T02:31:14.227Z","baseURL":"http://127.0.0.1:3431","baseURLNote":"env","EN2_sizes":{"r11_w1_p1_4mb.jpg":true,"r11_w1_p1_5mb.jpg":true,"r11_w1_p1_5mb1.jpg":true},"EN1_health":{"status":200,"body":"{\"status\":\"ok\"}"},"EN3_reset":200,"EN3_logins":{"staff1":200,"staff2":200,"reviewer1":200,"admin1":200},"compose_ps":["db=running","mock-ai-0=running","mock-ai-1=running","nginx=running","web=running"],"compose_exec_web_node":"v22.24.0","nginx_log_readable":true,"results_dir":{"path":"/root/ai-accounts/plans/bloodcount-d/results","exists":false},"boot_json":{"path":"test/evidence/bughunt/boot.json","exists":true}}
+
+Running 100 tests using 1 worker
+
+  ✓    1 tests/00-boot.spec.ts:7:1 › TC-BOOT-1 เปิดระบบด้วยคำสั่งมาตรฐานแล้ว health 200 ภายใน 600 วินาที (4.0s)
+  ✓    2 tests/01-basic.spec.ts:9:1 › TC-API-1 GET /api/health → 200 {"status":"ok"} (4.3s)
+  ✓    3 tests/01-basic.spec.ts:26:1 › TC-STAMP-1 build-stamp ทุกหน้า (8.1s)
+  ✓    4 tests/01-basic.spec.ts:60:1 › TC-AUTH-1 ล็อกอินครบ 4 บัญชี · ปลายทางตามบทบาท · ออกจากระบบ (8.6s)
+  ✓    5 tests/01-basic.spec.ts:85:1 › TC-AUTH-2 รหัสผ่านผิด / ผู้ใช้ไม่มีอยู่ เข้าไม่ได้ (5.8s)
+  ✓    6 tests/02-status.spec.ts:55:3 › TC-R1-1 R1 wbc = 1 (ต่ำกว่าเส้น 2) → OK · r11_w1_p1.jpg (5.2s)
+  ✘    7 tests/02-status.spec.ts:55:3 › TC-R1-2 R1 wbc = 2 (เท่ากับเส้น 2) → WARN · r11_w2_p1.jpg (5.3s)
+  ✓    8 tests/02-status.spec.ts:55:3 › TC-R1-3 R1 wbc = 3 (เท่ากับเส้น 3) → ALERT · r11_w3_p1.jpg (5.4s)
+  ✓    9 tests/02-status.spec.ts:55:3 › TC-R1-4 R1 wbc = 4 (สูงกว่าเส้น 3) → ALERT · r11_w4_p1.jpg (5.2s)
+  ✓   10 tests/02-status.spec.ts:55:3 › TC-R2-1 R2 plt = 3 (ต่ำกว่าเส้น 4) → OK · r11_w1_p3.jpg (5.2s)
+  ✓   11 tests/02-status.spec.ts:55:3 › TC-R2-2 R2 plt = 4 (เท่ากับ) → WARN · r11_w1_p4.jpg (5.3s)
+  ✓   12 tests/02-status.spec.ts:55:3 › TC-R2-3 R2 plt = 5 (สูงกว่า) → WARN · r11_w1_p5.jpg (5.2s)
+  ✓   13 tests/02-status.spec.ts:55:3 › TC-R3-1 R3 rbc = 4 (ต่ำกว่าเส้น 5) → ALERT · r4_w1_p1.jpg (5.1s)
+  ✘   14 tests/02-status.spec.ts:55:3 › TC-R3-2 R3 rbc = 5 (เท่ากับเส้น 5) → WARN · r5_w1_p1.jpg (5.3s)
+  ✓   15 tests/02-status.spec.ts:55:3 › TC-R3-3 R3 rbc = 6 (สูงกว่าเส้น 5) → WARN · r6_w1_p1.jpg (5.4s)
+  ✓   16 tests/02-status.spec.ts:55:3 › TC-R3-4 R3 rbc = 7 (ต่ำกว่าเส้น 8) → WARN · r7_w1_p1.jpg (5.2s)
+  ✓   17 tests/02-status.spec.ts:55:3 › TC-R3-5 R3 rbc = 8 (เท่ากับเส้น 8) → OK · r8_w1_p1.jpg (5.2s)
+  ✓   18 tests/02-status.spec.ts:55:3 › TC-R3-6 R3 rbc = 9 (สูงกว่าเส้น 8) → OK · r9_w1_p1.jpg (5.2s)
+  ✓   19 tests/02-status.spec.ts:55:3 › TC-R4-1 R4 T = 0 → INVALID · r0_w0_p0.jpg (5.3s)
+  ✓   20 tests/02-status.spec.ts:55:3 › TC-R4-2 R4 T = 1 (ไม่ INVALID · R3) → ALERT · r0_w1_p0.jpg (5.2s)
+  ✓   21 tests/02-status.spec.ts:55:3 › TC-R4-3 R4 T = 39 (ต่ำกว่าเส้น 40) → OK · r37_w1_p1.jpg (5.1s)
+  ✓   22 tests/02-status.spec.ts:55:3 › TC-R4-4 R4 T = 40 (เท่ากับเส้น) → OK · r38_w1_p1.jpg (5.2s)
+  ✓   23 tests/02-status.spec.ts:55:3 › TC-R4-5 R4 T = 41 (สูงกว่าเส้น) → INVALID · r39_w1_p1.jpg (5.2s)
+  ✓   24 tests/02-status.spec.ts:55:3 › TC-PRI-1 G7 INVALID ชนะ ALERT (R4 + R1) → INVALID · r39_w3_p0.jpg (5.3s)
+  ✓   25 tests/02-status.spec.ts:55:3 › TC-MOCK-1 ชื่อไฟล์ไม่ตรงรูปแบบ → r12_w1_p1 → OK · slide.jpg (5.4s)
+  ✓   26 tests/02-status.spec.ts:69:3 › TC-R4-6 R4 เส้นล่าง T = 2 → ALERT (R3) ไม่ใช่ INVALID · r0_w1_p1.jpg (5.1s)
+  ✓   27 tests/02-status.spec.ts:69:3 › TC-G7-1 G7 ALERT (R1) ชนะ WARN (R3) · r6_w3_p1.jpg (5.2s)
+  ✓   28 tests/02-status.spec.ts:69:3 › TC-G7-2 G7 WARN หลายข้อ (R2 + R3) ไม่ยกระดับ · r6_w1_p4.jpg (5.1s)
+  ✓   29 tests/02-status.spec.ts:69:3 › TC-G7-3 G7 ALERT (R1) ชนะ WARN (R2) · r11_w3_p4.jpg (5.2s)
+  ✓   30 tests/02-status.spec.ts:69:3 › TC-G7-4 G7 T = 40 พอดี + R3 ALERT (ยังไม่ INVALID) · r4_w30_p6.jpg (5.2s)
+  ✘   31 tests/02-status.spec.ts:69:3 › TC-MOCK-2 ชื่อมีข้อความต่อท้าย → WARN 11/2/1 · r11_w2_p1_a.jpg (5.3s)
+  ✓   32 tests/02-status.spec.ts:69:3 › TC-MOCK-3 รับภาพ PNG → 201 · WARN 11/1/4 · r11_w1_p4.png (5.4s)
+  ✓   33 tests/02-status.spec.ts:72:1 › TC-ANS-1 เว็บคำนวณ answer จาก raw.boxes (กรอบหลอก conf 0.12 ไม่นับ) · r11_w1_p1.jpg (5.5s)
+  ✘   34 tests/02-status.spec.ts:83:1 › TC-SWEEP-1 กวาดค่าขอบ 27 ไฟล์ของ TEST-DATA §2 ในชุดเดียว (7.7s)
+  ✓   35 tests/03-g1-g3.spec.ts:29:1 › TC-G1-1 G1 ชุด 30 ไฟล์ → รับ · สถานะสุดท้ายครบ ≤ 60 วินาที (6.7s)
+  ✓   36 tests/03-g1-g3.spec.ts:53:1 › TC-G1-2 G1 ชุด 31 ไฟล์ → 400 rule G1 · ไม่มีแถวใหม่ (7.1s)
+  ✓   37 tests/03-g1-g3.spec.ts:65:1 › TC-G1-3 G1 0 ไฟล์ → ปฏิเสธ (UI + API) (6.4s)
+  ✓   38 tests/03-g1-g3.spec.ts:92:1 › TC-G1-4 G1 ชุด 1 ไฟล์ และ 2 ไฟล์ → รับ (5.6s)
+  ✓   39 tests/03-g1-g3.spec.ts:109:1 › TC-G1-5 G1 ชุด 29 ไฟล์ → รับ (6.5s)
+  ✓   40 tests/03-g1-g3.spec.ts:142:1 › TC-G2-1 G2 ไฟล์ 5,242,880 ไบต์ (เท่ากับ) → รับ · OK (7.6s)
+  ✓   41 tests/03-g1-g3.spec.ts:146:1 › TC-G2-2 G2 ไฟล์ 5,242,881 ไบต์ + ไฟล์ปกติ 2 → 400 ทั้งชุด (7.8s)
+  ✓   42 tests/03-g1-g3.spec.ts:157:1 › TC-G2-3 G2 ไฟล์ 5,242,879 ไบต์ (ต่ำกว่า) → รับ (7.5s)
+  ✓   43 tests/03-g1-g3.spec.ts:161:1 › TC-G2-4 G2 GIF จริง + JPG → 400 ทั้งชุด (6.9s)
+  ✓   44 tests/03-g1-g3.spec.ts:170:1 › TC-G2-5 G2 fake.jpg (magic bytes ไม่ใช่ JPG) + JPG → 400 ทั้งชุด (6.9s)
+  ✓   45 tests/03-g1-g3.spec.ts:198:1 › TC-G3-1 G3 ชุดด่วน 4 ไฟล์ → รับ (5.1s)
+  ✓   46 tests/03-g1-g3.spec.ts:199:1 › TC-G3-2 G3 ชุดด่วน 5 ไฟล์ → รับ ครบ 5 แถวด่วน (5.1s)
+  ✘   47 tests/03-g1-g3.spec.ts:201:1 › TC-G3-3 G3 ชุดด่วน 6 ไฟล์ → 400 rule G3 ทั้งชุด (7.0s)
+  ✓   48 tests/03-g1-g3.spec.ts:211:1 › TC-G3-4 G3 ชุดปกติ 6 ไฟล์ (ไม่ติ๊กด่วน) → รับ · ไม่ด่วน (5.4s)
+  ✓   49 tests/04-g4-g5.spec.ts:10:1 › TC-G4-1 G4 ลำดับ 4:1 · ปกติ 10 + ด่วน 5 + ด่วน 5 (10.3s)
+  ✓   50 tests/04-g4-g5.spec.ts:42:1 › TC-G4-2 G4 ด่วนอย่างเดียว 5 + 5 → seq 1–10 ด่วนทั้งหมด (7.5s)
+  ✓   51 tests/04-g4-g5.spec.ts:59:1 › TC-G4-3 G4 ปกติ 2 + ด่วน 3 → ด่วน 1–3 แล้วปกติ 4–5 (FIFO) (7.2s)
+  ✘   52 tests/04-g4-g5.spec.ts:78:1 › TC-G5-1 G5 fail2 ล้ม 2 ครั้ง ครั้งที่ 3 สำเร็จ · รายการอื่นได้ผลครบ (7.5s)
+  ✓   53 tests/04-g4-g5.spec.ts:116:1 › TC-G5-2 G5 poison ล้ม 3 ครั้ง → ERROR · ไม่มีครั้งที่ 4 · แก้ผลไม่ได้ (14.9s)
+  ✓   54 tests/04-g4-g5.spec.ts:149:1 › TC-G5-3 G5 ส่ง poison ใหม่หลัง ERROR → รับ · เป็นรายการใหม่ (10.8s)
+  ✓   55 tests/05-g6.spec.ts:7:1 › TC-G6-1 G6 P = 180 → ส่ง 19 (199) และ 1 (200) → รับทั้งคู่ · pending 200 (7.8s)
+  ✓   56 tests/05-g6.spec.ts:28:1 › TC-G6-2 G6 P = 200 → ส่งปกติ 1 (201) → 429 · Retry-After 60 (7.8s)
+  ✓   57 tests/05-g6.spec.ts:54:1 › TC-G6-3 G6 P = 200 → ส่งด่วน 5 → รับ · pending ยัง 200 (8.8s)
+  ✓   58 tests/05-g6.spec.ts:78:1 › TC-G6-4 G6 สูตร Retry-After: P+n = 208 · 209 · 220 · 230 → 60 · 120 · 180 · 240 (5.3s)
+  ✓   59 tests/06-g8.spec.ts:71:1 › TC-G8-1 G8 เหตุผล 9 ตัว "blurry-09" → ปฏิเสธ (8.3s)
+  ✓   60 tests/06-g8.spec.ts:79:1 › TC-G8-2 G8 เหตุผล 10 ตัว "blurry-010" → รับ · เก็บสถานะเดิม ผู้แก้ เวลา เหตุผล (7.7s)
+  ✓   61 tests/06-g8.spec.ts:97:1 › TC-G8-3 G8 เหตุผล 11 ตัว "blurry-0011" → รับ ALERT (7.5s)
+  ✓   62 tests/06-g8.spec.ts:105:1 › TC-G8-4 G8 เหตุผลไทย 10 code point "ภาพเบลอมาก" → รับ (INVALID → ALERT) (7.5s)
+  ✓   63 tests/06-g8.spec.ts:113:1 › TC-G8-5 G8 เหตุผล 9 ตัว + ช่องว่างหัวท้าย → ปฏิเสธ (นับหลัง trim) (8.3s)
+  ✓   64 tests/06-g8.spec.ts:121:1 › TC-G8-6 G8 แก้ผลได้เฉพาะผู้ตรวจทาน (staff1 · admin1 → 403) (7.5s)
+  ✓   65 tests/06-g8.spec.ts:147:1 › TC-G8-7 G8 นับ code point ภาษาไทย: 9 ตัว "ภาพเบลอมา" ปฏิเสธ → 10 ตัวรับ (10.6s)
+  ✓   66 tests/06-g8.spec.ts:156:1 › TC-G8-8 G8 นับ code point ไม่ใช่ UTF-16: "abcdefgh😀" ปฏิเสธ → "abcdefgh😀i" รับ (10.6s)
+  ✓   67 tests/07-g9-g11.spec.ts:36:1 › TC-G9-1 G9 ไม่นับ INVALID/ERROR ในอัตรา: 7/10 = 70.0 (8.4s)
+  ✓   68 tests/07-g9-g11.spec.ts:47:1 › TC-G9-2 G9 ตัวหาร 0 (INVALID ล้วน) → NA · ไม่แดง (5.8s)
+  ✘   69 tests/07-g9-g11.spec.ts:57:1 › TC-G9-3 G9 ปัดครึ่งขึ้น 43.75 → 43.8 · แดง (6.4s)
+  ✓   70 tests/07-g9-g11.spec.ts:67:1 › TC-G9-4 G9 ใช้สถานะหลังแก้: ALERT → OK 1 แถว → 80.0 (8.1s)
+  ✘   71 tests/07-g9-g11.spec.ts:86:1 › TC-G9-5 G9 แยกหน่วย + การปัด 6.25 → 6.3 · 66.67 → 66.7 (7.3s)
+  ✓   72 tests/07-g9-g11.spec.ts:99:1 › TC-G9-6 G9 วันตาม Asia/Bangkok (ค่าเริ่ม report-date · receivedAt · เมื่อวาน) (7.8s)
+  ✓   73 tests/07-g9-g11.spec.ts:122:1 › TC-G9-7 G9 total ไม่นับรายการที่ยังไม่มีสถานะสุดท้าย (QUEUED) (6.8s)
+  ✘   74 tests/07-g9-g11.spec.ts:142:1 › TC-G10-1 G10 69.9 → แดง (51/73) (8.2s)
+  ✓   75 tests/07-g9-g11.spec.ts:152:1 › TC-G10-2 G10 70.0 → ไม่แดง (7/10) (6.0s)
+  ✘   76 tests/07-g9-g11.spec.ts:162:1 › TC-G10-3 G10 70.1 → ไม่แดง (47/67) (7.7s)
+  ✘   77 tests/07-g9-g11.spec.ts:172:1 › TC-G10-4 G10 แดงหายเมื่อแก้ผล WARN → OK: 69.9 red → 71.2 none (12.0s)
+  ✘   78 tests/07-g9-g11.spec.ts:191:1 › TC-G10-5 G10 ปัดก่อนเทียบเกณฑ์: 142/203 = 69.9507 → 70.0 ไม่แดง (11.7s)
+  ✓   79 tests/07-g9-g11.spec.ts:211:1 › TC-G11-1 G11 CSV หัวคอลัมน์ · 1 แถวต่อหน่วย · ตรงกับ report-row (8.8s)
+  ✘   80 tests/07-g9-g11.spec.ts:229:1 › TC-G11-2 G11 CSV เป็นของวันที่เลือก · staff1 → 403 (8.2s)
+  ✓   81 tests/08-g12.spec.ts:36:1 › TC-G12-1 G12 staff เห็นเฉพาะหน่วยตัวเอง (UI + API) (8.1s)
+  ✓   82 tests/08-g12.spec.ts:69:1 › TC-G12-2 G12 admin: /telemetry เท่านั้น · ส่งงาน/แก้ผล → 403 (7.8s)
+  ✓   83 tests/08-g12.spec.ts:91:1 › TC-G12-3 G12 staff เข้า /telemetry /report ไม่ได้ · report.csv → 403 (5.2s)
+  ✓   84 tests/08-g12.spec.ts:105:1 › TC-G12-4 G12 reviewer เห็นทุกหน่วย · แก้ผลได้ · ส่งงาน/telemetry ไม่ได้ (7.9s)
+  ✓   85 tests/08-g12.spec.ts:128:1 › TC-G12-5 G12 ไม่ได้เข้าสู่ระบบ: หน้า → /login?next= · API → 401 (6.7s)
+  ✓   86 tests/09-system.spec.ts:12:1 › TC-SUB-1 Outbox บันทึก QUEUED ครบแอตทริบิวต์ แล้ว Dispatcher หยิบ (8.5s)
+  ✓   87 tests/09-system.spec.ts:41:1 › TC-RES-1 แอตทริบิวต์ result-row ครบ และรายการใหม่อยู่บน (6.2s)
+  ✓   88 tests/09-system.spec.ts:62:1 › TC-TEL-1 telemetry-pending = ปกติ QUEUED + PROCESSING · reset ล้างสถิติ (8.6s)
+  ✓   89 tests/09-system.spec.ts:99:1 › TC-LB-1 กระจายงานไปทั้ง 2 upstream (least_conn) และล็อก NGINX (9.0s)
+  ✓   90 tests/09-system.spec.ts:133:1 › TC-API-2 test API กั้นด้วย key · reset ล้างข้อมูลและเปิด Dispatcher ที่หยุดไว้ (7.8s)
+  ✘   91 tests/09-system.spec.ts:169:1 › TC-NGX-1 contract ของ mock ผ่าน NGINX + ตรวจ API key (3.1s)
+  ✓   92 tests/10-heavy.spec.ts:10:1 › TC-RES-2 /results ≥ 300 แถวในหน้าเดียว ครบใน DOM ≤ 3 วินาที (16.1s)
+  ✘   93 tests/10-heavy.spec.ts:49:1 › TC-API-3 test API ปิดเมื่อ ENABLE_TEST_API=0 (11.4s)
+  ✓   94 tests/10-heavy.spec.ts:91:1 › TC-G6-5 G6 นับทั้งระบบ: สองหน่วย (เฟส A) + PROCESSING (เฟส B) (23.6s)
+  ✓   95 tests/10-heavy.spec.ts:161:1 › TC-FO-1 Failover: upstream ล้ม 1 ตัว งานไม่ ERROR (20.8s)
+  ✓   96 tests/10-heavy.spec.ts:201:1 › TC-FO-2 upstream กลับมา → up และรับงาน (34.9s)
+  ✘   97 tests/11-gpu.spec.ts:43:1 › TC-GPU-1 ล็อกการเทรน (train-config · train-log · val-log · model-card) (3.8s)
+  ✘   98 tests/11-gpu.spec.ts:66:1 › TC-GPU-2 บริการโมเดลและพอร์ต (serving/nginx.conf · nginx_access.log) (3.9s)
+  ✘   99 tests/11-gpu.spec.ts:80:1 › TC-GPU-3 ไฟล์ predictions (ลับ 2 ไฟล์ · validation · manifest · request_id) (3.9s)
+  ✘  100 tests/11-gpu.spec.ts:116:1 › TC-GPU-4 loadgen และ summary (นิยาม hw_checker) (3.9s)
+[gif] แปลง 100 ไฟล์ · ผิดพลาด 0
+
+
+  1) tests/02-status.spec.ts:55:3 › TC-R1-2 R1 wbc = 2 (เท่ากับเส้น 2) → WARN · r11_w2_p1.jpg ──────
+
+    Error: TC-R1-2 มีผลไม่ตรง 2 ข้อ
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "data-status: คาด WARN · จริง ALERT",
+    +   "data-original-status: คาด WARN · จริง ALERT",
+    + ]
+
+       at support/fixture.ts:80
+
+      78 |     this.info.attachments.push({ name: 'checks.json', contentType: 'application/json', body: Buffer.from(JSON.stringify(this.rows.map((r) => ({ ...r, label: mask(r.label), expected: mask(r.expected), actual: mask(r.actual) })), null, 1)) });
+      79 |     const f = this.failed;
+    > 80 |     expect(f.map((r) => `${r.label}: คาด ${r.expected} · จริง ${r.actual}`), `${this.tc} มีผลไม่ตรง ${f.length} ข้อ`).toEqual([]);
+         |                                                                                                                       ^
+      81 |   }
+      82 | }
+      83 |
+        at Checker.done (/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/support/fixture.ts:80:119)
+        at pStatus (/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/02-status.spec.ts:29:6)
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/02-status-TC-R1-2-R1-wbc-2-c40a2-้น-2-→-WARN-·-r11-w2-p1-jpg/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/.tmp/test-results/02-status-TC-R1-2-R1-wbc-2-c40a2-้น-2-→-WARN-·-r11-w2-p1-jpg/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/02-status-TC-R1-2-R1-wbc-2-c40a2-้น-2-→-WARN-·-r11-w2-p1-jpg/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/bughunt/.tmp/test-results/02-status-TC-R1-2-R1-wbc-2-c40a2-้น-2-→-WARN-·-r11-w2-p1-jpg/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/02-status.spec.ts:55:3 › TC-R3-2 R3 rbc = 5 (เท่ากับเส้น 5) → WARN · r5_w1_p1.jpg ───────
+
+    Error: TC-R3-2 มีผลไม่ตรง 2 ข้อ
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "data-status: คาด WARN · จริง ALERT",
+    +   "data-original-status: คาด WARN · จริง ALERT",
+    + ]
+
+       at support/fixture.ts:80
+
+      78 |     this.info.attachments.push({ name: 'checks.json', contentType: 'application/json', body: Buffer.from(JSON.stringify(this.rows.map((r) => ({ ...r, label: mask(r.label), expected: mask(r.expected), actual: mask(r.actual) })), null, 1)) });
+      79 |     const f = this.failed;
+    > 80 |     expect(f.map((r) => `${r.label}: คาด ${r.expected} · จริง ${r.actual}`), `${this.tc} มีผลไม่ตรง ${f.length} ข้อ`).toEqual([]);
+         |                                                                                                                       ^
+      81 |   }
+      82 | }
+      83 |
+        at Checker.done (/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/support/fixture.ts:80:119)
+        at pStatus (/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/02-status.spec.ts:29:6)
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/02-status-TC-R3-2-R3-rbc-5-c56ad-ส้น-5-→-WARN-·-r5-w1-p1-jpg/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/.tmp/test-results/02-status-TC-R3-2-R3-rbc-5-c56ad-ส้น-5-→-WARN-·-r5-w1-p1-jpg/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/02-status-TC-R3-2-R3-rbc-5-c56ad-ส้น-5-→-WARN-·-r5-w1-p1-jpg/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/bughunt/.tmp/test-results/02-status-TC-R3-2-R3-rbc-5-c56ad-ส้น-5-→-WARN-·-r5-w1-p1-jpg/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests/02-status.spec.ts:69:3 › TC-MOCK-2 ชื่อมีข้อความต่อท้าย → WARN 11/2/1 · r11_w2_p1_a.jpg ─
+
+    Error: TC-MOCK-2 มีผลไม่ตรง 2 ข้อ
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "data-status: คาด WARN · จริง ALERT",
+    +   "data-original-status: คาด WARN · จริง ALERT",
+    + ]
+
+       at support/fixture.ts:80
+
+      78 |     this.info.attachments.push({ name: 'checks.json', contentType: 'application/json', body: Buffer.from(JSON.stringify(this.rows.map((r) => ({ ...r, label: mask(r.label), expected: mask(r.expected), actual: mask(r.actual) })), null, 1)) });
+      79 |     const f = this.failed;
+    > 80 |     expect(f.map((r) => `${r.label}: คาด ${r.expected} · จริง ${r.actual}`), `${this.tc} มีผลไม่ตรง ${f.length} ข้อ`).toEqual([]);
+         |                                                                                                                       ^
+      81 |   }
+      82 | }
+      83 |
+        at Checker.done (/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/support/fixture.ts:80:119)
+        at pStatus (/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/02-status.spec.ts:29:6)
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/02-status-TC-MOCK-2-ชื่อมี-a0584-RN-11-2-1-·-r11-w2-p1-a-jpg/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/.tmp/test-results/02-status-TC-MOCK-2-ชื่อมี-a0584-RN-11-2-1-·-r11-w2-p1-a-jpg/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/02-status-TC-MOCK-2-ชื่อมี-a0584-RN-11-2-1-·-r11-w2-p1-a-jpg/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/bughunt/.tmp/test-results/02-status-TC-MOCK-2-ชื่อมี-a0584-RN-11-2-1-·-r11-w2-p1-a-jpg/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) tests/02-status.spec.ts:83:1 › TC-SWEEP-1 กวาดค่าขอบ 27 ไฟล์ของ TEST-DATA §2 ในชุดเดียว ───────
+
+    Error: TC-SWEEP-1 มีผลไม่ตรง 3 ข้อ
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "TD-R1-2 r11_w2_p1.jpg: คาด WARN/WARN 11/2/1 · จริง ALERT/ALERT 11/2/1",
+    +   "TD-R3-2 r5_w1_p1.jpg: คาด WARN/WARN 5/1/1 · จริง ALERT/ALERT 5/1/1",
+    +   "TD-MOCK-2 r11_w2_p1_a.jpg: คาด WARN/WARN 11/2/1 · จริง ALERT/ALERT 11/2/1",
+    + ]
+
+       at support/fixture.ts:80
+
+      78 |     this.info.attachments.push({ name: 'checks.json', contentType: 'application/json', body: Buffer.from(JSON.stringify(this.rows.map((r) => ({ ...r, label: mask(r.label), expected: mask(r.expected), actual: mask(r.actual) })), null, 1)) });
+      79 |     const f = this.failed;
+    > 80 |     expect(f.map((r) => `${r.label}: คาด ${r.expected} · จริง ${r.actual}`), `${this.tc} มีผลไม่ตรง ${f.length} ข้อ`).toEqual([]);
+         |                                                                                                                       ^
+      81 |   }
+      82 | }
+      83 |
+        at Checker.done (/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/support/fixture.ts:80:119)
+        at /root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/02-status.spec.ts:99:6
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/02-status-TC-SWEEP-1-กวาดค-88f54-ของ-TEST-DATA-§2-ในชุดเดียว/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/.tmp/test-results/02-status-TC-SWEEP-1-กวาดค-88f54-ของ-TEST-DATA-§2-ในชุดเดียว/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/02-status-TC-SWEEP-1-กวาดค-88f54-ของ-TEST-DATA-§2-ในชุดเดียว/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/bughunt/.tmp/test-results/02-status-TC-SWEEP-1-กวาดค-88f54-ของ-TEST-DATA-§2-ในชุดเดียว/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) tests/03-g1-g3.spec.ts:201:1 › TC-G3-3 G3 ชุดด่วน 6 ไฟล์ → 400 rule G3 ทั้งชุด ────────────────
+
+    Error: TC-G3-3 มีผลไม่ตรง 6 ข้อ
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   "POST /api/batches HTTP: คาด 400 · จริง 201",
+    +   "body.rule: คาด G3 · จริง undefined",
+    +   "submit-error มองเห็นและไม่ว่าง: คาด มองเห็น · จริง ไม่มี",
+    +   "submit-error มี 5: คาด 5 · จริง null",
+    +   "จำนวน result-row (ไม่เพิ่ม): คาด 0 · จริง 6",
+    +   "แถวจากชุดที่ถูกปฏิเสธ: คาด 0 · จริง 6",
+    + ]
+
+       at support/fixture.ts:80
+
+      78 |     this.info.attachments.push({ name: 'checks.json', contentType: 'application/json', body: Buffer.from(JSON.stringify(this.rows.map((r) => ({ ...r, label: mask(r.label), expected: mask(r.expected), actual: mask(r.actual) })), null, 1)) });
+      79 |     const f = this.failed;
+    > 80 |     expect(f.map((r) => `${r.label}: คาด ${r.expected} · จริง ${r.actual}`), `${this.tc} มีผลไม่ตรง ${f.length} ข้อ`).toEqual([]);
+         |                                                                                                                       ^
+      81 |   }
+      82 | }
+      83 |
+        at Checker.done (/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/support/fixture.ts:80:119)
+        at /root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/03-g1-g3.spec.ts:208:10
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/03-g1-g3-TC-G3-3-G3-ชุดด่วน-6-ไฟล์-→-400-rule-G3-ทั้งชุด/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/.tmp/test-results/03-g1-g3-TC-G3-3-G3-ชุดด่วน-6-ไฟล์-→-400-rule-G3-ทั้งชุด/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/03-g1-g3-TC-G3-3-G3-ชุดด่วน-6-ไฟล์-→-400-rule-G3-ทั้งชุด/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/bughunt/.tmp/test-results/03-g1-g3-TC-G3-3-G3-ชุดด่วน-6-ไฟล์-→-400-rule-G3-ทั้งชุด/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) tests/04-g4-g5.spec.ts:78:1 › TC-G5-1 G5 fail2 ล้ม 2 ครั้ง ครั้งที่ 3 สำเร็จ · รายการอื่นได้ผลครบ 
+
+    Error: TC-G5-1 มีผลไม่ตรง 1 ข้อ
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "fail2: data-status: คาด WARN · จริง ALERT",
+    + ]
+
+       at support/fixture.ts:80
+
+      78 |     this.info.attachments.push({ name: 'checks.json', contentType: 'application/json', body: Buffer.from(JSON.stringify(this.rows.map((r) => ({ ...r, label: mask(r.label), expected: mask(r.expected), actual: mask(r.actual) })), null, 1)) });
+      79 |     const f = this.failed;
+    > 80 |     expect(f.map((r) => `${r.label}: คาด ${r.expected} · จริง ${r.actual}`), `${this.tc} มีผลไม่ตรง ${f.length} ข้อ`).toEqual([]);
+         |                                                                                                                       ^
+      81 |   }
+      82 | }
+      83 |
+        at Checker.done (/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/support/fixture.ts:80:119)
+        at /root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/04-g4-g5.spec.ts:113:6
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/04-g4-g5-TC-G5-1-G5-fail2--7e60a-สำเร็จ-·-รายการอื่นได้ผลครบ/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/.tmp/test-results/04-g4-g5-TC-G5-1-G5-fail2--7e60a-สำเร็จ-·-รายการอื่นได้ผลครบ/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/04-g4-g5-TC-G5-1-G5-fail2--7e60a-สำเร็จ-·-รายการอื่นได้ผลครบ/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/bughunt/.tmp/test-results/04-g4-g5-TC-G5-1-G5-fail2--7e60a-สำเร็จ-·-รายการอื่นได้ผลครบ/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) tests/07-g9-g11.spec.ts:57:1 › TC-G9-3 G9 ปัดครึ่งขึ้น 43.75 → 43.8 · แดง ─────────────────────
+
+    Error: TC-G9-3 มีผลไม่ตรง 1 ข้อ
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "U1: คาด data-total=16 · data-n-ok=7 · data-n-warn=9 · data-ok-rate=43.8 · data-alert=red · จริง data-total=16 · data-n-ok=7 · data-n-warn=0 · data-ok-rate=43.8 · data-alert=red",
+    + ]
+
+       at support/fixture.ts:80
+
+      78 |     this.info.attachments.push({ name: 'checks.json', contentType: 'application/json', body: Buffer.from(JSON.stringify(this.rows.map((r) => ({ ...r, label: mask(r.label), expected: mask(r.expected), actual: mask(r.actual) })), null, 1)) });
+      79 |     const f = this.failed;
+    > 80 |     expect(f.map((r) => `${r.label}: คาด ${r.expected} · จริง ${r.actual}`), `${this.tc} มีผลไม่ตรง ${f.length} ข้อ`).toEqual([]);
+         |                                                                                                                       ^
+      81 |   }
+      82 | }
+      83 |
+        at Checker.done (/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/support/fixture.ts:80:119)
+        at /root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/07-g9-g11.spec.ts:64:6
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/07-g9-g11-TC-G9-3-G9-ปัดครึ่งขึ้น-43-75-→-43-8-·-แดง/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/.tmp/test-results/07-g9-g11-TC-G9-3-G9-ปัดครึ่งขึ้น-43-75-→-43-8-·-แดง/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/07-g9-g11-TC-G9-3-G9-ปัดครึ่งขึ้น-43-75-→-43-8-·-แดง/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/bughunt/.tmp/test-results/07-g9-g11-TC-G9-3-G9-ปัดครึ่งขึ้น-43-75-→-43-8-·-แดง/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) tests/07-g9-g11.spec.ts:86:1 › TC-G9-5 G9 แยกหน่วย + การปัด 6.25 → 6.3 · 66.67 → 66.7 ─────────
+
+    Error: TC-G9-5 มีผลไม่ตรง 2 ข้อ
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "U1: คาด data-total=16 · data-n-ok=1 · data-n-warn=15 · data-ok-rate=6.3 · data-alert=red · จริง data-total=16 · data-n-ok=1 · data-n-warn=0 · data-ok-rate=6.3 · data-alert=red",
+    +   "U2: คาด data-total=3 · data-n-ok=2 · data-n-warn=1 · data-ok-rate=66.7 · data-alert=red · จริง data-total=3 · data-n-ok=2 · data-n-warn=0 · data-ok-rate=66.7 · data-alert=red",
+    + ]
+
+       at support/fixture.ts:80
+
+      78 |     this.info.attachments.push({ name: 'checks.json', contentType: 'application/json', body: Buffer.from(JSON.stringify(this.rows.map((r) => ({ ...r, label: mask(r.label), expected: mask(r.expected), actual: mask(r.actual) })), null, 1)) });
+      79 |     const f = this.failed;
+    > 80 |     expect(f.map((r) => `${r.label}: คาด ${r.expected} · จริง ${r.actual}`), `${this.tc} มีผลไม่ตรง ${f.length} ข้อ`).toEqual([]);
+         |                                                                                                                       ^
+      81 |   }
+      82 | }
+      83 |
+        at Checker.done (/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/support/fixture.ts:80:119)
+        at /root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/07-g9-g11.spec.ts:96:6
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/07-g9-g11-TC-G9-5-G9-แยกหน-9b67e-ด-6-25-→-6-3-·-66-67-→-66-7/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/.tmp/test-results/07-g9-g11-TC-G9-5-G9-แยกหน-9b67e-ด-6-25-→-6-3-·-66-67-→-66-7/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/07-g9-g11-TC-G9-5-G9-แยกหน-9b67e-ด-6-25-→-6-3-·-66-67-→-66-7/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/bughunt/.tmp/test-results/07-g9-g11-TC-G9-5-G9-แยกหน-9b67e-ด-6-25-→-6-3-·-66-67-→-66-7/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) tests/07-g9-g11.spec.ts:142:1 › TC-G10-1 G10 69.9 → แดง (51/73) ───────────────────────────────
+
+    Error: TC-G10-1 มีผลไม่ตรง 1 ข้อ
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "U1: คาด data-total=73 · data-n-ok=51 · data-n-warn=22 · data-ok-rate=69.9 · data-alert=red · จริง data-total=73 · data-n-ok=51 · data-n-warn=0 · data-ok-rate=69.9 · data-alert=red",
+    + ]
+
+       at support/fixture.ts:80
+
+      78 |     this.info.attachments.push({ name: 'checks.json', contentType: 'application/json', body: Buffer.from(JSON.stringify(this.rows.map((r) => ({ ...r, label: mask(r.label), expected: mask(r.expected), actual: mask(r.actual) })), null, 1)) });
+      79 |     const f = this.failed;
+    > 80 |     expect(f.map((r) => `${r.label}: คาด ${r.expected} · จริง ${r.actual}`), `${this.tc} มีผลไม่ตรง ${f.length} ข้อ`).toEqual([]);
+         |                                                                                                                       ^
+      81 |   }
+      82 | }
+      83 |
+        at Checker.done (/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/support/fixture.ts:80:119)
+        at /root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/07-g9-g11.spec.ts:149:6
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/07-g9-g11-TC-G10-1-G10-69-9-→-แดง-51-73-/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/.tmp/test-results/07-g9-g11-TC-G10-1-G10-69-9-→-แดง-51-73-/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/07-g9-g11-TC-G10-1-G10-69-9-→-แดง-51-73-/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/bughunt/.tmp/test-results/07-g9-g11-TC-G10-1-G10-69-9-→-แดง-51-73-/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) tests/07-g9-g11.spec.ts:162:1 › TC-G10-3 G10 70.1 → ไม่แดง (47/67) ───────────────────────────
+
+    Error: TC-G10-3 มีผลไม่ตรง 1 ข้อ
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "U1: คาด data-total=67 · data-n-ok=47 · data-n-warn=20 · data-ok-rate=70.1 · data-alert=none · จริง data-total=67 · data-n-ok=47 · data-n-warn=0 · data-ok-rate=70.1 · data-alert=none",
+    + ]
+
+       at support/fixture.ts:80
+
+      78 |     this.info.attachments.push({ name: 'checks.json', contentType: 'application/json', body: Buffer.from(JSON.stringify(this.rows.map((r) => ({ ...r, label: mask(r.label), expected: mask(r.expected), actual: mask(r.actual) })), null, 1)) });
+      79 |     const f = this.failed;
+    > 80 |     expect(f.map((r) => `${r.label}: คาด ${r.expected} · จริง ${r.actual}`), `${this.tc} มีผลไม่ตรง ${f.length} ข้อ`).toEqual([]);
+         |                                                                                                                       ^
+      81 |   }
+      82 | }
+      83 |
+        at Checker.done (/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/support/fixture.ts:80:119)
+        at /root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/07-g9-g11.spec.ts:169:6
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/07-g9-g11-TC-G10-3-G10-70-1-→-ไม่แดง-47-67-/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/.tmp/test-results/07-g9-g11-TC-G10-3-G10-70-1-→-ไม่แดง-47-67-/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/07-g9-g11-TC-G10-3-G10-70-1-→-ไม่แดง-47-67-/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/bughunt/.tmp/test-results/07-g9-g11-TC-G10-3-G10-70-1-→-ไม่แดง-47-67-/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) tests/07-g9-g11.spec.ts:172:1 › TC-G10-4 G10 แดงหายเมื่อแก้ผล WARN → OK: 69.9 red → 71.2 none 
+
+    Error: TC-G10-4 มีผลไม่ตรง 2 ข้อ
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "U1 ก่อนแก้: คาด data-total=73 · data-n-ok=51 · data-n-warn=22 · data-ok-rate=69.9 · data-alert=red · จริง data-total=73 · data-n-ok=51 · data-n-warn=0 · data-ok-rate=69.9 · data-alert=red",
+    +   "U1 หลังแก้: คาด data-total=73 · data-n-ok=52 · data-n-warn=21 · data-ok-rate=71.2 · data-alert=none · จริง data-total=73 · data-n-ok=52 · data-n-warn=0 · data-ok-rate=71.2 · data-alert=none",
+    + ]
+
+       at support/fixture.ts:80
+
+      78 |     this.info.attachments.push({ name: 'checks.json', contentType: 'application/json', body: Buffer.from(JSON.stringify(this.rows.map((r) => ({ ...r, label: mask(r.label), expected: mask(r.expected), actual: mask(r.actual) })), null, 1)) });
+      79 |     const f = this.failed;
+    > 80 |     expect(f.map((r) => `${r.label}: คาด ${r.expected} · จริง ${r.actual}`), `${this.tc} มีผลไม่ตรง ${f.length} ข้อ`).toEqual([]);
+         |                                                                                                                       ^
+      81 |   }
+      82 | }
+      83 |
+        at Checker.done (/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/support/fixture.ts:80:119)
+        at /root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/07-g9-g11.spec.ts:188:6
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/07-g9-g11-TC-G10-4-G10-แดง-012d2-N-→-OK-69-9-red-→-71-2-none/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/.tmp/test-results/07-g9-g11-TC-G10-4-G10-แดง-012d2-N-→-OK-69-9-red-→-71-2-none/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/07-g9-g11-TC-G10-4-G10-แดง-012d2-N-→-OK-69-9-red-→-71-2-none/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/bughunt/.tmp/test-results/07-g9-g11-TC-G10-4-G10-แดง-012d2-N-→-OK-69-9-red-→-71-2-none/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) tests/07-g9-g11.spec.ts:191:1 › TC-G10-5 G10 ปัดก่อนเทียบเกณฑ์: 142/203 = 69.9507 → 70.0 ไม่แดง 
+
+    Error: TC-G10-5 มีผลไม่ตรง 1 ข้อ
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "U1: คาด data-total=203 · data-n-ok=142 · data-n-warn=61 · data-ok-rate=70.0 · data-alert=none · จริง data-total=203 · data-n-ok=142 · data-n-warn=0 · data-ok-rate=70.0 · data-alert=none",
+    + ]
+
+       at support/fixture.ts:80
+
+      78 |     this.info.attachments.push({ name: 'checks.json', contentType: 'application/json', body: Buffer.from(JSON.stringify(this.rows.map((r) => ({ ...r, label: mask(r.label), expected: mask(r.expected), actual: mask(r.actual) })), null, 1)) });
+      79 |     const f = this.failed;
+    > 80 |     expect(f.map((r) => `${r.label}: คาด ${r.expected} · จริง ${r.actual}`), `${this.tc} มีผลไม่ตรง ${f.length} ข้อ`).toEqual([]);
+         |                                                                                                                       ^
+      81 |   }
+      82 | }
+      83 |
+        at Checker.done (/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/support/fixture.ts:80:119)
+        at /root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/07-g9-g11.spec.ts:198:6
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/07-g9-g11-TC-G10-5-G10-ปัด-3ec5f-2-203-69-9507-→-70-0-ไม่แดง/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/.tmp/test-results/07-g9-g11-TC-G10-5-G10-ปัด-3ec5f-2-203-69-9507-→-70-0-ไม่แดง/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/07-g9-g11-TC-G10-5-G10-ปัด-3ec5f-2-203-69-9507-→-70-0-ไม่แดง/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/bughunt/.tmp/test-results/07-g9-g11-TC-G10-5-G10-ปัด-3ec5f-2-203-69-9507-→-70-0-ไม่แดง/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) tests/07-g9-g11.spec.ts:229:1 › TC-G11-2 G11 CSV เป็นของวันที่เลือก · staff1 → 403 ───────────
+
+    Error: TC-G11-2 มีผลไม่ตรง 1 ข้อ
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "CSV วันนี้: แถว U1: คาด 2026-12-18,U1,16,7,9,0,0,0,43.8 · จริง 2026-12-18,U1,16,7,0,9,0,0,43.8",
+    + ]
+
+       at support/fixture.ts:80
+
+      78 |     this.info.attachments.push({ name: 'checks.json', contentType: 'application/json', body: Buffer.from(JSON.stringify(this.rows.map((r) => ({ ...r, label: mask(r.label), expected: mask(r.expected), actual: mask(r.actual) })), null, 1)) });
+      79 |     const f = this.failed;
+    > 80 |     expect(f.map((r) => `${r.label}: คาด ${r.expected} · จริง ${r.actual}`), `${this.tc} มีผลไม่ตรง ${f.length} ข้อ`).toEqual([]);
+         |                                                                                                                       ^
+      81 |   }
+      82 | }
+      83 |
+        at Checker.done (/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/support/fixture.ts:80:119)
+        at /root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/07-g9-g11.spec.ts:250:6
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/07-g9-g11-TC-G11-2-G11-CSV-เป็นของวันที่เลือก-·-staff1-→-403/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/.tmp/test-results/07-g9-g11-TC-G11-2-G11-CSV-เป็นของวันที่เลือก-·-staff1-→-403/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/07-g9-g11-TC-G11-2-G11-CSV-เป็นของวันที่เลือก-·-staff1-→-403/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/bughunt/.tmp/test-results/07-g9-g11-TC-G11-2-G11-CSV-เป็นของวันที่เลือก-·-staff1-→-403/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) tests/09-system.spec.ts:169:1 › TC-NGX-1 contract ของ mock ผ่าน NGINX + ตรวจ API key ─────────
+
+    Error: ENOENT: no such file or directory, open '/root/ai-accounts/plans/bloodcount-d/app/test/e2e/.fixtures/base.jpg'
+
+      171 |   const env = fs.readFileSync(path.join(APP_DIR, '.env'), 'utf8');
+      172 |   const key = (env.match(/^AI_API_KEY=(.*)$/m) || [])[1]?.trim() ?? '';
+    > 173 |   const b64 = fs.readFileSync(path.join(path.resolve(__dirname, '..'), '.fixtures', 'base.jpg')).toString('base64');
+          |                  ^
+      174 |   const script = `(async () => {
+      175 |     const url = 'http://nginx:8080/v1/detect';
+      176 |     const body = JSON.stringify({ image_b64: process.env.IMGB64, filename: 'r11_w2_p1.jpg', model: 'trained', attempt: 1 });
+        at /root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/09-system.spec.ts:173:18
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/09-system-TC-NGX-1-contract-ของ-mock-ผ่าน-NGINX-ตรวจ-API-key/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/.tmp/test-results/09-system-TC-NGX-1-contract-ของ-mock-ผ่าน-NGINX-ตรวจ-API-key/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/09-system-TC-NGX-1-contract-ของ-mock-ผ่าน-NGINX-ตรวจ-API-key/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/bughunt/.tmp/test-results/09-system-TC-NGX-1-contract-ของ-mock-ผ่าน-NGINX-ตรวจ-API-key/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) tests/10-heavy.spec.ts:49:1 › TC-API-3 test API ปิดเมื่อ ENABLE_TEST_API=0 ───────────────────
+
+    Error: P-LOGIN-OK staff1 → HTTP 303
+
+       at support/ui.ts:24
+
+      22 |   await page.context().clearCookies();
+      23 |   const st = await loginFill(page, user, pw);
+    > 24 |   if (st !== 200) throw new Error(`P-LOGIN-OK ${user} → HTTP ${st}`);
+         |                         ^
+      25 |   await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 15_000 });
+      26 |   return new URL(page.url()).pathname;
+      27 | }
+        at login (/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/support/ui.ts:24:25)
+        at /root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/10-heavy.spec.ts:71:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/10-heavy-TC-API-3-test-API-ปิดเมื่อ-ENABLE-TEST-API-0/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/.tmp/test-results/10-heavy-TC-API-3-test-API-ปิดเมื่อ-ENABLE-TEST-API-0/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/10-heavy-TC-API-3-test-API-ปิดเมื่อ-ENABLE-TEST-API-0/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/bughunt/.tmp/test-results/10-heavy-TC-API-3-test-API-ปิดเมื่อ-ENABLE-TEST-API-0/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  16) tests/11-gpu.spec.ts:43:1 › TC-GPU-1 ล็อกการเทรน (train-config · train-log · val-log · model-card) 
+
+    Error: TC-GPU-1 มีผลไม่ตรง 4 ข้อ
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 6
+
+    - Array []
+    + Array [
+    +   "ไฟล์ train/train-config.json (หรือ .gz): คาด มี · จริง ขาด",
+    +   "ไฟล์ train/train-log.csv (หรือ .gz): คาด มี · จริง ขาด",
+    +   "ไฟล์ train/val-log.csv (หรือ .gz): คาด มี · จริง ขาด",
+    +   "ไฟล์ train/model-card.json (หรือ .gz): คาด มี · จริง ขาด",
+    + ]
+
+       at support/fixture.ts:80
+
+      78 |     this.info.attachments.push({ name: 'checks.json', contentType: 'application/json', body: Buffer.from(JSON.stringify(this.rows.map((r) => ({ ...r, label: mask(r.label), expected: mask(r.expected), actual: mask(r.actual) })), null, 1)) });
+      79 |     const f = this.failed;
+    > 80 |     expect(f.map((r) => `${r.label}: คาด ${r.expected} · จริง ${r.actual}`), `${this.tc} มีผลไม่ตรง ${f.length} ข้อ`).toEqual([]);
+         |                                                                                                                       ^
+      81 |   }
+      82 | }
+      83 |
+        at Checker.done (/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/support/fixture.ts:80:119)
+        at finish (/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/11-gpu.spec.ts:40:10)
+        at /root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/11-gpu.spec.ts:63:3
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/11-gpu-TC-GPU-1-ล็อกการเทร-9bb45-log-·-val-log-·-model-card-/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/.tmp/test-results/11-gpu-TC-GPU-1-ล็อกการเทร-9bb45-log-·-val-log-·-model-card-/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/11-gpu-TC-GPU-1-ล็อกการเทร-9bb45-log-·-val-log-·-model-card-/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/bughunt/.tmp/test-results/11-gpu-TC-GPU-1-ล็อกการเทร-9bb45-log-·-val-log-·-model-card-/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  17) tests/11-gpu.spec.ts:66:1 › TC-GPU-2 บริการโมเดลและพอร์ต (serving/nginx.conf · nginx_access.log) 
+
+    Error: TC-GPU-2 มีผลไม่ตรง 2 ข้อ
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "ไฟล์ serving/nginx.conf (หรือ .gz): คาด มี · จริง ขาด",
+    +   "ไฟล์ serving/nginx_access.log (หรือ .gz): คาด มี · จริง ขาด",
+    + ]
+
+       at support/fixture.ts:80
+
+      78 |     this.info.attachments.push({ name: 'checks.json', contentType: 'application/json', body: Buffer.from(JSON.stringify(this.rows.map((r) => ({ ...r, label: mask(r.label), expected: mask(r.expected), actual: mask(r.actual) })), null, 1)) });
+      79 |     const f = this.failed;
+    > 80 |     expect(f.map((r) => `${r.label}: คาด ${r.expected} · จริง ${r.actual}`), `${this.tc} มีผลไม่ตรง ${f.length} ข้อ`).toEqual([]);
+         |                                                                                                                       ^
+      81 |   }
+      82 | }
+      83 |
+        at Checker.done (/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/support/fixture.ts:80:119)
+        at finish (/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/11-gpu.spec.ts:40:10)
+        at /root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/11-gpu.spec.ts:77:3
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/11-gpu-TC-GPU-2-บริการโมเด-01867-nx-conf-·-nginx-access-log-/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/.tmp/test-results/11-gpu-TC-GPU-2-บริการโมเด-01867-nx-conf-·-nginx-access-log-/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/11-gpu-TC-GPU-2-บริการโมเด-01867-nx-conf-·-nginx-access-log-/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/bughunt/.tmp/test-results/11-gpu-TC-GPU-2-บริการโมเด-01867-nx-conf-·-nginx-access-log-/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  18) tests/11-gpu.spec.ts:80:1 › TC-GPU-3 ไฟล์ predictions (ลับ 2 ไฟล์ · validation · manifest · request_id) 
+
+    Error: TC-GPU-3 มีผลไม่ตรง 6 ข้อ
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   "ไฟล์ quality/predictions.jsonl (หรือ .gz): คาด มี · จริง ขาด",
+    +   "ไฟล์ quality/baseline_predictions.jsonl (หรือ .gz): คาด มี · จริง ขาด",
+    +   "ไฟล์ quality/manifest.csv (หรือ .gz): คาด มี · จริง ขาด",
+    +   "ไฟล์ train/val_predictions.jsonl (หรือ .gz): คาด มี · จริง ขาด",
+    +   "ไฟล์ train/split.json (หรือ .gz): คาด มี · จริง ขาด",
+    +   "ไฟล์ serving/nginx_access.log (หรือ .gz): คาด มี · จริง ขาด",
+    + ]
+
+       at support/fixture.ts:80
+
+      78 |     this.info.attachments.push({ name: 'checks.json', contentType: 'application/json', body: Buffer.from(JSON.stringify(this.rows.map((r) => ({ ...r, label: mask(r.label), expected: mask(r.expected), actual: mask(r.actual) })), null, 1)) });
+      79 |     const f = this.failed;
+    > 80 |     expect(f.map((r) => `${r.label}: คาด ${r.expected} · จริง ${r.actual}`), `${this.tc} มีผลไม่ตรง ${f.length} ข้อ`).toEqual([]);
+         |                                                                                                                       ^
+      81 |   }
+      82 | }
+      83 |
+        at Checker.done (/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/support/fixture.ts:80:119)
+        at finish (/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/11-gpu.spec.ts:40:10)
+        at /root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/11-gpu.spec.ts:113:3
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/11-gpu-TC-GPU-3-ไฟล์-predi-1ed8d-on-·-manifest-·-request-id-/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/.tmp/test-results/11-gpu-TC-GPU-3-ไฟล์-predi-1ed8d-on-·-manifest-·-request-id-/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/11-gpu-TC-GPU-3-ไฟล์-predi-1ed8d-on-·-manifest-·-request-id-/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/bughunt/.tmp/test-results/11-gpu-TC-GPU-3-ไฟล์-predi-1ed8d-on-·-manifest-·-request-id-/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  19) tests/11-gpu.spec.ts:116:1 › TC-GPU-4 loadgen และ summary (นิยาม hw_checker) ─────────────────
+
+    Error: TC-GPU-4 มีผลไม่ตรง 2 ข้อ
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "ไฟล์ serving/loadgen_raw.jsonl (หรือ .gz): คาด มี · จริง ขาด",
+    +   "ไฟล์ serving/summary.json (หรือ .gz): คาด มี · จริง ขาด",
+    + ]
+
+       at support/fixture.ts:80
+
+      78 |     this.info.attachments.push({ name: 'checks.json', contentType: 'application/json', body: Buffer.from(JSON.stringify(this.rows.map((r) => ({ ...r, label: mask(r.label), expected: mask(r.expected), actual: mask(r.actual) })), null, 1)) });
+      79 |     const f = this.failed;
+    > 80 |     expect(f.map((r) => `${r.label}: คาด ${r.expected} · จริง ${r.actual}`), `${this.tc} มีผลไม่ตรง ${f.length} ข้อ`).toEqual([]);
+         |                                                                                                                       ^
+      81 |   }
+      82 | }
+      83 |
+        at Checker.done (/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/support/fixture.ts:80:119)
+        at finish (/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/11-gpu.spec.ts:40:10)
+        at /root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/11-gpu.spec.ts:146:3
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/11-gpu-TC-GPU-4-loadgen-และ-summary-นิยาม-hw-checker-/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/.tmp/test-results/11-gpu-TC-GPU-4-loadgen-และ-summary-นิยาม-hw-checker-/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/bughunt/.tmp/test-results/11-gpu-TC-GPU-4-loadgen-และ-summary-นิยาม-hw-checker-/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/bughunt/.tmp/test-results/11-gpu-TC-GPU-4-loadgen-และ-summary-นิยาม-hw-checker-/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  19 failed
+    tests/02-status.spec.ts:55:3 › TC-R1-2 R1 wbc = 2 (เท่ากับเส้น 2) → WARN · r11_w2_p1.jpg ───────
+    tests/02-status.spec.ts:55:3 › TC-R3-2 R3 rbc = 5 (เท่ากับเส้น 5) → WARN · r5_w1_p1.jpg ────────
+    tests/02-status.spec.ts:69:3 › TC-MOCK-2 ชื่อมีข้อความต่อท้าย → WARN 11/2/1 · r11_w2_p1_a.jpg ──
+    tests/02-status.spec.ts:83:1 › TC-SWEEP-1 กวาดค่าขอบ 27 ไฟล์ของ TEST-DATA §2 ในชุดเดียว ────────
+    tests/03-g1-g3.spec.ts:201:1 › TC-G3-3 G3 ชุดด่วน 6 ไฟล์ → 400 rule G3 ทั้งชุด ─────────────────
+    tests/04-g4-g5.spec.ts:78:1 › TC-G5-1 G5 fail2 ล้ม 2 ครั้ง ครั้งที่ 3 สำเร็จ · รายการอื่นได้ผลครบ 
+    tests/07-g9-g11.spec.ts:57:1 › TC-G9-3 G9 ปัดครึ่งขึ้น 43.75 → 43.8 · แดง ──────────────────────
+    tests/07-g9-g11.spec.ts:86:1 › TC-G9-5 G9 แยกหน่วย + การปัด 6.25 → 6.3 · 66.67 → 66.7 ──────────
+    tests/07-g9-g11.spec.ts:142:1 › TC-G10-1 G10 69.9 → แดง (51/73) ────────────────────────────────
+    tests/07-g9-g11.spec.ts:162:1 › TC-G10-3 G10 70.1 → ไม่แดง (47/67) ─────────────────────────────
+    tests/07-g9-g11.spec.ts:172:1 › TC-G10-4 G10 แดงหายเมื่อแก้ผล WARN → OK: 69.9 red → 71.2 none ──
+    tests/07-g9-g11.spec.ts:191:1 › TC-G10-5 G10 ปัดก่อนเทียบเกณฑ์: 142/203 = 69.9507 → 70.0 ไม่แดง 
+    tests/07-g9-g11.spec.ts:229:1 › TC-G11-2 G11 CSV เป็นของวันที่เลือก · staff1 → 403 ─────────────
+    tests/09-system.spec.ts:169:1 › TC-NGX-1 contract ของ mock ผ่าน NGINX + ตรวจ API key ───────────
+    tests/10-heavy.spec.ts:49:1 › TC-API-3 test API ปิดเมื่อ ENABLE_TEST_API=0 ─────────────────────
+    tests/11-gpu.spec.ts:43:1 › TC-GPU-1 ล็อกการเทรน (train-config · train-log · val-log · model-card) 
+    tests/11-gpu.spec.ts:66:1 › TC-GPU-2 บริการโมเดลและพอร์ต (serving/nginx.conf · nginx_access.log) 
+    tests/11-gpu.spec.ts:80:1 › TC-GPU-3 ไฟล์ predictions (ลับ 2 ไฟล์ · validation · manifest · request_id) 
+    tests/11-gpu.spec.ts:116:1 › TC-GPU-4 loadgen และ summary (นิยาม hw_checker) ───────────────────
+  81 passed (14.8m)
+exit=1

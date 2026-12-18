@@ -1,0 +1,1307 @@
+{
+ "summary": {
+  "resultsFile": "test/evidence/run/results.json",
+  "startTime": "2026-12-18T01:59:00.206Z",
+  "durationSec": 940.9,
+  "total": 100,
+  "passed": 96,
+  "failed": 4,
+  "EC1": "20/20",
+  "EC2": "57/57",
+  "EC3_all": "96/100",
+  "EC3_P1": "83/83",
+  "mock96": "96/96",
+  "gpu": "0/4",
+  "gif": {
+   "planTCs": 100,
+   "gifs": 100,
+   "allOk": 100,
+   "missing": [],
+   "bad": [],
+   "extraFiles": [],
+   "totalBytes": 35784180,
+   "totalMB": 34.13,
+   "totalOk": true,
+   "maxBytes": 936429,
+   "maxSeconds": 19.5
+  },
+  "failedList": [
+   {
+    "tc": "TC-GPU-1",
+    "st": "ไม่ผ่าน (รอตรวจ-GPU)",
+    "detail": "ขาดไฟล์: train/train-config.json, train/train-log.csv, train/val-log.csv, train/model-card.json"
+   },
+   {
+    "tc": "TC-GPU-2",
+    "st": "ไม่ผ่าน (รอตรวจ-GPU)",
+    "detail": "ขาดไฟล์: serving/nginx.conf, serving/nginx_access.log"
+   },
+   {
+    "tc": "TC-GPU-3",
+    "st": "ไม่ผ่าน (รอตรวจ-GPU)",
+    "detail": "ขาดไฟล์: quality/predictions.jsonl, quality/baseline_predictions.jsonl, quality/manifest.csv, train/val_predictions.jsonl, train/split.json, serving/nginx_access.log"
+   },
+   {
+    "tc": "TC-GPU-4",
+    "st": "ไม่ผ่าน (รอตรวจ-GPU)",
+    "detail": "ขาดไฟล์: serving/loadgen_raw.jsonl, serving/summary.json"
+   }
+  ]
+ },
+ "rows": [
+  {
+   "tc": "TC-R1-1",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.2,
+   "gif": "evidence/gif/TC-R1-1.gif",
+   "gifKB": 260,
+   "gifSec": 5.5,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-R1-2",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.3,
+   "gif": "evidence/gif/TC-R1-2.gif",
+   "gifKB": 271,
+   "gifSec": 5.5,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-R1-3",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.4,
+   "gif": "evidence/gif/TC-R1-3.gif",
+   "gifKB": 277,
+   "gifSec": 6.8,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-R1-4",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.2,
+   "gif": "evidence/gif/TC-R1-4.gif",
+   "gifKB": 236,
+   "gifSec": 5.3,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-R2-1",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.2,
+   "gif": "evidence/gif/TC-R2-1.gif",
+   "gifKB": 268,
+   "gifSec": 5.4,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-R2-2",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.3,
+   "gif": "evidence/gif/TC-R2-2.gif",
+   "gifKB": 249,
+   "gifSec": 5.4,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-R2-3",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.2,
+   "gif": "evidence/gif/TC-R2-3.gif",
+   "gifKB": 252,
+   "gifSec": 5.3,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-R3-1",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.2,
+   "gif": "evidence/gif/TC-R3-1.gif",
+   "gifKB": 241,
+   "gifSec": 5.4,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-R3-2",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.2,
+   "gif": "evidence/gif/TC-R3-2.gif",
+   "gifKB": 246,
+   "gifSec": 5.3,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-R3-3",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.2,
+   "gif": "evidence/gif/TC-R3-3.gif",
+   "gifKB": 235,
+   "gifSec": 5.3,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-R3-4",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.2,
+   "gif": "evidence/gif/TC-R3-4.gif",
+   "gifKB": 236,
+   "gifSec": 5.3,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-R3-5",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.2,
+   "gif": "evidence/gif/TC-R3-5.gif",
+   "gifKB": 233,
+   "gifSec": 5.3,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-R3-6",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.2,
+   "gif": "evidence/gif/TC-R3-6.gif",
+   "gifKB": 252,
+   "gifSec": 5.2,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-R4-1",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.3,
+   "gif": "evidence/gif/TC-R4-1.gif",
+   "gifKB": 266,
+   "gifSec": 5.5,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-R4-2",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.2,
+   "gif": "evidence/gif/TC-R4-2.gif",
+   "gifKB": 269,
+   "gifSec": 5.5,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-R4-3",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.2,
+   "gif": "evidence/gif/TC-R4-3.gif",
+   "gifKB": 280,
+   "gifSec": 5.4,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-R4-4",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.2,
+   "gif": "evidence/gif/TC-R4-4.gif",
+   "gifKB": 288,
+   "gifSec": 5.4,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-R4-5",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.2,
+   "gif": "evidence/gif/TC-R4-5.gif",
+   "gifKB": 225,
+   "gifSec": 5.3,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-PRI-1",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.2,
+   "gif": "evidence/gif/TC-PRI-1.gif",
+   "gifKB": 270,
+   "gifSec": 5.5,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-MOCK-1",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.1,
+   "gif": "evidence/gif/TC-MOCK-1.gif",
+   "gifKB": 219,
+   "gifSec": 5.3,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-R4-6",
+   "prio": "P2",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.2,
+   "gif": "evidence/gif/TC-R4-6.gif",
+   "gifKB": 235,
+   "gifSec": 5.4,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G7-1",
+   "prio": "P2",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.2,
+   "gif": "evidence/gif/TC-G7-1.gif",
+   "gifKB": 270,
+   "gifSec": 5.5,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G7-2",
+   "prio": "P2",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.2,
+   "gif": "evidence/gif/TC-G7-2.gif",
+   "gifKB": 233,
+   "gifSec": 5.3,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G7-3",
+   "prio": "P2",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.2,
+   "gif": "evidence/gif/TC-G7-3.gif",
+   "gifKB": 266,
+   "gifSec": 5.5,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G7-4",
+   "prio": "P2",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.3,
+   "gif": "evidence/gif/TC-G7-4.gif",
+   "gifKB": 237,
+   "gifSec": 5.2,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-MOCK-2",
+   "prio": "P2",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.3,
+   "gif": "evidence/gif/TC-MOCK-2.gif",
+   "gifKB": 237,
+   "gifSec": 5.3,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-MOCK-3",
+   "prio": "P2",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.2,
+   "gif": "evidence/gif/TC-MOCK-3.gif",
+   "gifKB": 251,
+   "gifSec": 5.3,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-ANS-1",
+   "prio": "P2",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.4,
+   "gif": "evidence/gif/TC-ANS-1.gif",
+   "gifKB": 297,
+   "gifSec": 5.8,
+   "detail": "",
+   "notes": [
+    "ข้อจำกัด L-10 (PR-8): ควบคุมคำตอบ mock ไม่ได้ (answer ของ mock = ผลนับ ≥ 0.25) → แยก \"นับเอง\" กับ \"คัดลอก answer\" ไม่ได้ · ไม่ได้ทดสอบ conf 0.2499/0.2500/0.2501"
+   ]
+  },
+  {
+   "tc": "TC-G1-1",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 6.6,
+   "gif": "evidence/gif/TC-G1-1.gif",
+   "gifKB": 433,
+   "gifSec": 6.9,
+   "detail": "",
+   "notes": [
+    "t0 (คลิกส่ง) / t1 (ครบ 30): 2026-12-18T02:02:08.667Z / 2026-12-18T02:02:10.890Z · 2223 ms"
+   ]
+  },
+  {
+   "tc": "TC-G1-2",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 7,
+   "gif": "evidence/gif/TC-G1-2.gif",
+   "gifKB": 290,
+   "gifSec": 6.8,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G1-3",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 6.4,
+   "gif": "evidence/gif/TC-G1-3.gif",
+   "gifKB": 281,
+   "gifSec": 6.1,
+   "detail": "",
+   "notes": [
+    "UI ส่งคำขอถึงเซิร์ฟเวอร์: HTTP 400"
+   ]
+  },
+  {
+   "tc": "TC-G1-4",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.8,
+   "gif": "evidence/gif/TC-G1-4.gif",
+   "gifKB": 313,
+   "gifSec": 7.1,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G1-5",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 6.5,
+   "gif": "evidence/gif/TC-G1-5.gif",
+   "gifKB": 428,
+   "gifSec": 7.1,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G2-1",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 7.4,
+   "gif": "evidence/gif/TC-G2-1.gif",
+   "gifKB": 290,
+   "gifSec": 7.7,
+   "detail": "",
+   "notes": [
+    "ขนาดไฟล์ (ไบต์): r11_w1_p1_5mb.jpg = 5242880"
+   ]
+  },
+  {
+   "tc": "TC-G2-2",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 7.8,
+   "gif": "evidence/gif/TC-G2-2.gif",
+   "gifKB": 297,
+   "gifSec": 7.8,
+   "detail": "",
+   "notes": [
+    "ขนาดไฟล์ (ไบต์): r11_w1_p1_5mb1.jpg = 5242881"
+   ]
+  },
+  {
+   "tc": "TC-G2-3",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 7.3,
+   "gif": "evidence/gif/TC-G2-3.gif",
+   "gifKB": 285,
+   "gifSec": 7.8,
+   "detail": "",
+   "notes": [
+    "ขนาดไฟล์ (ไบต์): r11_w1_p1_4mb.jpg = 5242879"
+   ]
+  },
+  {
+   "tc": "TC-G2-4",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 6.8,
+   "gif": "evidence/gif/TC-G2-4.gif",
+   "gifKB": 294,
+   "gifSec": 6.8,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G2-5",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 6.8,
+   "gif": "evidence/gif/TC-G2-5.gif",
+   "gifKB": 298,
+   "gifSec": 6.8,
+   "detail": "",
+   "notes": [
+    "fake.jpg 3 ไบต์แรก: 746869"
+   ]
+  },
+  {
+   "tc": "TC-G3-1",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.3,
+   "gif": "evidence/gif/TC-G3-1.gif",
+   "gifKB": 292,
+   "gifSec": 5.4,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G3-2",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.2,
+   "gif": "evidence/gif/TC-G3-2.gif",
+   "gifKB": 304,
+   "gifSec": 5.3,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G3-3",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 6.9,
+   "gif": "evidence/gif/TC-G3-3.gif",
+   "gifKB": 325,
+   "gifSec": 7,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G3-4",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.2,
+   "gif": "evidence/gif/TC-G3-4.gif",
+   "gifKB": 281,
+   "gifSec": 5.1,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G4-1",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 10.3,
+   "gif": "evidence/gif/TC-G4-1.gif",
+   "gifKB": 662,
+   "gifSec": 10.9,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G4-2",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 7.4,
+   "gif": "evidence/gif/TC-G4-2.gif",
+   "gifKB": 535,
+   "gifSec": 8.1,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G4-3",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 7.4,
+   "gif": "evidence/gif/TC-G4-3.gif",
+   "gifKB": 500,
+   "gifSec": 7.8,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G5-1",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 7.5,
+   "gif": "evidence/gif/TC-G5-1.gif",
+   "gifKB": 356,
+   "gifSec": 7.8,
+   "detail": "",
+   "notes": [
+    "เวลาเริ่มส่ง → fail2 สถานะสุดท้าย (ms · ไม่ใช้ตัดสิน · PR-7): 2026-12-18T02:04:04.874Z → 2026-12-18T02:04:07.471Z · 2597 ms",
+    "ข้อจำกัด L-2: ไม่ได้วัด timeout 59/60/61 วินาที (OPEN-1)"
+   ]
+  },
+  {
+   "tc": "TC-G5-2",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 14.4,
+   "gif": "evidence/gif/TC-G5-2.gif",
+   "gifKB": 659,
+   "gifSec": 14.7,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G5-3",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 10.7,
+   "gif": "evidence/gif/TC-G5-3.gif",
+   "gifKB": 513,
+   "gifSec": 11.1,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G6-1",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 7.7,
+   "gif": "evidence/gif/TC-G6-1.gif",
+   "gifKB": 392,
+   "gifSec": 6.9,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G6-2",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 7.7,
+   "gif": "evidence/gif/TC-G6-2.gif",
+   "gifKB": 385,
+   "gifSec": 6.8,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G6-3",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 8.7,
+   "gif": "evidence/gif/TC-G6-3.gif",
+   "gifKB": 432,
+   "gifSec": 7.7,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G6-4",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.3,
+   "gif": "evidence/gif/TC-G6-4.gif",
+   "gifKB": 72,
+   "gifSec": 3.9,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G6-5",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 26.9,
+   "gif": "evidence/gif/TC-G6-5.gif",
+   "gifKB": 760,
+   "gifSec": 19.5,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G8-1",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 8.3,
+   "gif": "evidence/gif/TC-G8-1.gif",
+   "gifKB": 581,
+   "gifSec": 7.9,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G8-2",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 7.8,
+   "gif": "evidence/gif/TC-G8-2.gif",
+   "gifKB": 456,
+   "gifSec": 8.7,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G8-3",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 7.7,
+   "gif": "evidence/gif/TC-G8-3.gif",
+   "gifKB": 388,
+   "gifSec": 8.4,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G8-4",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 7.7,
+   "gif": "evidence/gif/TC-G8-4.gif",
+   "gifKB": 383,
+   "gifSec": 8.4,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G8-5",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 8.4,
+   "gif": "evidence/gif/TC-G8-5.gif",
+   "gifKB": 593,
+   "gifSec": 8,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G8-6",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 7.6,
+   "gif": "evidence/gif/TC-G8-6.gif",
+   "gifKB": 458,
+   "gifSec": 7.2,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G8-7",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 10.5,
+   "gif": "evidence/gif/TC-G8-7.gif",
+   "gifKB": 776,
+   "gifSec": 11.2,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G8-8",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 10.5,
+   "gif": "evidence/gif/TC-G8-8.gif",
+   "gifKB": 737,
+   "gifSec": 11.1,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G9-1",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 8.3,
+   "gif": "evidence/gif/TC-G9-1.gif",
+   "gifKB": 305,
+   "gifSec": 5.2,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G9-2",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.7,
+   "gif": "evidence/gif/TC-G9-2.gif",
+   "gifKB": 254,
+   "gifSec": 5.1,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G9-3",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.8,
+   "gif": "evidence/gif/TC-G9-3.gif",
+   "gifKB": 268,
+   "gifSec": 5.3,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G9-4",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 7.8,
+   "gif": "evidence/gif/TC-G9-4.gif",
+   "gifKB": 494,
+   "gifSec": 7.3,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G9-5",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 6.8,
+   "gif": "evidence/gif/TC-G9-5.gif",
+   "gifKB": 284,
+   "gifSec": 5.3,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G9-6",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 7.7,
+   "gif": "evidence/gif/TC-G9-6.gif",
+   "gifKB": 361,
+   "gifSec": 6.9,
+   "detail": "",
+   "notes": [
+    "เวลาส่งจริง (UTC): 2026-12-18T02:06:49.569Z · 2026-12-18T02:06:49.569Z · 2026-12-18T02:06:49.569Z",
+    "ขอบวัน 17:00:00 UTC: ขอบวันยังไม่ถูกพิสูจน์ (ไม่ได้ส่งคร่อม 17:00:00 UTC · L-1)"
+   ]
+  },
+  {
+   "tc": "TC-G9-7",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 7,
+   "gif": "evidence/gif/TC-G9-7.gif",
+   "gifKB": 325,
+   "gifSec": 7,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G10-1",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 8.3,
+   "gif": "evidence/gif/TC-G10-1.gif",
+   "gifKB": 244,
+   "gifSec": 5.3,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G10-2",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.9,
+   "gif": "evidence/gif/TC-G10-2.gif",
+   "gifKB": 310,
+   "gifSec": 5.2,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G10-3",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 7.7,
+   "gif": "evidence/gif/TC-G10-3.gif",
+   "gifKB": 306,
+   "gifSec": 5.5,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G10-4",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 11.9,
+   "gif": "evidence/gif/TC-G10-4.gif",
+   "gifKB": 822,
+   "gifSec": 8.6,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G10-5",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 11.6,
+   "gif": "evidence/gif/TC-G10-5.gif",
+   "gifKB": 284,
+   "gifSec": 5.4,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G11-1",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 9.2,
+   "gif": "evidence/gif/TC-G11-1.gif",
+   "gifKB": 377,
+   "gifSec": 5,
+   "detail": "",
+   "notes": [
+    "CSV: date,unit,total,ok,warn,alert,invalid,error,ok_rate\n2026-12-18,U1,17,7,0,3,5,2,70.0\n2026-12-18,U2,0,0,0,0,0,0,NA"
+   ]
+  },
+  {
+   "tc": "TC-G11-2",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 8.3,
+   "gif": "evidence/gif/TC-G11-2.gif",
+   "gifKB": 456,
+   "gifSec": 7.4,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G12-1",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 8,
+   "gif": "evidence/gif/TC-G12-1.gif",
+   "gifKB": 412,
+   "gifSec": 8.2,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G12-2",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 9.6,
+   "gif": "evidence/gif/TC-G12-2.gif",
+   "gifKB": 347,
+   "gifSec": 8.8,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G12-3",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 6.5,
+   "gif": "evidence/gif/TC-G12-3.gif",
+   "gifKB": 228,
+   "gifSec": 6.1,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G12-4",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 10.1,
+   "gif": "evidence/gif/TC-G12-4.gif",
+   "gifKB": 310,
+   "gifSec": 7.8,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-G12-5",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 7.9,
+   "gif": "evidence/gif/TC-G12-5.gif",
+   "gifKB": 191,
+   "gifSec": 6.3,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-AUTH-1",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 8.4,
+   "gif": "evidence/gif/TC-AUTH-1.gif",
+   "gifKB": 519,
+   "gifSec": 8,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-AUTH-2",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 5.8,
+   "gif": "evidence/gif/TC-AUTH-2.gif",
+   "gifKB": 211,
+   "gifSec": 5.7,
+   "detail": "",
+   "notes": [
+    "staff1: API POST /api/auth/login (ค่าจริง): 401 {\"ok\":false,\"error\":\"ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง\"}",
+    "nobody: API POST /api/auth/login (ค่าจริง): 401 {\"ok\":false,\"error\":\"ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง\"}"
+   ]
+  },
+  {
+   "tc": "TC-SUB-1",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 10,
+   "gif": "evidence/gif/TC-SUB-1.gif",
+   "gifKB": 542,
+   "gifSec": 10,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-RES-1",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 7.8,
+   "gif": "evidence/gif/TC-RES-1.gif",
+   "gifKB": 384,
+   "gifSec": 7.6,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-RES-2",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 18.7,
+   "gif": "evidence/gif/TC-RES-2.gif",
+   "gifKB": 586,
+   "gifSec": 6.9,
+   "detail": "",
+   "notes": [
+    "load event (ms · แสดงอย่างเดียว): 721"
+   ]
+  },
+  {
+   "tc": "TC-TEL-1",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 10.4,
+   "gif": "evidence/gif/TC-TEL-1.gif",
+   "gifKB": 362,
+   "gifSec": 9.1,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-LB-1",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 10.9,
+   "gif": "evidence/gif/TC-LB-1.gif",
+   "gifKB": 646,
+   "gifSec": 11,
+   "detail": "",
+   "notes": [
+    "ตัวอย่างบรรทัดล็อก: 2deb9a556328413d28a3cdbd76500d1b|1797559759.500|172.18.0.4:8101|0.206|0.205|200|POST|/v1/detect|hw-41a-ycbr98"
+   ]
+  },
+  {
+   "tc": "TC-FO-1",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 23.3,
+   "gif": "evidence/gif/TC-FO-1.gif",
+   "gifKB": 636,
+   "gifSec": 11.4,
+   "detail": "",
+   "notes": [
+    "ส่ง → ครบ 20 (ms): 3392",
+    "แถวที่ลองผ่าน :8201 ก่อน (รายการใน data-upstream): 4",
+    "upstream-row: :8201 down 0 · :8101 up 20"
+   ]
+  },
+  {
+   "tc": "TC-FO-2",
+   "prio": "P2",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 36.6,
+   "gif": "evidence/gif/TC-FO-2.gif",
+   "gifKB": 914,
+   "gifSec": 19.5,
+   "detail": "",
+   "notes": [
+    "ก่อนเริ่ม mock-ai-1 ใหม่: :8201 down 0 · :8101 up 20",
+    "ก่อนส่งงาน :8201 (state · count): down · 0"
+   ]
+  },
+  {
+   "tc": "TC-STAMP-1",
+   "prio": "P2",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 8,
+   "gif": "evidence/gif/TC-STAMP-1.gif",
+   "gifKB": 474,
+   "gifSec": 7.9,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-API-1",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 4.3,
+   "gif": "evidence/gif/TC-API-1.gif",
+   "gifKB": 28,
+   "gifSec": 5.1,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-API-2",
+   "prio": "P2",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 9.6,
+   "gif": "evidence/gif/TC-API-2.gif",
+   "gifKB": 397,
+   "gifSec": 9.4,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-API-3",
+   "prio": "P2",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 21,
+   "gif": "evidence/gif/TC-API-3.gif",
+   "gifKB": 381,
+   "gifSec": 12.4,
+   "detail": "",
+   "notes": [
+    "สร้าง web ใหม่ (ENABLE_TEST_API=0) · health 200 หลัง (ms): 3995"
+   ]
+  },
+  {
+   "tc": "TC-NGX-1",
+   "prio": "P2",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 6,
+   "gif": "evidence/gif/TC-NGX-1.gif",
+   "gifKB": 163,
+   "gifSec": 4,
+   "detail": "",
+   "notes": [
+    "วิธีเรียก (L-8): web: node",
+    "ข้อจำกัด (PR-8 · L-10): พิสูจน์ contract ของ mock เท่านั้น ไม่แยก \"เว็บนับเอง\" กับ \"คัดลอก answer\""
+   ]
+  },
+  {
+   "tc": "TC-SWEEP-1",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 7.8,
+   "gif": "evidence/gif/TC-SWEEP-1.gif",
+   "gifKB": 511,
+   "gifSec": 8.3,
+   "detail": "",
+   "notes": []
+  },
+  {
+   "tc": "TC-BOOT-1",
+   "prio": "P1",
+   "status": "passed",
+   "st": "ผ่าน",
+   "seconds": 4,
+   "gif": "evidence/gif/TC-BOOT-1.gif",
+   "gifKB": 170,
+   "gifSec": 3.5,
+   "detail": "",
+   "notes": [
+    "เวลาคำสั่ง up --build (s): 10.654",
+    "BUG_MODE (.env): 0",
+    ".env: .env == .env.example (ไม่ต้องคัดลอก)",
+    "วัดเมื่อ: 2026-12-18T01:28:13.314Z"
+   ]
+  },
+  {
+   "tc": "TC-GPU-1",
+   "prio": "P3",
+   "status": "failed",
+   "st": "ไม่ผ่าน (รอตรวจ-GPU)",
+   "seconds": 4,
+   "gif": "evidence/gif/TC-GPU-1.gif",
+   "gifKB": 49,
+   "gifSec": 5.1,
+   "detail": "ขาดไฟล์: train/train-config.json, train/train-log.csv, train/val-log.csv, train/model-card.json",
+   "notes": [
+    "สถานะ: รอตรวจ-GPU · RESULTS_DIR=/root/ai-accounts/plans/bloodcount-d/results (ไม่มีโฟลเดอร์) · ขาด 4/4 ไฟล์ · ยอดจริง: มี 0 ไฟล์"
+   ]
+  },
+  {
+   "tc": "TC-GPU-2",
+   "prio": "P3",
+   "status": "failed",
+   "st": "ไม่ผ่าน (รอตรวจ-GPU)",
+   "seconds": 4.4,
+   "gif": "evidence/gif/TC-GPU-2.gif",
+   "gifKB": 43,
+   "gifSec": 5.2,
+   "detail": "ขาดไฟล์: serving/nginx.conf, serving/nginx_access.log",
+   "notes": [
+    "สถานะ: รอตรวจ-GPU · RESULTS_DIR=/root/ai-accounts/plans/bloodcount-d/results (ไม่มีโฟลเดอร์) · ขาด 2/2 ไฟล์ · ยอดจริง: มี 0 ไฟล์"
+   ]
+  },
+  {
+   "tc": "TC-GPU-3",
+   "prio": "P3",
+   "status": "failed",
+   "st": "ไม่ผ่าน (รอตรวจ-GPU)",
+   "seconds": 4.2,
+   "gif": "evidence/gif/TC-GPU-3.gif",
+   "gifKB": 124,
+   "gifSec": 5.1,
+   "detail": "ขาดไฟล์: quality/predictions.jsonl, quality/baseline_predictions.jsonl, quality/manifest.csv, train/val_predictions.jsonl, train/split.json, serving/nginx_access.log",
+   "notes": [
+    "สถานะ: รอตรวจ-GPU · RESULTS_DIR=/root/ai-accounts/plans/bloodcount-d/results (ไม่มีโฟลเดอร์) · ขาด 6/6 ไฟล์ · ยอดจริง: มี 0 ไฟล์"
+   ]
+  },
+  {
+   "tc": "TC-GPU-4",
+   "prio": "P3",
+   "status": "failed",
+   "st": "ไม่ผ่าน (รอตรวจ-GPU)",
+   "seconds": 4,
+   "gif": "evidence/gif/TC-GPU-4.gif",
+   "gifKB": 77,
+   "gifSec": 5.1,
+   "detail": "ขาดไฟล์: serving/loadgen_raw.jsonl, serving/summary.json",
+   "notes": [
+    "สถานะ: รอตรวจ-GPU · RESULTS_DIR=/root/ai-accounts/plans/bloodcount-d/results (ไม่มีโฟลเดอร์) · ขาด 2/2 ไฟล์ · ยอดจริง: มี 0 ไฟล์"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+  "command": "docker compose up -d --build",
+  "port": 3430,
+  "exit_code": 0,
+  "t_cmd_start": 1797561037678,
+  "t_cmd_end": 1797561048141,
+  "t_health200": 1797561050296,
+  "cmd_seconds": 10.463,
+  "health_after_cmd_seconds": 2.155,
+  "health_body": "{\"status\":\"ok\"}",
+  "services": [
+    "db",
+    "mock-ai-0",
+    "mock-ai-1",
+    "nginx",
+    "web"
+  ],
+  "states": [
+    "db=running",
+    "mock-ai-0=running",
+    "mock-ai-1=running",
+    "nginx=running",
+    "web=running"
+  ],
+  "env_note": ".env ต่างจาก .env.example (ไม่เขียนทับ · ตรวจ BUG_MODE ด้านล่าง)",
+  "bug_mode": "1",
+  "measured_at": "2026-12-18T02:30:50.795Z"
+}

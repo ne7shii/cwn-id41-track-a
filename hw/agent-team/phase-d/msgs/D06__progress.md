@@ -1,0 +1,5 @@
+- 2026-12-18 09:30:37 เริ่ม: ตั้ง BUG_MODE=1 · fresh-up (BOOT_JSON→bughunt) · up bcd · รัน e2e ทั้งชุด → test/evidence/bughunt/
+- 2026-12-18 09:31:12 ระบบ BUG_MODE=1 up (printenv=1) · เริ่มรัน playwright
+- 2026-12-18 09:35:14 กำลังรัน: ไม่ผ่านแล้ว TC-R1-2 TC-R3-2 TC-MOCK-2 TC-SWEEP-1
+- 2026-12-18 09:47:45 รันเสร็จ 81/100 · รันซ้ำ NGX-1/API-3 ผ่าน · คืน BUG_MODE=0 + down -v · กำลังเขียน BUG-HUNT.md
+- 2026-12-18 09:49:19 เสร็จ: เขียน test/BUG-HUNT.md · จับได้ 3/3 (R1 TC-R1-2 · R3 TC-R3-2 · G3 TC-G3-3)

@@ -1,0 +1,15 @@
+{
+  "name": "bloodcount-e2e",
+  "private": true,
+  "version": "1.0.0",
+  "description": "BloodCount D4 · Playwright ทุก Test Case ใน test/TEST-PLAN.md (black-box) + GIF",
+  "scripts": {
+    "test": "playwright test",
+    "test:fresh-up": "bash scripts/fresh-up.sh",
+    "gif:check": "node scripts/check-gifs.mjs",
+    "report": "node scripts/make-report.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0"
+  }
+}

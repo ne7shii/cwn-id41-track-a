@@ -1,0 +1,186 @@
+ Image app-nginx Building 
+ Image app-mock-ai-0 Building 
+ Image app-mock-ai-1 Building 
+ Image app-web Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.90kB done
+#1 DONE 0.0s
+
+#2 [web internal] load build definition from Dockerfile
+#2 transferring dockerfile: 264B 0.0s done
+#2 DONE 0.0s
+
+#3 [mock-ai-1 internal] load build definition from Dockerfile
+#3 transferring dockerfile: 238B done
+#3 DONE 0.0s
+
+#4 [nginx internal] load build definition from Dockerfile
+#4 transferring dockerfile: 189B done
+#4 DONE 0.1s
+
+#5 [mock-ai-1 internal] load metadata for docker.io/library/python:3.12-slim
+#5 DONE 0.1s
+
+#6 [nginx internal] load metadata for docker.io/library/nginx:1.27-alpine
+#6 DONE 0.1s
+
+#7 [mock-ai-1 internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8 [nginx internal] load .dockerignore
+#8 transferring context: 2B done
+#8 DONE 0.0s
+
+#9 [nginx internal] load build context
+#9 transferring context: 1.90kB done
+#9 DONE 0.0s
+
+#10 [mock-ai-0 internal] load build context
+#10 transferring context: 4.52kB done
+#10 DONE 0.0s
+
+#11 [nginx 1/3] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+#11 resolve docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 0.1s done
+#11 DONE 0.1s
+
+#12 [mock-ai-0 1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#12 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#12 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.1s done
+#12 DONE 0.1s
+
+#13 [nginx 2/3] WORKDIR /etc/nginx
+#13 CACHED
+
+#14 [nginx 3/3] COPY . ./
+#14 CACHED
+
+#15 [mock-ai-0 2/5] WORKDIR /app
+#15 CACHED
+
+#16 [mock-ai-0 3/5] COPY requirements.txt ./
+#16 CACHED
+
+#17 [mock-ai-0 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#17 CACHED
+
+#18 [mock-ai-0 5/5] COPY . ./
+#18 CACHED
+
+#19 [nginx] exporting to image
+#19 exporting layers done
+#19 exporting manifest sha256:36856e11572dc488bdf96f66f780dfd9fb19110e16356ae6d26cec6644b4b462 done
+#19 exporting config sha256:85a068532908e06ae2cabc20e3c1d97ea948a365ee427c36a4d35bcaecaf242e 0.0s done
+#19 exporting attestation manifest sha256:4213a777745d3ca09f1e0d2247d85f19a2c1afb8b01fbb1618177e77879bcf24
+#19 exporting attestation manifest sha256:4213a777745d3ca09f1e0d2247d85f19a2c1afb8b01fbb1618177e77879bcf24 0.1s done
+#19 exporting manifest list sha256:a732de3f268e67eef46d4ddb70775fe59d40880f06ddcaa4cd195ccd622ed935 0.1s done
+#19 naming to docker.io/library/app-nginx:latest
+#19 naming to docker.io/library/app-nginx:latest 0.0s done
+#19 unpacking to docker.io/library/app-nginx:latest 0.0s done
+#19 DONE 0.3s
+
+#20 [mock-ai-0] exporting to image
+#20 exporting layers done
+#20 exporting manifest sha256:6c02f2eaf1e8f7eea856c2f63fdc148841c08660590afe8b1778ad75cd777ce0 done
+#20 exporting config sha256:d07847a808dc60978bb09f07770229d632ef14cbc7aa3dcf16eeebfa0238f7d6 done
+#20 exporting attestation manifest sha256:1997490ac5d5a8e22bfb17dc32ae723730e2fe9e2d133f0667429e704b608933 0.1s done
+#20 exporting manifest list sha256:9933eacaa38e5652c708a52e89feb2c7bf3eac40462ccb3a469dbe37f2d818e4 0.1s done
+#20 naming to docker.io/library/app-mock-ai-0:latest 0.0s done
+#20 unpacking to docker.io/library/app-mock-ai-0:latest 0.0s done
+#20 DONE 0.3s
+
+#21 [mock-ai-1] exporting to image
+#21 exporting layers done
+#21 exporting manifest sha256:6227f333d2c22afa2a3026225276ba0f096638179da2bde29d2fdfcc8226e9f4 done
+#21 exporting config sha256:c739a9029987bdda79d476b1b0da815e4f33190091b0306a0bb0c6c6a0b13ce4 0.0s done
+#21 exporting attestation manifest sha256:6097bc796534f11b1e5639540968e649044ca64070edac7066d996554d968b9d 0.1s done
+#21 exporting manifest list sha256:8d446fcc845805ce742fb780a8a1f066591cf036b83d6cdbe3bb6a0a9f98cc00 0.1s done
+#21 naming to docker.io/library/app-mock-ai-1:latest 0.0s done
+#21 unpacking to docker.io/library/app-mock-ai-1:latest 0.0s done
+#21 DONE 0.3s
+
+#22 [web internal] load metadata for docker.io/library/node:22-bookworm-slim
+#22 ...
+
+#23 [mock-ai-1] resolving provenance for metadata file
+#23 DONE 0.1s
+
+#24 [mock-ai-0] resolving provenance for metadata file
+#24 DONE 0.1s
+
+#25 [nginx] resolving provenance for metadata file
+#25 DONE 0.0s
+
+#22 [web internal] load metadata for docker.io/library/node:22-bookworm-slim
+#22 DONE 2.7s
+
+#26 [web internal] load .dockerignore
+#26 transferring context: 99B done
+#26 DONE 0.0s
+
+#27 [web 1/6] FROM docker.io/library/node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
+#27 resolve docker.io/library/node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 0.0s done
+#27 DONE 0.0s
+
+#28 [web internal] load build context
+#28 transferring context: 3.52kB 0.0s done
+#28 DONE 0.0s
+
+#29 [web 4/6] RUN npm ci --no-audit --no-fund
+#29 CACHED
+
+#30 [web 2/6] WORKDIR /app
+#30 CACHED
+
+#31 [web 3/6] COPY package.json package-lock.json ./
+#31 CACHED
+
+#32 [web 5/6] COPY . .
+#32 CACHED
+
+#33 [web 6/6] RUN npm run build
+#33 CACHED
+
+#34 [web] exporting to image
+#34 exporting layers done
+#34 exporting manifest sha256:e96936caf677cf530c0cc1913ff8395be2959207f2d142845bb28bf403642496 done
+#34 exporting config sha256:d72d74d24113e31efb69972d1c029213eef094c37a8ebbba2f641903aa646ff8 done
+#34 exporting attestation manifest sha256:d8dc6ee4d65b48ab6318746ab8d255656fcd91abf91e2af23ef81fa979ec3625 0.0s done
+#34 exporting manifest list sha256:15a0c856abd15d7e7291796b0f367726d8baec634745f235ecd724a34e858f2c 0.0s done
+#34 naming to docker.io/library/app-web:latest
+#34 naming to docker.io/library/app-web:latest done
+#34 unpacking to docker.io/library/app-web:latest 0.0s done
+#34 DONE 0.2s
+
+#35 [web] resolving provenance for metadata file
+#35 DONE 0.0s
+ Image app-mock-ai-0 Built 
+ Image app-mock-ai-1 Built 
+ Image app-nginx Built 
+ Image app-web Built 
+ Network app_default Creating 
+ Volume app_pgdata Creating 
+ Volume app_pgdata Created 
+ Network app_default Created 
+ Container app-mock-ai-1-1 Creating 
+ Container app-db-1 Creating 
+ Container app-mock-ai-0-1 Creating 
+ Container app-mock-ai-0-1 Created 
+ Container app-mock-ai-1-1 Created 
+ Container app-nginx-1 Creating 
+ Container app-db-1 Created 
+ Container app-nginx-1 Created 
+ Container app-web-1 Creating 
+ Container app-web-1 Created 
+ Container app-mock-ai-0-1 Starting 
+ Container app-db-1 Starting 
+ Container app-mock-ai-1-1 Starting 
+ Container app-mock-ai-1-1 Started 
+ Container app-db-1 Started 
+ Container app-db-1 Waiting 
+ Container app-mock-ai-0-1 Started 
+ Container app-nginx-1 Starting 
+ Container app-nginx-1 Started 
+ Container app-db-1 Healthy 
+ Container app-web-1 Starting 
+ Container app-web-1 Started 

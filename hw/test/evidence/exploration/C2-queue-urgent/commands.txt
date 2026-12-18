@@ -1,0 +1,163 @@
+playwright-cli -s=C2-queue-urgent open http://127.0.0.1:3431/login
+playwright-cli -s=C2-queue-urgent fill \[data-testid=login-username\] staff1
+playwright-cli -s=C2-queue-urgent fill \[data-testid=login-password\] Hw-test-pass
+playwright-cli -s=C2-queue-urgent click \[data-testid=login-submit\]
+playwright-cli -s=C2-queue-urgent cookie-get bc_session
+playwright-cli -s=C2-queue-urgent goto http://127.0.0.1:3431/submit
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-files\]
+playwright-cli -s=C2-queue-urgent upload .tmp-D01/ua/u_a1.jpg .tmp-D01/ua/u_a2.jpg .tmp-D01/ua/u_a3.jpg .tmp-D01/ua/u_a4.jpg .tmp-D01/ua/u_a5.jpg .tmp-D01/ua/u_a6.jpg
+playwright-cli -s=C2-queue-urgent check \[data-testid=submit-urgent\]
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-send\]
+playwright-cli -s=C2-queue-urgent eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C2-queue-urgent screenshot --filename=test/evidence/exploration/C2-queue-urgent/01-g3-urgent-6.png
+playwright-cli -s=C2-queue-urgent goto http://127.0.0.1:3431/submit
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-files\]
+playwright-cli -s=C2-queue-urgent upload .tmp-D01/ua/u_a1.jpg .tmp-D01/ua/u_a2.jpg .tmp-D01/ua/u_a3.jpg .tmp-D01/ua/u_a4.jpg .tmp-D01/ua/u_a5.jpg
+playwright-cli -s=C2-queue-urgent check \[data-testid=submit-urgent\]
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-send\]
+playwright-cli -s=C2-queue-urgent eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C2-queue-urgent screenshot --filename=test/evidence/exploration/C2-queue-urgent/02-g3-urgent-5.png
+playwright-cli -s=C2-queue-urgent goto http://127.0.0.1:3431/submit
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-files\]
+playwright-cli -s=C2-queue-urgent upload .tmp-D01/ub/u_b1.jpg .tmp-D01/ub/u_b2.jpg .tmp-D01/ub/u_b3.jpg .tmp-D01/ub/u_b4.jpg
+playwright-cli -s=C2-queue-urgent check \[data-testid=submit-urgent\]
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-send\]
+playwright-cli -s=C2-queue-urgent eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C2-queue-urgent screenshot --filename=test/evidence/exploration/C2-queue-urgent/03-g3-urgent-4.png
+playwright-cli -s=C2-queue-urgent goto http://127.0.0.1:3431/results
+playwright-cli -s=C2-queue-urgent eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>r.dataset.item+\'\ urgent=\'+r.dataset.urgent+\'\ \'+r.dataset.status+\'\ seq=\'+r.dataset.seq+\'\ cell=\'+r.querySelectorAll\(\'td\'\)\[3\].innerText\) --raw
+playwright-cli -s=C2-queue-urgent screenshot --full-page --filename=test/evidence/exploration/C2-queue-urgent/04-results-urgent-9.png
+playwright-cli -s=C2-queue-urgent upload .tmp-D01/n/n_01.jpg
+playwright-cli -s=C2-queue-urgent goto http://127.0.0.1:3431/submit
+playwright-cli -s=C2-queue-urgent goto http://127.0.0.1:3431/submit
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-files\]
+playwright-cli -s=C2-queue-urgent upload .tmp-D01/ua/u_a1.jpg .tmp-D01/ua/u_a2.jpg .tmp-D01/ua/u_a3.jpg .tmp-D01/ua/u_a4.jpg .tmp-D01/ua/u_a5.jpg .tmp-D01/ua/u_a6.jpg
+playwright-cli -s=C2-queue-urgent check \[data-testid=submit-urgent\]
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-send\]
+playwright-cli -s=C2-queue-urgent eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C2-queue-urgent screenshot --filename=test/evidence/exploration/C2-queue-urgent/01-g3-urgent-6.png
+playwright-cli -s=C2-queue-urgent goto http://127.0.0.1:3431/submit
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-files\]
+playwright-cli -s=C2-queue-urgent upload .tmp-D01/ua/u_a1.jpg .tmp-D01/ua/u_a2.jpg .tmp-D01/ua/u_a3.jpg .tmp-D01/ua/u_a4.jpg .tmp-D01/ua/u_a5.jpg
+playwright-cli -s=C2-queue-urgent check \[data-testid=submit-urgent\]
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-send\]
+playwright-cli -s=C2-queue-urgent eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C2-queue-urgent screenshot --filename=test/evidence/exploration/C2-queue-urgent/02-g3-urgent-5.png
+playwright-cli -s=C2-queue-urgent goto http://127.0.0.1:3431/submit
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-files\]
+playwright-cli -s=C2-queue-urgent upload .tmp-D01/ub/u_b1.jpg .tmp-D01/ub/u_b2.jpg .tmp-D01/ub/u_b3.jpg .tmp-D01/ub/u_b4.jpg
+playwright-cli -s=C2-queue-urgent check \[data-testid=submit-urgent\]
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-send\]
+playwright-cli -s=C2-queue-urgent eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C2-queue-urgent screenshot --filename=test/evidence/exploration/C2-queue-urgent/03-g3-urgent-4.png
+playwright-cli -s=C2-queue-urgent goto http://127.0.0.1:3431/results
+playwright-cli -s=C2-queue-urgent eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>\[r.dataset.item\,r.dataset.unit\,\'urg=\'+r.dataset.urgent\,r.dataset.status\,\'orig=\'+r.dataset.originalStatus\,\'seq=\'+r.dataset.seq\,\'att=\'+r.dataset.attempts\,r.dataset.upstream\].join\(\'\ \'\)\) --raw
+playwright-cli -s=C2-queue-urgent screenshot --full-page --filename=test/evidence/exploration/C2-queue-urgent/04-results-urgent-9.png
+playwright-cli -s=C2-queue-urgent goto http://127.0.0.1:3431/submit
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-files\]
+playwright-cli -s=C2-queue-urgent upload .tmp-D01/n/n_01.jpg .tmp-D01/n/n_02.jpg .tmp-D01/n/n_03.jpg .tmp-D01/n/n_04.jpg .tmp-D01/n/n_05.jpg .tmp-D01/n/n_06.jpg .tmp-D01/n/n_07.jpg .tmp-D01/n/n_08.jpg .tmp-D01/n/n_09.jpg .tmp-D01/n/n_10.jpg
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-send\]
+playwright-cli -s=C2-queue-urgent eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C2-queue-urgent screenshot --filename=test/evidence/exploration/C2-queue-urgent/05-g4-1-normal10.png
+playwright-cli -s=C2-queue-urgent goto http://127.0.0.1:3431/submit
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-files\]
+playwright-cli -s=C2-queue-urgent upload .tmp-D01/ua/u_a1.jpg .tmp-D01/ua/u_a2.jpg .tmp-D01/ua/u_a3.jpg .tmp-D01/ua/u_a4.jpg .tmp-D01/ua/u_a5.jpg
+playwright-cli -s=C2-queue-urgent check \[data-testid=submit-urgent\]
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-send\]
+playwright-cli -s=C2-queue-urgent eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C2-queue-urgent screenshot --filename=test/evidence/exploration/C2-queue-urgent/06-g4-1-urgentA5.png
+playwright-cli -s=C2-queue-urgent goto http://127.0.0.1:3431/submit
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-files\]
+playwright-cli -s=C2-queue-urgent upload .tmp-D01/ub/u_b1.jpg .tmp-D01/ub/u_b2.jpg .tmp-D01/ub/u_b3.jpg .tmp-D01/ub/u_b4.jpg .tmp-D01/ub/u_b5.jpg
+playwright-cli -s=C2-queue-urgent check \[data-testid=submit-urgent\]
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-send\]
+playwright-cli -s=C2-queue-urgent eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C2-queue-urgent screenshot --filename=test/evidence/exploration/C2-queue-urgent/07-g4-1-urgentB5.png
+playwright-cli -s=C2-queue-urgent goto http://127.0.0.1:3431/results
+playwright-cli -s=C2-queue-urgent eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>\[r.dataset.item\,r.dataset.unit\,\'urg=\'+r.dataset.urgent\,r.dataset.status\,\'orig=\'+r.dataset.originalStatus\,\'seq=\'+r.dataset.seq\,\'att=\'+r.dataset.attempts\,r.dataset.upstream\].join\(\'\ \'\)\) --raw
+playwright-cli -s=C2-queue-urgent screenshot --full-page --filename=test/evidence/exploration/C2-queue-urgent/08-g4-1-paused-queued.png
+playwright-cli -s=C2-queue-urgent goto http://127.0.0.1:3431/results
+playwright-cli -s=C2-queue-urgent eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>\[r.dataset.item\,r.dataset.unit\,\'urg=\'+r.dataset.urgent\,r.dataset.status\,\'orig=\'+r.dataset.originalStatus\,\'seq=\'+r.dataset.seq\,\'att=\'+r.dataset.attempts\,r.dataset.upstream\].join\(\'\ \'\)\) --raw
+playwright-cli -s=C2-queue-urgent screenshot --full-page --filename=test/evidence/exploration/C2-queue-urgent/09-g4-1-after-resume.png
+playwright-cli -s=C2-queue-urgent goto http://127.0.0.1:3431/submit
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-files\]
+playwright-cli -s=C2-queue-urgent upload .tmp-D01/ua/u_a1.jpg .tmp-D01/ua/u_a2.jpg .tmp-D01/ua/u_a3.jpg .tmp-D01/ua/u_a4.jpg .tmp-D01/ua/u_a5.jpg
+playwright-cli -s=C2-queue-urgent check \[data-testid=submit-urgent\]
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-send\]
+playwright-cli -s=C2-queue-urgent eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C2-queue-urgent screenshot --filename=test/evidence/exploration/C2-queue-urgent/10-g4-2-urgentA5.png
+playwright-cli -s=C2-queue-urgent goto http://127.0.0.1:3431/submit
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-files\]
+playwright-cli -s=C2-queue-urgent upload .tmp-D01/ub/u_b1.jpg .tmp-D01/ub/u_b2.jpg .tmp-D01/ub/u_b3.jpg .tmp-D01/ub/u_b4.jpg .tmp-D01/ub/u_b5.jpg
+playwright-cli -s=C2-queue-urgent check \[data-testid=submit-urgent\]
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-send\]
+playwright-cli -s=C2-queue-urgent eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C2-queue-urgent screenshot --filename=test/evidence/exploration/C2-queue-urgent/11-g4-2-urgentB5.png
+playwright-cli -s=C2-queue-urgent goto http://127.0.0.1:3431/results
+playwright-cli -s=C2-queue-urgent eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>\[r.dataset.item\,r.dataset.unit\,\'urg=\'+r.dataset.urgent\,r.dataset.status\,\'orig=\'+r.dataset.originalStatus\,\'seq=\'+r.dataset.seq\,\'att=\'+r.dataset.attempts\,r.dataset.upstream\].join\(\'\ \'\)\) --raw
+playwright-cli -s=C2-queue-urgent screenshot --full-page --filename=test/evidence/exploration/C2-queue-urgent/12-g4-2-after-resume.png
+playwright-cli -s=C2-queue-urgent goto http://127.0.0.1:3431/submit
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-files\]
+playwright-cli -s=C2-queue-urgent upload .tmp-D01/n/n_01.jpg .tmp-D01/n/n_02.jpg
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-send\]
+playwright-cli -s=C2-queue-urgent eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C2-queue-urgent screenshot --filename=test/evidence/exploration/C2-queue-urgent/13-g4-3-normal2.png
+playwright-cli -s=C2-queue-urgent goto http://127.0.0.1:3431/submit
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-files\]
+playwright-cli -s=C2-queue-urgent upload .tmp-D01/ua/u_a1.jpg .tmp-D01/ua/u_a2.jpg .tmp-D01/ua/u_a3.jpg
+playwright-cli -s=C2-queue-urgent check \[data-testid=submit-urgent\]
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-send\]
+playwright-cli -s=C2-queue-urgent eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C2-queue-urgent screenshot --filename=test/evidence/exploration/C2-queue-urgent/14-g4-3-urgent3.png
+playwright-cli -s=C2-queue-urgent goto http://127.0.0.1:3431/results
+playwright-cli -s=C2-queue-urgent eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>\[r.dataset.item\,r.dataset.unit\,\'urg=\'+r.dataset.urgent\,r.dataset.status\,\'orig=\'+r.dataset.originalStatus\,\'seq=\'+r.dataset.seq\,\'att=\'+r.dataset.attempts\,r.dataset.upstream\].join\(\'\ \'\)\) --raw
+playwright-cli -s=C2-queue-urgent screenshot --full-page --filename=test/evidence/exploration/C2-queue-urgent/15-g4-3-after-resume.png
+playwright-cli -s=C2-queue-urgent goto http://127.0.0.1:3431/submit
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-files\]
+playwright-cli -s=C2-queue-urgent upload .tmp-D01/c1/r11_w1_p1.jpg
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-send\]
+playwright-cli -s=C2-queue-urgent eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C2-queue-urgent screenshot --filename=test/evidence/exploration/C2-queue-urgent/16-g6-1-P199-plus1.png
+playwright-cli -s=C2-queue-urgent goto http://127.0.0.1:3431/submit
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-files\]
+playwright-cli -s=C2-queue-urgent upload .tmp-D01/c1/r11_w1_p3.jpg
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-send\]
+playwright-cli -s=C2-queue-urgent eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C2-queue-urgent screenshot --filename=test/evidence/exploration/C2-queue-urgent/17-g6-2-P200-plus1.png
+playwright-cli -s=C2-queue-urgent requests
+playwright-cli -s=C2-queue-urgent requests
+playwright-cli -s=C2-queue-urgent response-headers 265
+playwright-cli -s=C2-queue-urgent response-body 265
+playwright-cli -s=C2-queue-urgent goto http://127.0.0.1:3431/submit
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-files\]
+playwright-cli -s=C2-queue-urgent upload .tmp-D01/ua/u_a1.jpg .tmp-D01/ua/u_a2.jpg .tmp-D01/ua/u_a3.jpg .tmp-D01/ua/u_a4.jpg .tmp-D01/ua/u_a5.jpg
+playwright-cli -s=C2-queue-urgent check \[data-testid=submit-urgent\]
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-send\]
+playwright-cli -s=C2-queue-urgent eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C2-queue-urgent screenshot --filename=test/evidence/exploration/C2-queue-urgent/18-g6-4-P200-urgent5.png
+playwright-cli -s=C2-queue-urgent tab-new http://127.0.0.1:3431/login
+playwright-cli -s=C2-queue-urgent click \[data-testid=logout\]
+playwright-cli -s=C2-queue-urgent goto http://127.0.0.1:3431/login
+playwright-cli -s=C2-queue-urgent fill \[data-testid=login-username\] admin1
+playwright-cli -s=C2-queue-urgent fill \[data-testid=login-password\] Hw-test-pass
+playwright-cli -s=C2-queue-urgent click \[data-testid=login-submit\]
+playwright-cli -s=C2-queue-urgent goto http://127.0.0.1:3431/telemetry
+playwright-cli -s=C2-queue-urgent eval \(\)\ =\>\ \'pending=\'+document.querySelector\(\'\[data-testid=telemetry-pending\]\'\).innerText+\'\ \|\ \'+\[...document.querySelectorAll\(\'\[data-testid=upstream-row\]\'\)\].map\(r=\>r.dataset.upstream+\'\ \'+r.dataset.state+\'\ \'+r.dataset.count\).join\(\'\ \;\ \'\) --raw
+playwright-cli -s=C2-queue-urgent screenshot --full-page --filename=test/evidence/exploration/C2-queue-urgent/19-g6-4-telemetry-pending-200.png
+playwright-cli -s=C2-queue-urgent cookie-get bc_session
+playwright-cli -s=C2-queue-urgent goto http://127.0.0.1:3431/telemetry
+playwright-cli -s=C2-queue-urgent eval \(\)\ =\>\ \'pending=\'+document.querySelector\(\'\[data-testid=telemetry-pending\]\'\).innerText --raw
+playwright-cli -s=C2-queue-urgent goto http://127.0.0.1:3431/telemetry
+playwright-cli -s=C2-queue-urgent eval \(\)\ =\>\ \'pending=\'+document.querySelector\(\'\[data-testid=telemetry-pending\]\'\).innerText+\'\ \|\ \'+\[...document.querySelectorAll\(\'\[data-testid=upstream-row\]\'\)\].map\(r=\>r.dataset.upstream+\'\ \'+r.dataset.state+\'\ \'+r.dataset.count\).join\(\'\ \;\ \'\) --raw
+playwright-cli -s=C2-queue-urgent screenshot --full-page --filename=test/evidence/exploration/C2-queue-urgent/20-telemetry-after-drain.png
+playwright-cli -s=C2-queue-urgent close
+playwright-cli -s=C2-queue-urgent open http://127.0.0.1:3431/login
+playwright-cli -s=C2-queue-urgent fill \[data-testid=login-username\] staff1
+playwright-cli -s=C2-queue-urgent fill \[data-testid=login-password\] Hw-test-pass
+playwright-cli -s=C2-queue-urgent click \[data-testid=login-submit\]
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-files\]
+playwright-cli -s=C2-queue-urgent upload .tmp-D01/ua/u_a1.jpg .tmp-D01/ua/u_a2.jpg .tmp-D01/ua/u_a3.jpg .tmp-D01/ua/u_a4.jpg .tmp-D01/ua/u_a5.jpg .tmp-D01/ua/u_a6.jpg
+playwright-cli -s=C2-queue-urgent check \[data-testid=submit-urgent\]
+playwright-cli -s=C2-queue-urgent click \[data-testid=submit-send\]
+playwright-cli -s=C2-queue-urgent snapshot --filename=test/evidence/exploration/C2-queue-urgent/21-submit-urgent6-error-snapshot.yml
+playwright-cli -s=C2-queue-urgent close

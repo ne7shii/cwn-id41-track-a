@@ -1,0 +1,246 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/root/ai-accounts/plans/bloodcount-d/app/test/e2e/node_modules/.bin/playwright",
+      "test",
+      "-g",
+      "TC-NGX-1|TC-API-3"
+    ],
+    "configFile": "/root/ai-accounts/plans/bloodcount-d/app/test/e2e/playwright.config.ts",
+    "rootDir": "/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/support/global-setup.ts",
+    "globalTeardown": "/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests/support/global-teardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/root/ai-accounts/plans/bloodcount-d/app/test/evidence/bughunt/.tmp/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts$/"
+        ],
+        "timeout": 240000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/root/ai-accounts/plans/bloodcount-d/app/test/evidence/bughunt/.tmp/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests",
+        "snapshotDir": "/root/ai-accounts/plans/bloodcount-d/app/test/e2e/tests",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 240000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3431",
+          "channel": "chrome",
+          "headless": true,
+          "launchOptions": {
+            "chromiumSandbox": false
+          },
+          "viewport": {
+            "width": 960,
+            "height": 600
+          },
+          "locale": "th-TH",
+          "timezoneId": "Asia/Bangkok",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "off"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/root/ai-accounts/plans/bloodcount-d/app/test/evidence/bughunt/results-bug1-rerun.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "09-system.spec.ts",
+      "file": "09-system.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-NGX-1 contract ของ mock ผ่าน NGINX + ตรวจ API key",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "note",
+                  "description": "วิธีเรียก (L-8): web: node"
+                },
+                {
+                  "type": "note",
+                  "description": "ข้อจำกัด (PR-8 · L-10): พิสูจน์ contract ของ mock เท่านั้น ไม่แยก \"เว็บนับเอง\" กับ \"คัดลอก answer\""
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5234,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": ""
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-18T02:46:25.739Z",
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "วิธีเรียก (L-8): web: node"
+                    },
+                    {
+                      "type": "note",
+                      "description": "ข้อจำกัด (PR-8 · L-10): พิสูจน์ contract ของ mock เท่านั้น ไม่แยก \"เว็บนับเอง\" กับ \"คัดลอก answer\""
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "checks.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJsYWJlbCI6ICLguKfguLTguJjguLXguYDguKPguLXguKLguIEgKEwtOCkiLAogICJleHBlY3RlZCI6ICIo4Lia4Lix4LiZ4LiX4Li24LiBKSIsCiAgImFjdHVhbCI6ICJ3ZWI6IG5vZGUiLAogICJwYXNzIjogbnVsbAogfSwKIHsKICAibGFiZWwiOiAiKOC4gSkg4LmE4Lih4LmI4Lih4Li1IEF1dGhvcml6YXRpb24g4oaSIEhUVFAiLAogICJleHBlY3RlZCI6ICI0MDEiLAogICJhY3R1YWwiOiAiNDAxIiwKICAicGFzcyI6IHRydWUKIH0sCiB7CiAgImxhYmVsIjogIijguIIpIEJlYXJlciAqKiog4oaSIEhUVFAiLAogICJleHBlY3RlZCI6ICI0MDEiLAogICJhY3R1YWwiOiAiNDAxIiwKICAicGFzcyI6IHRydWUKIH0sCiB7CiAgImxhYmVsIjogIijguIQpIGtleSDguJbguLnguIEg4oaSIEhUVFAiLAogICJleHBlY3RlZCI6ICIyMDAiLAogICJhY3R1YWwiOiAiMjAwIiwKICAicGFzcyI6IHRydWUKIH0sCiB7CiAgImxhYmVsIjogIlgtUmVxdWVzdC1JZCAzMiBoZXgiLAogICJleHBlY3RlZCI6ICIzMiBoZXgiLAogICJhY3R1YWwiOiAiMWU2YjRlYjA2ZjJhNzU5MzMyMjJiMGIwZjk2MWZjZTciLAogICJwYXNzIjogdHJ1ZQogfSwKIHsKICAibGFiZWwiOiAiWC1VcHN0cmVhbSDguKXguIfguJfguYnguLLguKIgOjgxMDEvOjgyMDEiLAogICJleHBlY3RlZCI6ICI6ODEwMXw6ODIwMSIsCiAgImFjdHVhbCI6ICIxNzIuMTguMC40OjgxMDEiLAogICJwYXNzIjogdHJ1ZQogfSwKIHsKICAibGFiZWwiOiAicmF3LmNvbmZfdGhyZXNob2xkIiwKICAiZXhwZWN0ZWQiOiAiMC4yNSIsCiAgImFjdHVhbCI6ICIwLjI1IiwKICAicGFzcyI6IHRydWUKIH0sCiB7CiAgImxhYmVsIjogInJhdy5ib3hlcyDguJfguLjguIHguIHguKPguK3guJogY29uZiDiiaUgMC4xMCIsCiAgImV4cGVjdGVkIjogIuKJpSAwLjEwIiwKICAiYWN0dWFsIjogIjAuOSwwLjksMC45LDAuOSwwLjksMC45LDAuOSwwLjksMC45LDAuOSwwLjksMC4xMiwwLjksMC45LDAuMTIsMC45LDAuMTIiLAogICJwYXNzIjogdHJ1ZQogfSwKIHsKICAibGFiZWwiOiAi4LiZ4Lix4Lia4LiB4Lij4Lit4LiaIGNvbmYg4omlIDAuMjUgKFJCQy9XQkMvUGxhdGVsZXRzKSIsCiAgImV4cGVjdGVkIjogIjExLzIvMSIsCiAgImFjdHVhbCI6ICIxMS8yLzEiLAogICJwYXNzIjogdHJ1ZQogfSwKIHsKICAibGFiZWwiOiAi4Lih4Li14LiB4Lij4Lit4LiaIGNvbmYgMC4xMiDguK3guKLguYjguLLguIfguJnguYnguK3guKIgMSIsCiAgImV4cGVjdGVkIjogIuKJpSAxIiwKICAiYWN0dWFsIjogIjMiLAogICJwYXNzIjogdHJ1ZQogfSwKIHsKICAibGFiZWwiOiAiYW5zd2VyIiwKICAiZXhwZWN0ZWQiOiAie1wicmJjXCI6MTEsXCJ3YmNcIjoyLFwicGx0XCI6MX0iLAogICJhY3R1YWwiOiAie1wicmJjXCI6MTEsXCJ3YmNcIjoyLFwicGx0XCI6MX0iLAogICJwYXNzIjogdHJ1ZQogfSwKIHsKICAibGFiZWwiOiAi4LiC4LmJ4Lit4LiI4Liz4LiB4Lix4LiUIChQUi04IMK3IEwtMTApIiwKICAiZXhwZWN0ZWQiOiAiKOC4muC4seC4meC4l+C4tuC4gSkiLAogICJhY3R1YWwiOiAi4Lie4Li04Liq4Li54LiI4LiZ4LmMIGNvbnRyYWN0IOC4guC4reC4hyBtb2NrIOC5gOC4l+C5iOC4suC4meC4seC5ieC4mSDguYTguKHguYjguYHguKLguIEgXCLguYDguKfguYfguJrguJnguLHguJrguYDguK3guIdcIiDguIHguLHguJogXCLguITguLHguJTguKXguK3guIEgYW5zd2VyXCIiLAogICJwYXNzIjogbnVsbAogfQpd"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1e4969a552747351e35e-0916ab24e08c0ff7018d",
+          "file": "09-system.spec.ts",
+          "line": 169,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "10-heavy.spec.ts",
+      "file": "10-heavy.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-API-3 test API ปิดเมื่อ ENABLE_TEST_API=0",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 420000,
+              "annotations": [
+                {
+                  "type": "note",
+                  "description": "สร้าง web ใหม่ (ENABLE_TEST_API=0) · health 200 หลัง (ms): 1369"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13450,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T02:46:31.252Z",
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "สร้าง web ใหม่ (ENABLE_TEST_API=0) · health 200 หลัง (ms): 1369"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "checks.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJsYWJlbCI6ICLguKrguKPguYnguLLguIcgd2ViIOC5g+C4q+C4oeC5iCAoRU5BQkxFX1RFU1RfQVBJPTApIMK3IGhlYWx0aCAyMDAg4Lir4Lil4Lix4LiHIChtcykiLAogICJleHBlY3RlZCI6ICIo4Lia4Lix4LiZ4LiX4Li24LiBKSIsCiAgImFjdHVhbCI6ICIxMzY5IiwKICAicGFzcyI6IG51bGwKIH0sCiB7CiAgImxhYmVsIjogIlBPU1QgL2FwaS90ZXN0L3Jlc2V0IChrZXkg4LiW4Li54LiBKSDguILguJPguLDguJvguLTguJQiLAogICJleHBlY3RlZCI6ICI0MDQiLAogICJhY3R1YWwiOiAiNDA0IiwKICAicGFzcyI6IHRydWUKIH0sCiB7CiAgImxhYmVsIjogIlBPU1QgL2FwaS90ZXN0L2Rpc3BhdGNoZXIgKGtleSDguJbguLnguIEpIOC4guC4k+C4sOC4m+C4tOC4lCIsCiAgImV4cGVjdGVkIjogIjQwNCIsCiAgImFjdHVhbCI6ICI0MDQiLAogICJwYXNzIjogdHJ1ZQogfSwKIHsKICAibGFiZWwiOiAi4Lic4Li54LmJ4LmD4LiK4LmJ4Lil4LmH4Lit4LiB4Lit4Li04LiZ4LmE4LiU4LmJIiwKICAiZXhwZWN0ZWQiOiAiL3N1Ym1pdCIsCiAgImFjdHVhbCI6ICIvc3VibWl0IiwKICAicGFzcyI6IHRydWUKIH0sCiB7CiAgImxhYmVsIjogIuC5geC4luC4p+C5gOC4lOC4tOC4oeC4ouC4seC4h+C4reC4ouC4ueC5iCIsCiAgImV4cGVjdGVkIjogIltcInIxMV93MV9wMV8wMS5qcGdcIl0iLAogICJhY3R1YWwiOiAiW1wicjExX3cxX3AxXzAxLmpwZ1wiXSIsCiAgInBhc3MiOiB0cnVlCiB9LAogewogICJsYWJlbCI6ICLguKvguKXguLHguIfguITguLfguJnguITguYjguLI6IHJlc2V0IGtleSDguJbguLnguIEiLAogICJleHBlY3RlZCI6ICIyMDAiLAogICJhY3R1YWwiOiAiMjAwIiwKICAicGFzcyI6IHRydWUKIH0KXQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d74c16bf790d94f5c24b-d68f8f775ebefbb4d2a3",
+          "file": "10-heavy.spec.ts",
+          "line": 49,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T02:46:23.360Z",
+    "duration": 23552.636,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

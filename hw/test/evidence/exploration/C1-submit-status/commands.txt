@@ -1,0 +1,98 @@
+playwright-cli -s=C1-submit-status open http://127.0.0.1:3431/login
+playwright-cli -s=C1-submit-status fill \[data-testid=login-username\] staff1
+playwright-cli -s=C1-submit-status fill \[data-testid=login-password\] Hw-test-pass
+playwright-cli -s=C1-submit-status click \[data-testid=login-submit\]
+playwright-cli -s=C1-submit-status snapshot
+playwright-cli -s=C1-submit-status eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid\]\'\)\].map\(e=\>e.dataset.testid+\':\'+e.tagName+\':\'+\(e.getAttribute\(\'accept\'\)\|\|\'\'\)+\(e.multiple\?\':multiple\':\'\'\)\)
+playwright-cli -s=C1-submit-status click \[data-testid=submit-files\]
+playwright-cli -s=C1-submit-status upload .tmp-D01/c1/r0_w0_p0.jpg .tmp-D01/c1/r0_w1_p0.jpg .tmp-D01/c1/r0_w1_p1.jpg .tmp-D01/c1/r11_w1_p1.jpg .tmp-D01/c1/r11_w1_p3.jpg .tmp-D01/c1/r11_w1_p4.jpg .tmp-D01/c1/r11_w1_p4.png .tmp-D01/c1/r11_w1_p5.jpg .tmp-D01/c1/r11_w2_p1.jpg .tmp-D01/c1/r11_w2_p1_a.jpg .tmp-D01/c1/r11_w3_p1.jpg .tmp-D01/c1/r11_w3_p4.jpg .tmp-D01/c1/r11_w4_p1.jpg .tmp-D01/c1/r37_w1_p1.jpg .tmp-D01/c1/r38_w1_p1.jpg .tmp-D01/c1/r39_w1_p1.jpg .tmp-D01/c1/r39_w3_p0.jpg .tmp-D01/c1/r4_w1_p1.jpg .tmp-D01/c1/r4_w30_p6.jpg .tmp-D01/c1/r5_w1_p1.jpg .tmp-D01/c1/r6_w1_p1.jpg .tmp-D01/c1/r6_w1_p4.jpg .tmp-D01/c1/r6_w3_p1.jpg .tmp-D01/c1/r7_w1_p1.jpg .tmp-D01/c1/r8_w1_p1.jpg .tmp-D01/c1/r9_w1_p1.jpg .tmp-D01/c1/slide.jpg
+playwright-cli -s=C1-submit-status screenshot --filename=test/evidence/exploration/C1-submit-status/01-submit-selected.png
+playwright-cli -s=C1-submit-status click \[data-testid=submit-send\]
+playwright-cli -s=C1-submit-status snapshot
+playwright-cli -s=C1-submit-status screenshot --filename=test/evidence/exploration/C1-submit-status/02-submit-accepted.png
+playwright-cli -s=C1-submit-status goto http://127.0.0.1:3431/results
+playwright-cli -s=C1-submit-status eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>\{const\ d=r.dataset\;\ return\ \[d.item\,d.unit\,d.urgent\,d.status\,d.originalStatus\,d.seq\,d.attempts\,d.upstream\,\ \(d.requestId\|\|\'\'\).length\,\ r.innerText.replace\(/\\s+/g\,\'\ \'\)\].join\(\'\ \|\ \'\)\}\) --raw
+playwright-cli -s=C1-submit-status eval \(\)\ =\>\ \[...document.querySelectorAll\(\'th\'\)\].map\(t=\>t.innerText\).join\(\'\ \|\ \'\) --raw
+playwright-cli -s=C1-submit-status screenshot --full-page --filename=test/evidence/exploration/C1-submit-status/03-results-27-rows.png
+playwright-cli -s=C1-submit-status eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>\(\{...r.dataset\,\ cells:\[...r.querySelectorAll\(\'td\'\)\].map\(c=\>c.innerText\)\}\)\) --raw
+playwright-cli -s=C1-submit-status goto http://127.0.0.1:3431/submit
+playwright-cli -s=C1-submit-status click \[data-testid=submit-files\]
+playwright-cli -s=C1-submit-status upload .tmp-D01/g1/r11_w1_p1_01.jpg .tmp-D01/g1/r11_w1_p1_02.jpg .tmp-D01/g1/r11_w1_p1_03.jpg .tmp-D01/g1/r11_w1_p1_04.jpg .tmp-D01/g1/r11_w1_p1_05.jpg .tmp-D01/g1/r11_w1_p1_06.jpg .tmp-D01/g1/r11_w1_p1_07.jpg .tmp-D01/g1/r11_w1_p1_08.jpg .tmp-D01/g1/r11_w1_p1_09.jpg .tmp-D01/g1/r11_w1_p1_10.jpg .tmp-D01/g1/r11_w1_p1_11.jpg .tmp-D01/g1/r11_w1_p1_12.jpg .tmp-D01/g1/r11_w1_p1_13.jpg .tmp-D01/g1/r11_w1_p1_14.jpg .tmp-D01/g1/r11_w1_p1_15.jpg .tmp-D01/g1/r11_w1_p1_16.jpg .tmp-D01/g1/r11_w1_p1_17.jpg .tmp-D01/g1/r11_w1_p1_18.jpg .tmp-D01/g1/r11_w1_p1_19.jpg .tmp-D01/g1/r11_w1_p1_20.jpg .tmp-D01/g1/r11_w1_p1_21.jpg .tmp-D01/g1/r11_w1_p1_22.jpg .tmp-D01/g1/r11_w1_p1_23.jpg .tmp-D01/g1/r11_w1_p1_24.jpg .tmp-D01/g1/r11_w1_p1_25.jpg .tmp-D01/g1/r11_w1_p1_26.jpg .tmp-D01/g1/r11_w1_p1_27.jpg .tmp-D01/g1/r11_w1_p1_28.jpg .tmp-D01/g1/r11_w1_p1_29.jpg .tmp-D01/g1/r11_w1_p1_30.jpg .tmp-D01/g1/r11_w1_p1_31.jpg
+playwright-cli -s=C1-submit-status click \[data-testid=submit-send\]
+playwright-cli -s=C1-submit-status eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C1-submit-status screenshot --filename=test/evidence/exploration/C1-submit-status/04-g1-31-files.png
+playwright-cli -s=C1-submit-status goto http://127.0.0.1:3431/submit
+playwright-cli -s=C1-submit-status click \[data-testid=submit-send\]
+playwright-cli -s=C1-submit-status eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C1-submit-status screenshot --filename=test/evidence/exploration/C1-submit-status/05-g1-0-files.png
+playwright-cli -s=C1-submit-status goto http://127.0.0.1:3431/submit
+playwright-cli -s=C1-submit-status click \[data-testid=submit-files\]
+playwright-cli -s=C1-submit-status upload .tmp-D01/img/r11_w1_p1_5mb1.jpg .tmp-D01/c1/r11_w1_p1.jpg .tmp-D01/c1/r8_w1_p1.jpg
+playwright-cli -s=C1-submit-status click \[data-testid=submit-send\]
+playwright-cli -s=C1-submit-status eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C1-submit-status screenshot --filename=test/evidence/exploration/C1-submit-status/06-g2-5242881-plus-2.png
+playwright-cli -s=C1-submit-status goto http://127.0.0.1:3431/submit
+playwright-cli -s=C1-submit-status click \[data-testid=submit-files\]
+playwright-cli -s=C1-submit-status upload .tmp-D01/img/r11_w1_p1.gif .tmp-D01/c1/r11_w1_p1.jpg
+playwright-cli -s=C1-submit-status click \[data-testid=submit-send\]
+playwright-cli -s=C1-submit-status eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C1-submit-status screenshot --filename=test/evidence/exploration/C1-submit-status/07-g2-gif-plus-jpg.png
+playwright-cli -s=C1-submit-status goto http://127.0.0.1:3431/submit
+playwright-cli -s=C1-submit-status click \[data-testid=submit-files\]
+playwright-cli -s=C1-submit-status upload .tmp-D01/img/fake.jpg
+playwright-cli -s=C1-submit-status click \[data-testid=submit-send\]
+playwright-cli -s=C1-submit-status eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C1-submit-status screenshot --filename=test/evidence/exploration/C1-submit-status/08-g2-fake-jpg.png
+playwright-cli -s=C1-submit-status goto http://127.0.0.1:3431/results
+playwright-cli -s=C1-submit-status eval \(\)\ =\>\ document.querySelectorAll\(\'\[data-testid=result-row\]\'\).length --raw
+playwright-cli -s=C1-submit-status cookie-list
+playwright-cli -s=C1-submit-status goto http://127.0.0.1:3431/submit
+playwright-cli -s=C1-submit-status click \[data-testid=submit-files\]
+playwright-cli -s=C1-submit-status upload .tmp-D01/g1/r11_w1_p1_01.jpg .tmp-D01/g1/r11_w1_p1_02.jpg .tmp-D01/g1/r11_w1_p1_10.jpg .tmp-D01/g1/r11_w1_p1_11.jpg .tmp-D01/g1/r11_w1_p1_12.jpg .tmp-D01/g1/r11_w1_p1_13.jpg .tmp-D01/g1/r11_w1_p1_14.jpg .tmp-D01/g1/r11_w1_p1_15.jpg .tmp-D01/g1/r11_w1_p1_16.jpg .tmp-D01/g1/r11_w1_p1_17.jpg .tmp-D01/g1/r11_w1_p1_18.jpg .tmp-D01/g1/r11_w1_p1_19.jpg .tmp-D01/g1/r11_w1_p1_20.jpg .tmp-D01/g1/r11_w1_p1_21.jpg .tmp-D01/g1/r11_w1_p1_22.jpg .tmp-D01/g1/r11_w1_p1_23.jpg .tmp-D01/g1/r11_w1_p1_24.jpg .tmp-D01/g1/r11_w1_p1_25.jpg .tmp-D01/g1/r11_w1_p1_26.jpg .tmp-D01/g1/r11_w1_p1_27.jpg .tmp-D01/g1/r11_w1_p1_28.jpg .tmp-D01/g1/r11_w1_p1_29.jpg .tmp-D01/g1/r11_w1_p1_30.jpg .tmp-D01/g1/r11_w1_p1_31.jpg .tmp-D01/g1/r11_w1_p1_03.jpg .tmp-D01/g1/r11_w1_p1_04.jpg .tmp-D01/g1/r11_w1_p1_05.jpg .tmp-D01/g1/r11_w1_p1_06.jpg .tmp-D01/g1/r11_w1_p1_07.jpg .tmp-D01/g1/r11_w1_p1_08.jpg .tmp-D01/g1/r11_w1_p1_09.jpg
+playwright-cli -s=C1-submit-status click \[data-testid=submit-send\]
+playwright-cli -s=C1-submit-status requests
+playwright-cli -s=C1-submit-status request-headers 136
+playwright-cli -s=C1-submit-status request-body 136
+playwright-cli -s=C1-submit-status response-body 136
+playwright-cli -s=C1-submit-status goto http://127.0.0.1:3431/submit
+playwright-cli -s=C1-submit-status click \[data-testid=submit-files\]
+playwright-cli -s=C1-submit-status upload .tmp-D01/g1/r11_w1_p1_01.jpg .tmp-D01/g1/r11_w1_p1_02.jpg .tmp-D01/g1/r11_w1_p1_03.jpg .tmp-D01/g1/r11_w1_p1_04.jpg .tmp-D01/g1/r11_w1_p1_05.jpg .tmp-D01/g1/r11_w1_p1_06.jpg .tmp-D01/g1/r11_w1_p1_07.jpg .tmp-D01/g1/r11_w1_p1_08.jpg .tmp-D01/g1/r11_w1_p1_09.jpg .tmp-D01/g1/r11_w1_p1_10.jpg .tmp-D01/g1/r11_w1_p1_11.jpg .tmp-D01/g1/r11_w1_p1_12.jpg .tmp-D01/g1/r11_w1_p1_13.jpg .tmp-D01/g1/r11_w1_p1_14.jpg .tmp-D01/g1/r11_w1_p1_15.jpg .tmp-D01/g1/r11_w1_p1_16.jpg .tmp-D01/g1/r11_w1_p1_17.jpg .tmp-D01/g1/r11_w1_p1_18.jpg .tmp-D01/g1/r11_w1_p1_19.jpg .tmp-D01/g1/r11_w1_p1_20.jpg .tmp-D01/g1/r11_w1_p1_21.jpg .tmp-D01/g1/r11_w1_p1_22.jpg .tmp-D01/g1/r11_w1_p1_23.jpg .tmp-D01/g1/r11_w1_p1_24.jpg .tmp-D01/g1/r11_w1_p1_25.jpg .tmp-D01/g1/r11_w1_p1_26.jpg .tmp-D01/g1/r11_w1_p1_27.jpg .tmp-D01/g1/r11_w1_p1_28.jpg .tmp-D01/g1/r11_w1_p1_29.jpg .tmp-D01/g1/r11_w1_p1_30.jpg
+playwright-cli -s=C1-submit-status click \[data-testid=submit-send\]
+playwright-cli -s=C1-submit-status eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C1-submit-status screenshot --filename=test/evidence/exploration/C1-submit-status/09-g1-30-files.png
+playwright-cli -s=C1-submit-status goto http://127.0.0.1:3431/results
+playwright-cli -s=C1-submit-status eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].filter\(r=\>\[\'OK\'\,\'WARN\'\,\'ALERT\'\,\'INVALID\'\,\'ERROR\'\].includes\(r.dataset.status\)\).length --raw
+playwright-cli -s=C1-submit-status eval \(\)\ =\>\ \[...new\ Set\(\[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>r.dataset.status+\'/\'+r.dataset.upstream\)\)\] --raw
+playwright-cli -s=C1-submit-status screenshot --full-page --filename=test/evidence/exploration/C1-submit-status/10-results-30-ok.png
+playwright-cli -s=C1-submit-status goto http://127.0.0.1:3431/submit
+playwright-cli -s=C1-submit-status click \[data-testid=submit-files\]
+playwright-cli -s=C1-submit-status upload .tmp-D01/img/r11_w1_p1_5mb.jpg
+playwright-cli -s=C1-submit-status click \[data-testid=submit-send\]
+playwright-cli -s=C1-submit-status eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C1-submit-status screenshot --filename=test/evidence/exploration/C1-submit-status/11-g2-5242880.png
+playwright-cli -s=C1-submit-status goto http://127.0.0.1:3431/submit
+playwright-cli -s=C1-submit-status click \[data-testid=submit-files\]
+playwright-cli -s=C1-submit-status upload .tmp-D01/img/r11_w1_p1_4mb.jpg
+playwright-cli -s=C1-submit-status click \[data-testid=submit-send\]
+playwright-cli -s=C1-submit-status eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C1-submit-status screenshot --filename=test/evidence/exploration/C1-submit-status/12-g2-5242879.png
+playwright-cli -s=C1-submit-status goto http://127.0.0.1:3431/results
+playwright-cli -s=C1-submit-status eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].slice\(0\,2\).map\(r=\>r.dataset.item+\'\ \'+r.dataset.status\) --raw
+playwright-cli -s=C1-submit-status goto http://127.0.0.1:3431/submit
+playwright-cli -s=C1-submit-status click \[data-testid=submit-files\]
+playwright-cli -s=C1-submit-status upload .tmp-D01/x/r11_w2_p1_up.JPG .tmp-D01/x/r11_w3_p1_e.jpeg
+playwright-cli -s=C1-submit-status click \[data-testid=submit-send\]
+playwright-cli -s=C1-submit-status eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C1-submit-status screenshot --filename=test/evidence/exploration/C1-submit-status/13-ext-upper-jpeg.png
+playwright-cli -s=C1-submit-status goto http://127.0.0.1:3431/results
+playwright-cli -s=C1-submit-status eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].slice\(0\,2\).map\(r=\>r.dataset.item+\'\ \'+r.dataset.status+\'\ \'+r.dataset.rbc+\'/\'+r.dataset.wbc+\'/\'+r.dataset.plt\) --raw
+playwright-cli -s=C1-submit-status close
+playwright-cli -s=C1-submit-status open http://127.0.0.1:3431/login
+playwright-cli -s=C1-submit-status fill \[data-testid=login-username\] staff1
+playwright-cli -s=C1-submit-status fill \[data-testid=login-password\] Hw-test-pass
+playwright-cli -s=C1-submit-status click \[data-testid=login-submit\]
+playwright-cli -s=C1-submit-status click \[data-testid=submit-files\]
+playwright-cli -s=C1-submit-status upload .tmp-D01/g1/r11_w1_p1_01.jpg .tmp-D01/g1/r11_w1_p1_02.jpg .tmp-D01/g1/r11_w1_p1_03.jpg .tmp-D01/g1/r11_w1_p1_04.jpg .tmp-D01/g1/r11_w1_p1_05.jpg .tmp-D01/g1/r11_w1_p1_06.jpg .tmp-D01/g1/r11_w1_p1_07.jpg .tmp-D01/g1/r11_w1_p1_08.jpg .tmp-D01/g1/r11_w1_p1_09.jpg .tmp-D01/g1/r11_w1_p1_10.jpg .tmp-D01/g1/r11_w1_p1_11.jpg .tmp-D01/g1/r11_w1_p1_12.jpg .tmp-D01/g1/r11_w1_p1_13.jpg .tmp-D01/g1/r11_w1_p1_14.jpg .tmp-D01/g1/r11_w1_p1_15.jpg .tmp-D01/g1/r11_w1_p1_16.jpg .tmp-D01/g1/r11_w1_p1_17.jpg .tmp-D01/g1/r11_w1_p1_18.jpg .tmp-D01/g1/r11_w1_p1_19.jpg .tmp-D01/g1/r11_w1_p1_20.jpg .tmp-D01/g1/r11_w1_p1_21.jpg .tmp-D01/g1/r11_w1_p1_22.jpg .tmp-D01/g1/r11_w1_p1_23.jpg .tmp-D01/g1/r11_w1_p1_24.jpg .tmp-D01/g1/r11_w1_p1_25.jpg .tmp-D01/g1/r11_w1_p1_26.jpg .tmp-D01/g1/r11_w1_p1_27.jpg .tmp-D01/g1/r11_w1_p1_28.jpg .tmp-D01/g1/r11_w1_p1_29.jpg .tmp-D01/g1/r11_w1_p1_30.jpg .tmp-D01/g1/r11_w1_p1_31.jpg
+playwright-cli -s=C1-submit-status click \[data-testid=submit-send\]
+playwright-cli -s=C1-submit-status snapshot --filename=test/evidence/exploration/C1-submit-status/14-submit-error-31-snapshot.yml
+playwright-cli -s=C1-submit-status close

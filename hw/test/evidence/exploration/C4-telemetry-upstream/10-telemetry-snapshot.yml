@@ -1,0 +1,49 @@
+- generic [active] [ref=f32e1]:
+  - banner [ref=f32e2]:
+    - link "BloodCount หน้าแรก" [ref=f32e3] [cursor=pointer]:
+      - /url: /
+      - img "BloodCount" [ref=f32e4]
+      - generic [ref=f32e5]: BloodCount
+    - navigation "เมนูหลัก" [ref=f32e6]:
+      - link "สถานะระบบ" [ref=f32e7] [cursor=pointer]:
+        - /url: /telemetry
+    - generic [ref=f32e8]:
+      - generic [ref=f32e9]: admin1 · ผู้ดูแลระบบ
+      - button "ออกจากระบบ" [ref=f32e11] [cursor=pointer]
+  - main [ref=f32e12]:
+    - generic [ref=f32e13]:
+      - heading "สถานะระบบ" [level=1] [ref=f32e14]
+      - generic [ref=f32e15]:
+        - generic [ref=f32e16]:
+          - generic [ref=f32e17]: ภาพปกติที่ค้างในคิว (QUEUED + PROCESSING)
+          - generic [ref=f32e18]: "0"
+          - generic [ref=f32e19]: เพดาน 200 ภาพ (ชุดด่วนไม่นับ)
+        - generic [ref=f32e20]:
+          - generic [ref=f32e21]: Dispatcher
+          - generic [ref=f32e22]: ทำงาน
+          - generic [ref=f32e23]: กำลังส่ง 0 / 8 worker
+      - heading "Upstream" [level=2] [ref=f32e24]
+      - table [ref=f32e26]:
+        - rowgroup [ref=f32e27]:
+          - row [ref=f32e28]:
+            - columnheader "upstream" [ref=f32e29]
+            - columnheader "สถานะ" [ref=f32e30]
+            - columnheader "สำเร็จ (ครั้ง)" [ref=f32e31]
+            - columnheader "ผลล่าสุด" [ref=f32e32]
+            - columnheader "สำเร็จล่าสุด" [ref=f32e33]
+        - rowgroup [ref=f32e34]:
+          - row [ref=f32e35]:
+            - cell "172.18.0.2:8101" [ref=f32e36]
+            - cell "up" [ref=f32e37]
+            - cell "15" [ref=f32e39]
+            - cell "ok" [ref=f32e40]
+            - cell "2026-12-18 06:55:44" [ref=f32e41]
+          - row [ref=f32e42]:
+            - cell "172.18.0.4:8201" [ref=f32e43]
+            - cell "up" [ref=f32e44]
+            - cell "15" [ref=f32e46]
+            - cell "ok" [ref=f32e47]
+            - cell "2026-12-18 06:55:44" [ref=f32e48]
+      - paragraph [ref=f32e49]: อัปเดตล่าสุด 2026-12-18 06:56:08 (เวลาไทย)
+  - contentinfo [ref=f32e50]: hw-41a-ycbr98 · mock · 0000000 · 2026-12-17T23:56:08Z
+  - alert [ref=f32e51]

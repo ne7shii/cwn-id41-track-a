@@ -1,0 +1,9 @@
+{
+ "runA": "results.json",
+ "runB": "results-stability.json",
+ "total": 100,
+ "sameFirstAttempt": 100,
+ "agreementPct": 100,
+ "differ": [],
+ "passOnlyOnRetry": []
+}

@@ -1,0 +1,59 @@
+- generic [active] [ref=f2e1]:
+  - banner [ref=f2e2]:
+    - link "BloodCount หน้าแรก" [ref=f2e3] [cursor=pointer]:
+      - /url: /
+      - img "BloodCount" [ref=f2e4]
+      - generic [ref=f2e5]: BloodCount
+    - navigation "เมนูหลัก" [ref=f2e6]:
+      - link "ผล" [ref=f2e7] [cursor=pointer]:
+        - /url: /results
+      - link "รายงานรายวัน" [ref=f2e8] [cursor=pointer]:
+        - /url: /report
+    - generic [ref=f2e9]:
+      - generic [ref=f2e10]: reviewer1 · ผู้ตรวจทาน · ทุกหน่วย
+      - button "ออกจากระบบ" [ref=f2e12] [cursor=pointer]
+  - main [ref=f2e13]:
+    - generic [ref=f2e14]:
+      - heading "รายงานรายวัน" [level=1] [ref=f2e15]
+      - paragraph [ref=f2e16]: ยึดวันที่ส่งภาพตามเวลาไทย (Asia/Bangkok) · ใช้สถานะหลังแก้ · อัตราปกติ = OK ÷ (OK + WARN + ALERT) · ต่ำกว่า 70.0% แสดงเป็นสีแดง
+      - generic [ref=f2e17]:
+        - generic [ref=f2e18]:
+          - text: วันที่
+          - textbox "วันที่" [ref=f2e19]: 2026-12-18
+        - link "ดาวน์โหลด CSV" [ref=f2e20] [cursor=pointer]:
+          - /url: /api/report.csv?date=2026-12-18
+      - table [ref=f2e22]:
+        - rowgroup [ref=f2e23]:
+          - row [ref=f2e24]:
+            - columnheader "วันที่" [ref=f2e25]
+            - columnheader "หน่วย" [ref=f2e26]
+            - columnheader "ทั้งหมด" [ref=f2e27]
+            - columnheader "OK" [ref=f2e28]
+            - columnheader "WARN" [ref=f2e29]
+            - columnheader "ALERT" [ref=f2e30]
+            - columnheader "INVALID" [ref=f2e31]
+            - columnheader "ERROR" [ref=f2e32]
+            - columnheader "อัตราปกติ (%)" [ref=f2e33]
+        - rowgroup [ref=f2e34]:
+          - row [ref=f2e35]:
+            - cell "2026-12-18" [ref=f2e36]
+            - cell "U1" [ref=f2e37]
+            - cell "30" [ref=f2e38]
+            - cell "30" [ref=f2e39]
+            - cell "0" [ref=f2e40]
+            - cell "0" [ref=f2e41]
+            - cell "0" [ref=f2e42]
+            - cell "0" [ref=f2e43]
+            - cell "100.0" [ref=f2e44]
+          - row [ref=f2e45]:
+            - cell "2026-12-18" [ref=f2e46]
+            - cell "U2" [ref=f2e47]
+            - cell "0" [ref=f2e48]
+            - cell "0" [ref=f2e49]
+            - cell "0" [ref=f2e50]
+            - cell "0" [ref=f2e51]
+            - cell "0" [ref=f2e52]
+            - cell "0" [ref=f2e53]
+            - cell "NA" [ref=f2e54]
+  - contentinfo [ref=f2e55]: hw-41a-ycbr98 · mock · 0000000 · 2026-12-17T23:56:42Z
+  - alert [ref=f2e56]

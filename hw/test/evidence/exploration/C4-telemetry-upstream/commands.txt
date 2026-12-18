@@ -1,0 +1,94 @@
+playwright-cli -s=C4-telemetry-upstream open http://127.0.0.1:3431/login
+playwright-cli -s=C4-telemetry-upstream fill \[data-testid=login-username\] staff1
+playwright-cli -s=C4-telemetry-upstream fill \[data-testid=login-password\] Hw-test-pass
+playwright-cli -s=C4-telemetry-upstream click \[data-testid=login-submit\]
+playwright-cli -s=C4-telemetry-upstream goto http://127.0.0.1:3431/submit
+playwright-cli -s=C4-telemetry-upstream click \[data-testid=submit-files\]
+playwright-cli -s=C4-telemetry-upstream upload .tmp-D01/g5/poison_x.jpg .tmp-D01/g5/r11_w1_p1.jpg .tmp-D01/g5/r11_w2_p1_fail2.jpg
+playwright-cli -s=C4-telemetry-upstream click \[data-testid=submit-send\]
+playwright-cli -s=C4-telemetry-upstream eval \(\)\ =\>\ \{\ const\ e=document.querySelector\(\'\[data-testid=submit-error\]\'\)\;\ const\ s=document.querySelector\(\'\[role=status\]\'\)\;\ return\ \'error=\[\'+\(e\?e.innerText:\'\<none\>\'\)+\'\]\ status=\[\'+\(s\?s.innerText:\'\'\)+\'\]\'\ \} --raw
+playwright-cli -s=C4-telemetry-upstream screenshot --filename=test/evidence/exploration/C4-telemetry-upstream/01-g5-submit.png
+playwright-cli -s=C4-telemetry-upstream goto http://127.0.0.1:3431/results
+playwright-cli -s=C4-telemetry-upstream eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>r.dataset.item.slice\(0\,12\)+\':\'+r.dataset.status+\'/\'+r.dataset.attempts\).join\(\'\ \'\) --raw
+playwright-cli -s=C4-telemetry-upstream eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>r.dataset.item.slice\(0\,12\)+\':\'+r.dataset.status+\'/\'+r.dataset.attempts\).join\(\'\ \'\) --raw
+playwright-cli -s=C4-telemetry-upstream eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>r.dataset.item.slice\(0\,12\)+\':\'+r.dataset.status+\'/\'+r.dataset.attempts\).join\(\'\ \'\) --raw
+playwright-cli -s=C4-telemetry-upstream eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>r.dataset.item.slice\(0\,12\)+\':\'+r.dataset.status+\'/\'+r.dataset.attempts\).join\(\'\ \'\) --raw
+playwright-cli -s=C4-telemetry-upstream eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>r.dataset.item.slice\(0\,12\)+\':\'+r.dataset.status+\'/\'+r.dataset.attempts\).join\(\'\ \'\) --raw
+playwright-cli -s=C4-telemetry-upstream eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>r.dataset.item.slice\(0\,12\)+\':\'+r.dataset.status+\'/\'+r.dataset.attempts\).join\(\'\ \'\) --raw
+playwright-cli -s=C4-telemetry-upstream eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>r.dataset.item.slice\(0\,12\)+\':\'+r.dataset.status+\'/\'+r.dataset.attempts\).join\(\'\ \'\) --raw
+playwright-cli -s=C4-telemetry-upstream eval \(\)\ =\>\ \[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\].map\(r=\>r.dataset.item.slice\(0\,12\)+\':\'+r.dataset.status+\'/\'+r.dataset.attempts\).join\(\'\ \'\) --raw
+playwright-cli -s=C4-telemetry-upstream screenshot --full-page --filename=test/evidence/exploration/C4-telemetry-upstream/02-g5-results.png
+playwright-cli -s=C4-telemetry-upstream requests
+playwright-cli -s=C4-telemetry-upstream cookie-clear
+playwright-cli -s=C4-telemetry-upstream goto http://127.0.0.1:3431/login
+playwright-cli -s=C4-telemetry-upstream fill \[data-testid=login-username\] staff2
+playwright-cli -s=C4-telemetry-upstream fill \[data-testid=login-password\] Hw-test-pass
+playwright-cli -s=C4-telemetry-upstream click \[data-testid=login-submit\]
+playwright-cli -s=C4-telemetry-upstream eval async\ \(\)\ =\>\ \{\ const\ out=\[\]\;\ for\ \(const\ q\ of\ \[\'\'\,\'\?unit=U1\'\,\'\?unit=U1\&all=1\'\]\)\ \{\ const\ r=await\ fetch\(\'/api/results\'+q\)\;\ const\ j=await\ r.json\(\)\;\ const\ items=j.items\|\|j.rows\|\|j\;\ out.push\(q+\'\ -\>\ \'+r.status+\'\ n=\'+\(Array.isArray\(items\)\?items.length:JSON.stringify\(j\).slice\(0\,80\)\)\)\;\ \}\ return\ out.join\(\'\ \|\ \'\)\ \} --raw
+playwright-cli -s=C4-telemetry-upstream cookie-get bc_session
+playwright-cli -s=C4-telemetry-upstream cookie-clear
+playwright-cli -s=C4-telemetry-upstream goto http://127.0.0.1:3431/login
+playwright-cli -s=C4-telemetry-upstream fill \[data-testid=login-username\] admin1
+playwright-cli -s=C4-telemetry-upstream fill \[data-testid=login-password\] Hw-test-pass
+playwright-cli -s=C4-telemetry-upstream click \[data-testid=login-submit\]
+playwright-cli -s=C4-telemetry-upstream goto http://127.0.0.1:3431/telemetry
+playwright-cli -s=C4-telemetry-upstream eval \(\)\ =\>\ \'pending=\'+document.querySelector\(\'\[data-testid=telemetry-pending\]\'\).innerText+\'\ \|\ \'+\[...document.querySelectorAll\(\'\[data-testid=upstream-row\]\'\)\].map\(r=\>r.dataset.upstream+\'\ \'+r.dataset.state+\'\ count=\'+r.dataset.count+\'\ \[\'+r.innerText.replace\(/\\s+/g\,\'\ \'\)+\'\]\'\).join\(\'\ \;\ \'\) --raw
+playwright-cli -s=C4-telemetry-upstream goto http://127.0.0.1:3431/telemetry
+playwright-cli -s=C4-telemetry-upstream eval \(\)\ =\>\ \'pending=\'+document.querySelector\(\'\[data-testid=telemetry-pending\]\'\).innerText+\'\ \|\ \'+\[...document.querySelectorAll\(\'\[data-testid=upstream-row\]\'\)\].map\(r=\>r.dataset.upstream+\'\ \'+r.dataset.state+\'\ count=\'+r.dataset.count+\'\ \[\'+r.innerText.replace\(/\\s+/g\,\'\ \'\)+\'\]\'\).join\(\'\ \;\ \'\) --raw
+playwright-cli -s=C4-telemetry-upstream screenshot --full-page --filename=test/evidence/exploration/C4-telemetry-upstream/03-lb-1-telemetry.png
+playwright-cli -s=C4-telemetry-upstream goto http://127.0.0.1:3431/telemetry
+playwright-cli -s=C4-telemetry-upstream eval \(\)\ =\>\ \'pending=\'+document.querySelector\(\'\[data-testid=telemetry-pending\]\'\).innerText+\'\ \|\ \'+\[...document.querySelectorAll\(\'\[data-testid=upstream-row\]\'\)\].map\(r=\>r.dataset.upstream+\'\ \'+r.dataset.state+\'\ count=\'+r.dataset.count\).join\(\'\ \;\ \'\) --raw
+playwright-cli -s=C4-telemetry-upstream screenshot --full-page --filename=test/evidence/exploration/C4-telemetry-upstream/05-fo-1-telemetry-down.png
+playwright-cli -s=C4-telemetry-upstream goto http://127.0.0.1:3431/telemetry
+playwright-cli -s=C4-telemetry-upstream eval \(\)\ =\>\ \'pending=\'+document.querySelector\(\'\[data-testid=telemetry-pending\]\'\).innerText+\'\ \|\ \'+\[...document.querySelectorAll\(\'\[data-testid=upstream-row\]\'\)\].map\(r=\>r.dataset.upstream+\'\ \'+r.dataset.state+\'\ count=\'+r.dataset.count\).join\(\'\ \;\ \'\) --raw
+playwright-cli -s=C4-telemetry-upstream goto http://127.0.0.1:3431/telemetry
+playwright-cli -s=C4-telemetry-upstream eval \(\)\ =\>\ \'pending=\'+document.querySelector\(\'\[data-testid=telemetry-pending\]\'\).innerText+\'\ \|\ \'+\[...document.querySelectorAll\(\'\[data-testid=upstream-row\]\'\)\].map\(r=\>r.dataset.upstream+\'\ \'+r.dataset.state+\'\ count=\'+r.dataset.count\).join\(\'\ \;\ \'\) --raw
+playwright-cli -s=C4-telemetry-upstream goto http://127.0.0.1:3431/telemetry
+playwright-cli -s=C4-telemetry-upstream eval \(\)\ =\>\ \'pending=\'+document.querySelector\(\'\[data-testid=telemetry-pending\]\'\).innerText+\'\ \|\ \'+\[...document.querySelectorAll\(\'\[data-testid=upstream-row\]\'\)\].map\(r=\>r.dataset.upstream+\'\ \'+r.dataset.state+\'\ count=\'+r.dataset.count\).join\(\'\ \;\ \'\) --raw
+playwright-cli -s=C4-telemetry-upstream screenshot --full-page --filename=test/evidence/exploration/C4-telemetry-upstream/07-fo-2-telemetry-up.png
+playwright-cli -s=C4-telemetry-upstream cookie-clear
+playwright-cli -s=C4-telemetry-upstream goto http://127.0.0.1:3431/login
+playwright-cli -s=C4-telemetry-upstream eval \(\)\ =\>\ location.pathname+\'\ ::\ \'+\(\(document.querySelector\(\'\[data-testid=build-stamp\]\'\)\|\|\{\}\).innerText\|\|\'\<missing\>\'\) --raw
+playwright-cli -s=C4-telemetry-upstream cookie-clear
+playwright-cli -s=C4-telemetry-upstream goto http://127.0.0.1:3431/login
+playwright-cli -s=C4-telemetry-upstream fill \[data-testid=login-username\] admin1
+playwright-cli -s=C4-telemetry-upstream fill \[data-testid=login-password\] Hw-test-pass
+playwright-cli -s=C4-telemetry-upstream click \[data-testid=login-submit\]
+playwright-cli -s=C4-telemetry-upstream goto http://127.0.0.1:3431/telemetry
+playwright-cli -s=C4-telemetry-upstream eval \(\)\ =\>\ location.pathname+\'\ ::\ \'+\(\(document.querySelector\(\'\[data-testid=build-stamp\]\'\)\|\|\{\}\).innerText\|\|\'\<missing\>\'\) --raw
+playwright-cli -s=C4-telemetry-upstream cookie-clear
+playwright-cli -s=C4-telemetry-upstream goto http://127.0.0.1:3431/login
+playwright-cli -s=C4-telemetry-upstream fill \[data-testid=login-username\] reviewer1
+playwright-cli -s=C4-telemetry-upstream fill \[data-testid=login-password\] Hw-test-pass
+playwright-cli -s=C4-telemetry-upstream click \[data-testid=login-submit\]
+playwright-cli -s=C4-telemetry-upstream goto http://127.0.0.1:3431/results
+playwright-cli -s=C4-telemetry-upstream eval \(\)\ =\>\ location.pathname+\'\ ::\ \'+\(\(document.querySelector\(\'\[data-testid=build-stamp\]\'\)\|\|\{\}\).innerText\|\|\'\<missing\>\'\) --raw
+playwright-cli -s=C4-telemetry-upstream goto http://127.0.0.1:3431/report
+playwright-cli -s=C4-telemetry-upstream eval \(\)\ =\>\ location.pathname+\'\ ::\ \'+\(\(document.querySelector\(\'\[data-testid=build-stamp\]\'\)\|\|\{\}\).innerText\|\|\'\<missing\>\'\) --raw
+playwright-cli -s=C4-telemetry-upstream cookie-clear
+playwright-cli -s=C4-telemetry-upstream goto http://127.0.0.1:3431/login
+playwright-cli -s=C4-telemetry-upstream fill \[data-testid=login-username\] staff1
+playwright-cli -s=C4-telemetry-upstream fill \[data-testid=login-password\] Hw-test-pass
+playwright-cli -s=C4-telemetry-upstream click \[data-testid=login-submit\]
+playwright-cli -s=C4-telemetry-upstream goto http://127.0.0.1:3431/submit
+playwright-cli -s=C4-telemetry-upstream eval \(\)\ =\>\ location.pathname+\'\ ::\ \'+\(\(document.querySelector\(\'\[data-testid=build-stamp\]\'\)\|\|\{\}\).innerText\|\|\'\<missing\>\'\) --raw
+playwright-cli -s=C4-telemetry-upstream goto http://127.0.0.1:3431/results
+playwright-cli -s=C4-telemetry-upstream eval \(\)\ =\>\ location.pathname+\'\ ::\ \'+\(\(document.querySelector\(\'\[data-testid=build-stamp\]\'\)\|\|\{\}\).innerText\|\|\'\<missing\>\'\) --raw
+playwright-cli -s=C4-telemetry-upstream screenshot --full-page --filename=test/evidence/exploration/C4-telemetry-upstream/08-build-stamp-results.png
+playwright-cli -s=C4-telemetry-upstream eval async\ \(\)\ =\>\ \{\ const\ t0=performance.now\(\)\;\ location.reload\(\)\;\ return\ \'reloading\'\ \} --raw
+playwright-cli -s=C4-telemetry-upstream goto http://127.0.0.1:3431/results
+playwright-cli -s=C4-telemetry-upstream eval \(\)\ =\>\ \{\ const\ n=performance.getEntriesByType\(\'navigation\'\)\[0\]\;\ return\ \'rows=\'+document.querySelectorAll\(\'\[data-testid=result-row\]\'\).length+\'\ domContentLoaded=\'+Math.round\(n.domContentLoadedEventEnd\)+\'ms\ load=\'+Math.round\(n.loadEventEnd\)+\'ms\ pager=\'+\!\!document.querySelector\(\'\[aria-label\*=page\ i\]\,\ .pagination\'\)\ \} --raw
+playwright-cli -s=C4-telemetry-upstream screenshot --filename=test/evidence/exploration/C4-telemetry-upstream/09-results-330-rows.png
+playwright-cli -s=C4-telemetry-upstream goto http://127.0.0.1:3431/results
+playwright-cli -s=C4-telemetry-upstream eval \(\)\ =\>\ \{\ const\ n=performance.getEntriesByType\(\'navigation\'\)\[0\]\;\ const\ r=\[...document.querySelectorAll\(\'\[data-testid=result-row\]\'\)\]\;\ return\ \'rows=\'+r.length+\'\ final=\'+r.filter\(x=\>x.dataset.status.match\(/OK\|WARN\|ALERT\|INVALID\|ERROR/\)\).length+\'\ domContentLoaded=\'+Math.round\(n.domContentLoadedEventEnd\)+\'ms\ load=\'+Math.round\(n.loadEventEnd\)+\'ms\'\ \} --raw
+playwright-cli -s=C4-telemetry-upstream screenshot --filename=test/evidence/exploration/C4-telemetry-upstream/09-results-330-rows.png
+playwright-cli -s=C4-telemetry-upstream snapshot --help
+playwright-cli -s=C4-telemetry-upstream goto http://127.0.0.1:3431/results
+playwright-cli -s=C4-telemetry-upstream snapshot --filename=test/evidence/exploration/C4-telemetry-upstream/10-results-snapshot.yml
+playwright-cli -s=C4-telemetry-upstream cookie-clear
+playwright-cli -s=C4-telemetry-upstream goto http://127.0.0.1:3431/login
+playwright-cli -s=C4-telemetry-upstream fill \[data-testid=login-username\] admin1
+playwright-cli -s=C4-telemetry-upstream fill \[data-testid=login-password\] Hw-test-pass
+playwright-cli -s=C4-telemetry-upstream click \[data-testid=login-submit\]
+playwright-cli -s=C4-telemetry-upstream snapshot --filename=test/evidence/exploration/C4-telemetry-upstream/10-telemetry-snapshot.yml
+playwright-cli -s=C4-telemetry-upstream close

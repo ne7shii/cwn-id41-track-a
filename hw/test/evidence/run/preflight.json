@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-18T02:55:33.854Z",
+  "baseURL": "http://127.0.0.1:3431",
+  "baseURLNote": "env",
+  "EN2_sizes": {
+    "r11_w1_p1_4mb.jpg": true,
+    "r11_w1_p1_5mb.jpg": true,
+    "r11_w1_p1_5mb1.jpg": true
+  },
+  "EN1_health": {
+    "status": 200,
+    "body": "{\"status\":\"ok\"}"
+  },
+  "EN3_reset": 200,
+  "EN3_logins": {
+    "staff1": 200,
+    "staff2": 200,
+    "reviewer1": 200,
+    "admin1": 200
+  },
+  "compose_ps": [
+    "db=running",
+    "mock-ai-0=running",
+    "mock-ai-1=running",
+    "nginx=running",
+    "web=running"
+  ],
+  "compose_exec_web_node": "v22.24.0",
+  "nginx_log_readable": true,
+  "results_dir": {
+    "path": "/root/ai-accounts/plans/bloodcount-d/results",
+    "exists": true
+  },
+  "boot_json": {
+    "path": "test/evidence/run/boot.json",
+    "exists": true
+  }
+}

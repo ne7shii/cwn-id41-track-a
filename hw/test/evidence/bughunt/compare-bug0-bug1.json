@@ -1,0 +1,422 @@
+{
+ "generatedAt": "2026-12-18T02:47:30.139Z",
+ "bug0": {
+  "file": "test/evidence/run/results.json",
+  "passed": 96,
+  "failed": 4
+ },
+ "bug1": {
+  "file": "test/evidence/bughunt/results-bug1.json",
+  "passed": 81,
+  "failed": 19,
+  "durationSec": 885.2,
+  "startTime": "2026-12-18T02:31:14.213Z"
+ },
+ "bug1Rerun": {
+  "file": "test/evidence/bughunt/results-bug1-rerun.json",
+  "tcs": [
+   "TC-NGX-1",
+   "TC-API-3"
+  ],
+  "passed": 2
+ },
+ "failBoth": [
+  "TC-GPU-1",
+  "TC-GPU-2",
+  "TC-GPU-3",
+  "TC-GPU-4"
+ ],
+ "failBug1FirstRunOnly": [
+  "TC-NGX-1",
+  "TC-API-3"
+ ],
+ "passBug0FailBug1": [
+  "TC-R1-2",
+  "TC-R3-2",
+  "TC-MOCK-2",
+  "TC-SWEEP-1",
+  "TC-G3-3",
+  "TC-G5-1",
+  "TC-G9-3",
+  "TC-G9-5",
+  "TC-G10-1",
+  "TC-G10-3",
+  "TC-G10-4",
+  "TC-G10-5",
+  "TC-G11-2"
+ ],
+ "rows": [
+  {
+   "tc": "TC-R1-2",
+   "bug0": "passed",
+   "bug1": "failed",
+   "bug1Rerun": null,
+   "bug1Final": "failed",
+   "passBug0FailBug1": true,
+   "mismatches": [
+    "data-status: คาด WARN · จริง ALERT",
+    "data-original-status: คาด WARN · จริง ALERT"
+   ],
+   "rerunNote": null,
+   "gif": {
+    "file": "test/evidence/bughunt/gif/TC-R1-2.gif",
+    "kb": 270,
+    "sec": 6.4
+   },
+   "gifRerun": null
+  },
+  {
+   "tc": "TC-R3-2",
+   "bug0": "passed",
+   "bug1": "failed",
+   "bug1Rerun": null,
+   "bug1Final": "failed",
+   "passBug0FailBug1": true,
+   "mismatches": [
+    "data-status: คาด WARN · จริง ALERT",
+    "data-original-status: คาด WARN · จริง ALERT"
+   ],
+   "rerunNote": null,
+   "gif": {
+    "file": "test/evidence/bughunt/gif/TC-R3-2.gif",
+    "kb": 274,
+    "sec": 6.3
+   },
+   "gifRerun": null
+  },
+  {
+   "tc": "TC-MOCK-2",
+   "bug0": "passed",
+   "bug1": "failed",
+   "bug1Rerun": null,
+   "bug1Final": "failed",
+   "passBug0FailBug1": true,
+   "mismatches": [
+    "data-status: คาด WARN · จริง ALERT",
+    "data-original-status: คาด WARN · จริง ALERT"
+   ],
+   "rerunNote": null,
+   "gif": {
+    "file": "test/evidence/bughunt/gif/TC-MOCK-2.gif",
+    "kb": 236,
+    "sec": 6.2
+   },
+   "gifRerun": null
+  },
+  {
+   "tc": "TC-SWEEP-1",
+   "bug0": "passed",
+   "bug1": "failed",
+   "bug1Rerun": null,
+   "bug1Final": "failed",
+   "passBug0FailBug1": true,
+   "mismatches": [
+    "TD-R1-2 r11_w2_p1.jpg: คาด WARN/WARN 11/2/1 · จริง ALERT/ALERT 11/2/1",
+    "TD-R3-2 r5_w1_p1.jpg: คาด WARN/WARN 5/1/1 · จริง ALERT/ALERT 5/1/1",
+    "TD-MOCK-2 r11_w2_p1_a.jpg: คาด WARN/WARN 11/2/1 · จริง ALERT/ALERT 11/2/1"
+   ],
+   "rerunNote": null,
+   "gif": {
+    "file": "test/evidence/bughunt/gif/TC-SWEEP-1.gif",
+    "kb": 493,
+    "sec": 9
+   },
+   "gifRerun": null
+  },
+  {
+   "tc": "TC-G3-3",
+   "bug0": "passed",
+   "bug1": "failed",
+   "bug1Rerun": null,
+   "bug1Final": "failed",
+   "passBug0FailBug1": true,
+   "mismatches": [
+    "POST /api/batches HTTP: คาด 400 · จริง 201",
+    "body.rule: คาด G3 · จริง undefined",
+    "submit-error มองเห็นและไม่ว่าง: คาด มองเห็น · จริง ไม่มี",
+    "submit-error มี 5: คาด 5 · จริง null",
+    "จำนวน result-row (ไม่เพิ่ม): คาด 0 · จริง 6",
+    "แถวจากชุดที่ถูกปฏิเสธ: คาด 0 · จริง 6"
+   ],
+   "rerunNote": null,
+   "gif": {
+    "file": "test/evidence/bughunt/gif/TC-G3-3.gif",
+    "kb": 416,
+    "sec": 8
+   },
+   "gifRerun": null
+  },
+  {
+   "tc": "TC-G5-1",
+   "bug0": "passed",
+   "bug1": "failed",
+   "bug1Rerun": null,
+   "bug1Final": "failed",
+   "passBug0FailBug1": true,
+   "mismatches": [
+    "fail2: data-status: คาด WARN · จริง ALERT"
+   ],
+   "rerunNote": null,
+   "gif": {
+    "file": "test/evidence/bughunt/gif/TC-G5-1.gif",
+    "kb": 400,
+    "sec": 8.6
+   },
+   "gifRerun": null
+  },
+  {
+   "tc": "TC-G9-3",
+   "bug0": "passed",
+   "bug1": "failed",
+   "bug1Rerun": null,
+   "bug1Final": "failed",
+   "passBug0FailBug1": true,
+   "mismatches": [
+    "U1: คาด data-total=16 · data-n-ok=7 · data-n-warn=9 · data-ok-rate=43.8 · data-alert=red · จริง data-total=16 · data-n-ok=7 · data-n-warn=0 · data-ok-rate=43.8 · data-alert=red"
+   ],
+   "rerunNote": null,
+   "gif": {
+    "file": "test/evidence/bughunt/gif/TC-G9-3.gif",
+    "kb": 324,
+    "sec": 6.1
+   },
+   "gifRerun": null
+  },
+  {
+   "tc": "TC-G9-5",
+   "bug0": "passed",
+   "bug1": "failed",
+   "bug1Rerun": null,
+   "bug1Final": "failed",
+   "passBug0FailBug1": true,
+   "mismatches": [
+    "U1: คาด data-total=16 · data-n-ok=1 · data-n-warn=15 · data-ok-rate=6.3 · data-alert=red · จริง data-total=16 · data-n-ok=1 · data-n-warn=0 · data-ok-rate=6.3 · data-alert=red",
+    "U2: คาด data-total=3 · data-n-ok=2 · data-n-warn=1 · data-ok-rate=66.7 · data-alert=red · จริง data-total=3 · data-n-ok=2 · data-n-warn=0 · data-ok-rate=66.7 · data-alert=red"
+   ],
+   "rerunNote": null,
+   "gif": {
+    "file": "test/evidence/bughunt/gif/TC-G9-5.gif",
+    "kb": 292,
+    "sec": 6.1
+   },
+   "gifRerun": null
+  },
+  {
+   "tc": "TC-G10-1",
+   "bug0": "passed",
+   "bug1": "failed",
+   "bug1Rerun": null,
+   "bug1Final": "failed",
+   "passBug0FailBug1": true,
+   "mismatches": [
+    "U1: คาด data-total=73 · data-n-ok=51 · data-n-warn=22 · data-ok-rate=69.9 · data-alert=red · จริง data-total=73 · data-n-ok=51 · data-n-warn=0 · data-ok-rate=69.9 · data-alert=red"
+   ],
+   "rerunNote": null,
+   "gif": {
+    "file": "test/evidence/bughunt/gif/TC-G10-1.gif",
+    "kb": 321,
+    "sec": 6.2
+   },
+   "gifRerun": null
+  },
+  {
+   "tc": "TC-G10-3",
+   "bug0": "passed",
+   "bug1": "failed",
+   "bug1Rerun": null,
+   "bug1Final": "failed",
+   "passBug0FailBug1": true,
+   "mismatches": [
+    "U1: คาด data-total=67 · data-n-ok=47 · data-n-warn=20 · data-ok-rate=70.1 · data-alert=none · จริง data-total=67 · data-n-ok=47 · data-n-warn=0 · data-ok-rate=70.1 · data-alert=none"
+   ],
+   "rerunNote": null,
+   "gif": {
+    "file": "test/evidence/bughunt/gif/TC-G10-3.gif",
+    "kb": 316,
+    "sec": 6.1
+   },
+   "gifRerun": null
+  },
+  {
+   "tc": "TC-G10-4",
+   "bug0": "passed",
+   "bug1": "failed",
+   "bug1Rerun": null,
+   "bug1Final": "failed",
+   "passBug0FailBug1": true,
+   "mismatches": [
+    "U1 ก่อนแก้: คาด data-total=73 · data-n-ok=51 · data-n-warn=22 · data-ok-rate=69.9 · data-alert=red · จริง data-total=73 · data-n-ok=51 · data-n-warn=0 · data-ok-rate=69.9 · data-alert=red",
+    "U1 หลังแก้: คาด data-total=73 · data-n-ok=52 · data-n-warn=21 · data-ok-rate=71.2 · data-alert=none · จริง data-total=73 · data-n-ok=52 · data-n-warn=0 · data-ok-rate=71.2 · data-alert=none"
+   ],
+   "rerunNote": null,
+   "gif": {
+    "file": "test/evidence/bughunt/gif/TC-G10-4.gif",
+    "kb": 881,
+    "sec": 9.6
+   },
+   "gifRerun": null
+  },
+  {
+   "tc": "TC-G10-5",
+   "bug0": "passed",
+   "bug1": "failed",
+   "bug1Rerun": null,
+   "bug1Final": "failed",
+   "passBug0FailBug1": true,
+   "mismatches": [
+    "U1: คาด data-total=203 · data-n-ok=142 · data-n-warn=61 · data-ok-rate=70.0 · data-alert=none · จริง data-total=203 · data-n-ok=142 · data-n-warn=0 · data-ok-rate=70.0 · data-alert=none"
+   ],
+   "rerunNote": null,
+   "gif": {
+    "file": "test/evidence/bughunt/gif/TC-G10-5.gif",
+    "kb": 301,
+    "sec": 6.1
+   },
+   "gifRerun": null
+  },
+  {
+   "tc": "TC-G11-2",
+   "bug0": "passed",
+   "bug1": "failed",
+   "bug1Rerun": null,
+   "bug1Final": "failed",
+   "passBug0FailBug1": true,
+   "mismatches": [
+    "CSV วันนี้: แถว U1: คาด 2026-12-18,U1,16,7,9,0,0,0,43.8 · จริง 2026-12-18,U1,16,7,0,9,0,0,43.8"
+   ],
+   "rerunNote": null,
+   "gif": {
+    "file": "test/evidence/bughunt/gif/TC-G11-2.gif",
+    "kb": 430,
+    "sec": 8.2
+   },
+   "gifRerun": null
+  },
+  {
+   "tc": "TC-NGX-1",
+   "bug0": "passed",
+   "bug1": "failed",
+   "bug1Rerun": "passed",
+   "bug1Final": "passed",
+   "passBug0FailBug1": false,
+   "mismatches": [
+    "Error: ENOENT: no such file or directory, open '/root/ai-accounts/plans/bloodcount-d/app/test/e2e/.fixtures/base.jpg'"
+   ],
+   "rerunNote": "รันซ้ำเดี่ยว (results-bug1-rerun.json)",
+   "gif": {
+    "file": "test/evidence/bughunt/gif/TC-NGX-1.gif",
+    "kb": 30,
+    "sec": 4.7
+   },
+   "gifRerun": {
+    "file": "test/evidence/bughunt/gif-rerun/TC-NGX-1.gif",
+    "kb": 85,
+    "sec": 4
+   }
+  },
+  {
+   "tc": "TC-API-3",
+   "bug0": "passed",
+   "bug1": "failed",
+   "bug1Rerun": "passed",
+   "bug1Final": "passed",
+   "passBug0FailBug1": false,
+   "mismatches": [
+    "Error: P-LOGIN-OK staff1 → HTTP 303"
+   ],
+   "rerunNote": "รันซ้ำเดี่ยว (results-bug1-rerun.json)",
+   "gif": {
+    "file": "test/evidence/bughunt/gif/TC-API-3.gif",
+    "kb": 200,
+    "sec": 6.7
+   },
+   "gifRerun": {
+    "file": "test/evidence/bughunt/gif-rerun/TC-API-3.gif",
+    "kb": 364,
+    "sec": 10.3
+   }
+  },
+  {
+   "tc": "TC-GPU-1",
+   "bug0": "failed",
+   "bug1": "failed",
+   "bug1Rerun": null,
+   "bug1Final": "failed",
+   "passBug0FailBug1": false,
+   "mismatches": [
+    "ไฟล์ train/train-config.json (หรือ .gz): คาด มี · จริง ขาด",
+    "ไฟล์ train/train-log.csv (หรือ .gz): คาด มี · จริง ขาด",
+    "ไฟล์ train/val-log.csv (หรือ .gz): คาด มี · จริง ขาด",
+    "ไฟล์ train/model-card.json (หรือ .gz): คาด มี · จริง ขาด"
+   ],
+   "rerunNote": null,
+   "gif": {
+    "file": "test/evidence/bughunt/gif/TC-GPU-1.gif",
+    "kb": 49,
+    "sec": 5
+   },
+   "gifRerun": null
+  },
+  {
+   "tc": "TC-GPU-2",
+   "bug0": "failed",
+   "bug1": "failed",
+   "bug1Rerun": null,
+   "bug1Final": "failed",
+   "passBug0FailBug1": false,
+   "mismatches": [
+    "ไฟล์ serving/nginx.conf (หรือ .gz): คาด มี · จริง ขาด",
+    "ไฟล์ serving/nginx_access.log (หรือ .gz): คาด มี · จริง ขาด"
+   ],
+   "rerunNote": null,
+   "gif": {
+    "file": "test/evidence/bughunt/gif/TC-GPU-2.gif",
+    "kb": 83,
+    "sec": 5.1
+   },
+   "gifRerun": null
+  },
+  {
+   "tc": "TC-GPU-3",
+   "bug0": "failed",
+   "bug1": "failed",
+   "bug1Rerun": null,
+   "bug1Final": "failed",
+   "passBug0FailBug1": false,
+   "mismatches": [
+    "ไฟล์ quality/predictions.jsonl (หรือ .gz): คาด มี · จริง ขาด",
+    "ไฟล์ quality/baseline_predictions.jsonl (หรือ .gz): คาด มี · จริง ขาด",
+    "ไฟล์ quality/manifest.csv (หรือ .gz): คาด มี · จริง ขาด",
+    "ไฟล์ train/val_predictions.jsonl (หรือ .gz): คาด มี · จริง ขาด",
+    "ไฟล์ train/split.json (หรือ .gz): คาด มี · จริง ขาด",
+    "ไฟล์ serving/nginx_access.log (หรือ .gz): คาด มี · จริง ขาด"
+   ],
+   "rerunNote": null,
+   "gif": {
+    "file": "test/evidence/bughunt/gif/TC-GPU-3.gif",
+    "kb": 125,
+    "sec": 5.1
+   },
+   "gifRerun": null
+  },
+  {
+   "tc": "TC-GPU-4",
+   "bug0": "failed",
+   "bug1": "failed",
+   "bug1Rerun": null,
+   "bug1Final": "failed",
+   "passBug0FailBug1": false,
+   "mismatches": [
+    "ไฟล์ serving/loadgen_raw.jsonl (หรือ .gz): คาด มี · จริง ขาด",
+    "ไฟล์ serving/summary.json (หรือ .gz): คาด มี · จริง ขาด"
+   ],
+   "rerunNote": null,
+   "gif": {
+    "file": "test/evidence/bughunt/gif/TC-GPU-4.gif",
+    "kb": 42,
+    "sec": 5.1
+   },
+   "gifRerun": null
+  }
+ ]
+}

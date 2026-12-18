@@ -1,0 +1,13 @@
+npm notice run bloodcount-e2e@1.0.0 npx
+npm notice run 'playwright' test -g TC-NGX-1|TC-API-3
+[preflight] {"at":"2026-12-18T02:46:23.400Z","baseURL":"http://127.0.0.1:3431","baseURLNote":"env","EN2_sizes":{"r11_w1_p1_4mb.jpg":true,"r11_w1_p1_5mb.jpg":true,"r11_w1_p1_5mb1.jpg":true},"EN1_health":{"status":200,"body":"{\"status\":\"ok\"}"},"EN3_reset":200,"EN3_logins":{"staff1":200,"staff2":200,"reviewer1":200,"admin1":200},"compose_ps":["db=running","mock-ai-0=running","mock-ai-1=running","nginx=running","web=running"],"compose_exec_web_node":"v22.24.0","nginx_log_readable":true,"results_dir":{"path":"/root/ai-accounts/plans/bloodcount-d/results","exists":false},"boot_json":{"path":"test/evidence/bughunt/boot.json","exists":true}}
+
+Running 2 tests using 1 worker
+
+
+  ✓  1 tests/09-system.spec.ts:169:1 › TC-NGX-1 contract ของ mock ผ่าน NGINX + ตรวจ API key (5.2s)
+  ✓  2 tests/10-heavy.spec.ts:49:1 › TC-API-3 test API ปิดเมื่อ ENABLE_TEST_API=0 (13.4s)
+[gif] แปลง 2 ไฟล์ · ผิดพลาด 0
+
+  2 passed (23.6s)
+exit=0
